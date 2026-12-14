@@ -32,4 +32,7 @@ export const LIMITS = {
   verification: { limit: 3, window: 3600 }, // AI grading attempts per seller per hour
   waitlist: { limit: 10, window: 3600 }, // per IP per hour
   orders: { limit: 10, window: 3600 }, // new orders per account per hour
+  signInEmail: { limit: 10, window: 900 }, // failed or not, per address per 15 minutes
+  signInIp: { limit: 40, window: 900 }, // per IP per 15 minutes; offices share one IP
+  signUp: { limit: 20, window: 3600 }, // new accounts per IP per hour
 };

@@ -3,6 +3,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { db, schema } from "@/db";
 import { sendEmail } from "./notify";
+import { hit } from "./rate-limit";
 
 export const auth = betterAuth({
   appName: "متقن",
@@ -38,6 +39,25 @@ export const auth = betterAuth({
   },
   session: {
     expiresIn: 60 * 60 * 24 * 14,
+  },
+  // Limits for calls that reach /api/auth directly. Stored in Postgres, because an
+  // in-memory counter resets on every serverless instance and would not limit anything.
+  rateLimit: {
+    window: 60,
+    max: 100,
+    customRules: {
+      "/sign-in/email": { window: 900, max: 10 },
+      "/sign-up/email": { window: 3600, max: 20 },
+      "/request-password-reset": { window: 3600, max: 5 },
+      "/forget-password": { window: 3600, max: 5 },
+      "/reset-password": { window: 900, max: 10 },
+    },
+    customStorage: {
+      consume: async (key, rule) => {
+        const r = await hit(`auth:${key}`, rule.max, rule.window);
+        return { allowed: r.ok, retryAfter: r.ok ? null : rule.window };
+      },
+    },
   },
   // nextCookies must be the last plugin so server actions can set auth cookies
   plugins: [nextCookies()],

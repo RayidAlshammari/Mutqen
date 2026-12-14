@@ -24,7 +24,8 @@ export async function POST(request: Request) {
         if (!rl.ok) throw new Error("rate_limited");
         return {
           addRandomSuffix: true,
-          maximumSizeInBytes: 100 * 1024 * 1024,
+          // Visitors still writing a brief get a smaller ceiling than signed-in users.
+          maximumSizeInBytes: (user ? 100 : 25) * 1024 * 1024,
           allowedContentTypes: [
             "image/png", "image/jpeg", "image/webp", "image/gif", "image/svg+xml",
             "application/pdf", "application/zip", "application/x-zip-compressed",
