@@ -22,6 +22,8 @@ export const user = pgTable("user", {
   role: text("role").notNull().default("buyer"),
   phone: text("phone"),
   phoneVerified: boolean("phone_verified").notNull().default(false),
+  /** Set when an account is retired (e.g. sample accounts). It cannot sign in and is left out of listings and admin figures. */
+  archivedAt: timestamp("archived_at"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });

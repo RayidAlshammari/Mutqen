@@ -10,6 +10,17 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   serverExternalPackages: ["@electric-sql/pglite"],
+  // The platform lives on its own domain; the old Vercel address forwards to it, path included.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "mutqen-launch.vercel.app" }],
+        destination: "https://mutqen.cc.cd/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

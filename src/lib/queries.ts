@@ -1,11 +1,17 @@
 import "server-only";
 import { and, asc, desc, eq, ilike, inArray, lte, or, sql, type SQL } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
+import type { AnyColumn } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { autoCompleteStaleOrders } from "./order-lifecycle";
 import type { Category, OrderStatus } from "@/db/schema";
 
 const { service, sellerProfile, user, review, order, orderEvent } = schema;
+
+/** True when the user column is empty or points to an active account. Retired sample accounts stay out of admin figures. */
+const notArchived = (col: AnyColumn) =>
+  sql`(${col} is null or ${col} not in (select "id" from "user" where "archived_at" is not null))`;
+const ARCHIVED_IDS = sql`(select "id" from "user" where "archived_at" is not null)`;
 
 export type ServiceFilters = {
   category?: Category;
@@ -95,8 +101,14 @@ export async function getService(id: string) {
 }
 
 export async function getSeller(userId: string) {
-  const [profile] = await db.select().from(sellerProfile).where(eq(sellerProfile.userId, userId)).limit(1);
-  if (!profile) return null;
+  const [row] = await db
+    .select({ profile: sellerProfile, archivedAt: user.archivedAt })
+    .from(sellerProfile)
+    .innerJoin(user, eq(user.id, sellerProfile.userId))
+    .where(eq(sellerProfile.userId, userId))
+    .limit(1);
+  if (!row || row.archivedAt) return null;
+  const { profile } = row;
   const services = await listServicesBySeller(userId, true);
   const reviews = await db
     .select({ id: review.id, rating: review.rating, comment: review.comment, createdAt: review.createdAt, buyerName: user.name, serviceTitle: service.title })
@@ -192,24 +204,27 @@ export async function platformStats() {
       completedGmv: sql<number>`coalesce(sum(${order.price}) filter (where ${order.status} = 'completed'), 0)`.mapWith(Number),
       revenue: sql<number>`coalesce(sum(${order.buyerFee} + ${order.platformCommission} + ${order.managedFee}) filter (where ${order.status} = 'completed'), 0)`.mapWith(Number),
       escrow: sql<number>`coalesce(sum(${order.price} + ${order.buyerFee} + ${order.managedFee}) filter (where ${order.status} not in ('completed','cancelled')), 0)`.mapWith(Number),
-      repeatBuyers: sql<number>`(select count(*) from (select buyer_id from "order" group by buyer_id having count(*) > 1) t)`.mapWith(Number),
+      repeatBuyers: sql<number>`(select count(*) from (select buyer_id from "order" where buyer_id not in ${ARCHIVED_IDS} group by buyer_id having count(*) > 1) t)`.mapWith(Number),
       buyers: sql<number>`count(distinct ${order.buyerId})`.mapWith(Number),
     })
-    .from(order);
+    .from(order)
+    .where(notArchived(order.buyerId));
   const [u] = await db
     .select({
       users: sql<number>`count(*)`.mapWith(Number),
       sellers: sql<number>`count(*) filter (where ${user.role} = 'seller')`.mapWith(Number),
     })
-    .from(user);
+    .from(user)
+    .where(sql`${user.archivedAt} is null`);
   const [sp] = await db
     .select({
       approved: sql<number>`count(*) filter (where ${sellerProfile.status} = 'approved')`.mapWith(Number),
       pending: sql<number>`count(*) filter (where ${sellerProfile.status} = 'pending')`.mapWith(Number),
     })
-    .from(sellerProfile);
+    .from(sellerProfile)
+    .where(notArchived(sellerProfile.userId));
   const [w] = await db.select({ n: sql<number>`count(*)`.mapWith(Number) }).from(schema.waitlist);
-  const [rv] = await db.select({ avg: sql<number>`coalesce(avg(${review.rating}), 0)`.mapWith(Number) }).from(review);
+  const [rv] = await db.select({ avg: sql<number>`coalesce(avg(${review.rating}), 0)`.mapWith(Number) }).from(review).where(notArchived(review.buyerId));
   return { ...o, ...u, ...sp, waitlist: w.n, avgRating: rv.avg };
 }
 
@@ -218,7 +233,7 @@ export async function pendingSellers() {
     .select({ profile: sellerProfile, email: user.email })
     .from(sellerProfile)
     .innerJoin(user, eq(user.id, sellerProfile.userId))
-    .where(eq(sellerProfile.status, "pending"))
+    .where(and(eq(sellerProfile.status, "pending"), sql`${user.archivedAt} is null`))
     .orderBy(asc(sellerProfile.createdAt));
 }
 
@@ -235,6 +250,7 @@ export async function recentOrdersAdmin(limit = 15) {
     })
     .from(order)
     .innerJoin(service, eq(service.id, order.serviceId))
+    .where(notArchived(order.buyerId))
     .orderBy(desc(order.createdAt))
     .limit(limit);
 }
@@ -272,13 +288,13 @@ export async function listAllOrders(status?: string, limit = 200) {
     .innerJoin(service, eq(service.id, order.serviceId))
     .innerJoin(buyer, eq(buyer.id, order.buyerId))
     .innerJoin(seller, eq(seller.id, order.sellerId))
-    .where(status ? eq(order.status, status as OrderStatus) : undefined)
+    .where(and(notArchived(order.buyerId), status ? eq(order.status, status as OrderStatus) : undefined))
     .orderBy(desc(order.createdAt))
     .limit(limit);
 }
 
 export async function orderStatusCounts() {
-  const rows = await db.select({ status: order.status, n: sql<number>`count(*)`.mapWith(Number) }).from(order).groupBy(order.status);
+  const rows = await db.select({ status: order.status, n: sql<number>`count(*)`.mapWith(Number) }).from(order).where(notArchived(order.buyerId)).groupBy(order.status);
   return Object.fromEntries(rows.map((r) => [r.status, r.n])) as Record<string, number>;
 }
 
@@ -298,7 +314,7 @@ export async function lateOrders(limit = 10) {
     .from(order)
     .innerJoin(service, eq(service.id, order.serviceId))
     .innerJoin(user, eq(user.id, order.sellerId))
-    .where(and(inArray(order.status, ["in_progress", "revision_requested"]), sql`${order.dueAt} < now()`))
+    .where(and(notArchived(order.buyerId), inArray(order.status, ["in_progress", "revision_requested"]), sql`${order.dueAt} < now()`))
     .orderBy(asc(order.dueAt))
     .limit(limit);
 }
@@ -309,7 +325,7 @@ export async function disputedOrders() {
     .from(order)
     .innerJoin(service, eq(service.id, order.serviceId))
     .innerJoin(user, eq(user.id, order.buyerId))
-    .where(eq(order.status, "disputed"))
+    .where(and(notArchived(order.buyerId), eq(order.status, "disputed")))
     .orderBy(asc(order.createdAt));
 }
 
@@ -320,7 +336,7 @@ export async function managedRequests() {
     .from(managedRequest)
     .innerJoin(brief, eq(brief.id, managedRequest.briefId))
     .innerJoin(user, eq(user.id, managedRequest.buyerId))
-    .where(inArray(managedRequest.status, ["new", "offered"]))
+    .where(and(notArchived(managedRequest.buyerId), inArray(managedRequest.status, ["new", "offered"])))
     .orderBy(asc(managedRequest.createdAt));
 }
 
@@ -329,7 +345,7 @@ export async function approvedSellers() {
     .select({ profile: sellerProfile, email: user.email })
     .from(sellerProfile)
     .innerJoin(user, eq(user.id, sellerProfile.userId))
-    .where(eq(sellerProfile.status, "approved"))
+    .where(and(eq(sellerProfile.status, "approved"), sql`${user.archivedAt} is null`))
     .orderBy(desc(sellerProfile.reviewedAt));
 }
 
@@ -341,15 +357,17 @@ export async function funnelStats() {
       started: sql<number>`count(*)`.mapWith(Number),
       ready: sql<number>`count(*) filter (where ${brief.structured} is not null)`.mapWith(Number),
     })
-    .from(brief);
+    .from(brief)
+    .where(notArchived(brief.ownerId));
   const [o] = await db
     .select({
       ordered: sql<number>`count(distinct ${order.briefId}) filter (where ${order.briefId} is not null)`.mapWith(Number),
-      repeatBuyers: sql<number>`(select count(*) from (select buyer_id from "order" where status <> 'cancelled' group by buyer_id having count(*) > 1) t)`.mapWith(Number),
+      repeatBuyers: sql<number>`(select count(*) from (select buyer_id from "order" where status <> 'cancelled' and buyer_id not in ${ARCHIVED_IDS} group by buyer_id having count(*) > 1) t)`.mapWith(Number),
       payoutsDue: sql<number>`count(distinct ${order.sellerId}) filter (where ${order.status} = 'completed' and ${order.payoutStatus} = 'due')`.mapWith(Number),
       heldForReview: sql<number>`count(*) filter (where ${order.heldForReview} and ${order.status} in ('sample_review','delivered'))`.mapWith(Number),
     })
-    .from(order);
+    .from(order)
+    .where(notArchived(order.buyerId));
   return { ...b, ...o };
 }
 
@@ -359,5 +377,5 @@ export async function heldOrders() {
     .from(order)
     .innerJoin(service, eq(service.id, order.serviceId))
     .innerJoin(user, eq(user.id, order.sellerId))
-    .where(and(eq(order.heldForReview, true), inArray(order.status, ["sample_review", "delivered"])));
+    .where(and(notArchived(order.buyerId), eq(order.heldForReview, true), inArray(order.status, ["sample_review", "delivered"])));
 }

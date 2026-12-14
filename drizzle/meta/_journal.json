@@ -36,6 +36,13 @@
       "when": 1794698208408,
       "tag": "0004_fairness",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797260394680,
+      "tag": "0005_archive_sample_data",
+      "breakpoints": true
     }
   ]
 }

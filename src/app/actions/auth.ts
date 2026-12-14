@@ -17,6 +17,7 @@ function authErrorMessage(e: unknown): string {
   const msg = e instanceof Error ? e.message : String(e);
   if (/already exists|exist/i.test(msg)) return "هذا البريد مسجل مسبقاً، جرّب تسجيل الدخول.";
   if (/invalid email or password|invalid password|credentials/i.test(msg)) return "البريد أو كلمة المرور غير صحيحة.";
+  if (/archived/i.test(msg)) return "هذا الحساب موقوف.";
   if (/password.*short|too short/i.test(msg)) return "كلمة المرور قصيرة، استخدم 8 أحرف على الأقل.";
   return "تعذر إكمال العملية، حاول مرة أخرى.";
 }

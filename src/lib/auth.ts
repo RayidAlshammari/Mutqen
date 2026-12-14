@@ -1,4 +1,6 @@
 import { betterAuth } from "better-auth";
+import { APIError } from "better-auth/api";
+import { eq } from "drizzle-orm";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
 import { db, schema } from "@/db";
@@ -45,6 +47,17 @@ export const auth = betterAuth({
   },
   session: {
     expiresIn: 60 * 60 * 24 * 14,
+  },
+  // Retired accounts (archived_at set) cannot start a session.
+  databaseHooks: {
+    session: {
+      create: {
+        before: async (s) => {
+          const [u] = await db.select({ archivedAt: schema.user.archivedAt }).from(schema.user).where(eq(schema.user.id, s.userId)).limit(1);
+          if (u?.archivedAt) throw new APIError("FORBIDDEN", { message: "Account archived" });
+        },
+      },
+    },
   },
   // Limits for calls that reach /api/auth directly. Stored in Postgres, because an
   // in-memory counter resets on every serverless instance and would not limit anything.
