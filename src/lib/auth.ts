@@ -8,6 +8,12 @@ import { hit } from "./rate-limit";
 export const auth = betterAuth({
   appName: "متقن",
   baseURL: process.env.BETTER_AUTH_URL,
+  // Both addresses stay valid while the site moves to its own domain.
+  trustedOrigins: [
+    "https://mutqen.cc.cd",
+    "https://mutqen-launch.vercel.app",
+    ...(process.env.TRUSTED_ORIGINS ?? "").split(",").map((o) => o.trim()).filter(Boolean),
+  ],
   secret: process.env.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, {
     provider: "pg",
