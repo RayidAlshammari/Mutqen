@@ -27,8 +27,12 @@ export async function sendEmail(to: string, subject: string, text: string, href?
       body: JSON.stringify({ from: process.env.EMAIL_FROM, to, subject: `${SITE.name}: ${subject}`, html, text: `${text}\n${link}` }),
       signal: AbortSignal.timeout(4000),
     });
+    // A refused email must not fail the action, but it must show in the logs: a reset link
+    // that never arrives otherwise looks exactly like one that did. The address is not logged.
+    if (!res.ok) console.error(`email: Resend refused the message (${res.status})`);
     return res.ok;
-  } catch {
+  } catch (e) {
+    console.error(`email: Resend could not be reached (${e instanceof Error ? e.name : "error"})`);
     return false;
   }
 }

@@ -33,7 +33,10 @@ export const auth = betterAuth({
     resetPasswordTokenExpiresIn: 60 * 30,
     revokeSessionsOnPasswordReset: true,
     // The link opens our own page, which submits the token with the new password.
+    // Retired accounts get no reset link: they cannot sign in, and their addresses are not real inboxes.
     sendResetPassword: async ({ user, token }) => {
+      const [u] = await db.select({ archivedAt: schema.user.archivedAt }).from(schema.user).where(eq(schema.user.id, user.id)).limit(1);
+      if (!u || u.archivedAt) return;
       await sendEmail(user.email, "إعادة تعيين كلمة المرور", "طلبت إعادة تعيين كلمة المرور. الرابط صالح لمدة 30 دقيقة. إذا ما طلبتها، تجاهل هذي الرسالة.", `/reset-password?token=${encodeURIComponent(token)}`);
     },
   },
