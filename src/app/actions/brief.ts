@@ -8,7 +8,7 @@ import { db, schema } from "@/db";
 import { newId } from "@/lib/id";
 import { getCurrentUser } from "@/lib/session";
 import { clientIp, hit, LIMITS } from "@/lib/rate-limit";
-import { composeBrief, missingRequired, startBrief, QUESTION_BANK } from "@/lib/brief";
+import { composeBrief, missingRequired, questionsFor, startBrief, QUESTION_BANK } from "@/lib/brief";
 import type { Category } from "@/db/schema";
 import { ensureBriefKey, loadOwnBrief } from "@/lib/brief-access";
 import { cleanText } from "@/lib/ai";
@@ -53,7 +53,7 @@ export async function startBriefAction(_: BriefState, formData: FormData): Promi
 
   let started = await startBrief(text);
   // The chosen service decides the category, whatever the wording suggests.
-  if (forced && started.category !== forced) started = { category: forced, questions: QUESTION_BANK[forced], source: "fallback" };
+  if (forced && started.category !== forced) started = { category: forced, questions: questionsFor(forced), source: "fallback" };
   const id = newId("b_");
   await db.insert(brief).values({
     id,
@@ -72,7 +72,9 @@ export async function startBriefAction(_: BriefState, formData: FormData): Promi
 
 const asset = z.object({ label: z.string().trim().min(1).max(80), url: httpUrl() });
 const composeSchema = z.object({
-  answers: z.array(z.object({ id: z.string().max(40), a: z.string().trim().max(600) })).max(8),
+  answers: z.array(z.object({ id: z.string().max(40), a: z.string().trim().max(600) })).max(12),
+  /** From the asset list: which items the client has. */
+  have: z.string().trim().max(400).optional(),
   style: z.array(z.string().trim().max(40)).max(6),
   colors: z.array(z.string().trim().max(60)).max(3),
   references: z.array(httpUrl("رابط المرجع لازم يبدأ بـ https://")).max(4),
@@ -91,6 +93,8 @@ export async function composeBriefAction(briefId: string, payload: unknown): Pro
   const answers = own.brief.questions
     .map((q) => ({ id: q.id, q: q.q, a: cleanText(parsed.data.answers.find((x) => x.id === q.id)?.a ?? "", 600) }))
     .filter((x) => x.a);
+  const have = cleanText(parsed.data.have ?? "", 400);
+  if (have) answers.push({ id: "have", q: "وش عندك جاهز؟", a: have });
   // Briefs made before required questions existed carry no flag: fall back to the bank's.
   const bank = QUESTION_BANK[own.brief.category];
   const questions = own.brief.questions.map((q) => ({ ...q, required: q.required ?? bank.find((b) => b.id === q.id)?.required }));

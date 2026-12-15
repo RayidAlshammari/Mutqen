@@ -199,6 +199,20 @@ export type StructuredBrief = {
   budgetHint?: string;
 };
 
+/** One brief question as stored. page: which wizard page it sits on; showWhen "design": only when the order includes design. */
+export type BriefQuestionRow = {
+  id: string;
+  q: string;
+  hint?: string;
+  options?: string[];
+  multi?: boolean;
+  required?: boolean;
+  page?: "scope" | "look" | "assets";
+  showWhen?: "design";
+  /** Answer filled in from the client's first sentence; they confirm or edit it. */
+  prefill?: string;
+};
+
 // A brief the client builds with the assistant before choosing a freelancer.
 // status: draft | ready | ordered | managed
 export const brief = pgTable(
@@ -210,7 +224,7 @@ export const brief = pgTable(
     ownerKey: text("owner_key"),
     input: text("input").notNull(),
     category: text("category").$type<Category>().notNull(),
-    questions: jsonb("questions").$type<{ id: string; q: string; hint?: string; options?: string[]; multi?: boolean; required?: boolean }[]>().notNull().default([]),
+    questions: jsonb("questions").$type<BriefQuestionRow[]>().notNull().default([]),
     /** Set when the client started from a specific service page. */
     serviceId: text("service_id"),
     tier: text("tier"),

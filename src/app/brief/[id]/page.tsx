@@ -8,6 +8,7 @@ import { ManagedForm, SummaryEditor } from "@/components/brief-forms";
 import { cancelManagedAction, reopenBriefAction } from "@/app/actions/brief";
 import { db, schema } from "@/db";
 import { loadOwnBrief } from "@/lib/brief-access";
+import { ASSET_ITEMS } from "@/lib/brief";
 import { MANAGED_FEE } from "@/lib/constants";
 import { recommendFor, type Recommendation } from "@/lib/match";
 import { getService } from "@/lib/queries";
@@ -120,11 +121,12 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
       colors: sb?.colors ?? [],
       references: sb?.references ?? [],
       assets: sb?.assets ?? [],
+      have: sb?.answers?.find((a) => a.q === "وش عندك جاهز؟")?.a,
     };
     return (
       <Container className="max-w-3xl py-10">
         <h1 className="mb-6 text-2xl font-bold text-brand-950 sm:text-3xl">نرتّب طلبك</h1>
-        <BriefWizard briefId={id} category={b.category} input={b.input} questions={b.questions} initial={initial} uploads={uploadsEnabled()} />
+        <BriefWizard briefId={id} category={b.category} input={b.input} questions={b.questions} initial={initial} uploads={uploadsEnabled()} assetItems={ASSET_ITEMS[b.category]} />
       </Container>
     );
   }

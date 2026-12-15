@@ -113,8 +113,6 @@ export const SAUDI_CITIES = ["الرياض", "جدة", "الدمام", "مكة �
 export const STYLE_CHOICES: [string, string][] = [
   ["كلاسيكي", "عصري"],
   ["هادئ", "جريء"],
-  ["رسمي", "مرح"],
-  ["بسيط", "غني بالتفاصيل"],
 ];
 
 export const PALETTES: { name: string; colors: string[] }[] = [

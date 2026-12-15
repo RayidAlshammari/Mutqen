@@ -79,14 +79,43 @@ describe("guided brief (offline fallback)", () => {
       references: [],
       assets: [],
     });
-    expect(brief.deliverables[0]).toContain("12 منشور + 4 ستوري");
+    expect(brief.deliverables[0]).toContain("12 منشور");
     expect(brief.deliverables[0]).toContain("اقتراح متقن");
     expect(brief.acceptance?.[0]).toMatch(/12/);
+    // Price and time come from the catalog (12 posts, no design picked), not from the model.
+    expect(brief.budgetHint).toBe("٣٠٠ إلى ١٬٢٠٠ ر.س");
   });
 
   it("knows which required questions are still unanswered", () => {
-    expect(missingRequired(QUESTION_BANK.content, { business: "كافيه" })).toEqual(["كم قطعة تحتاج؟", "لأي منصة؟"]);
-    expect(missingRequired(QUESTION_BANK.code, { business: "متجر", type: "شات بوت", users: "العملاء يسألون عن الطلبات" })).toEqual([]);
+    expect(missingRequired(QUESTION_BANK.content, { business: "كافيه" })).toEqual(["كم قطعة تحتاج؟", "لأي منصة؟", "تبي نص فقط، أو نص مع تصميم؟"]);
+    expect(missingRequired(QUESTION_BANK.code, { business: "متجر", type: "شات بوت", users: "العملاء يسألون عن الطلبات" })).toEqual(["وش اللي يخليك تقول: هذا مضبوط؟"]);
+    expect(missingRequired(QUESTION_BANK.code, { business: "متجر", type: "شات بوت", users: "العملاء يسألون", must: "يرد خلال دقيقة" })).toEqual([]);
+  });
+
+  it("keeps the v1.0 page order: scope, then look & voice, then assets & must-haves", () => {
+    const pages = (c: keyof typeof QUESTION_BANK) => QUESTION_BANK[c].map((q) => q.page);
+    expect(pages("content")).toEqual(["scope", "scope", "scope", "scope", "scope", "look", "assets"]);
+    expect(pages("media")).toEqual(["scope", "scope", "scope", "scope", "assets"]);
+    expect(pages("code")).toEqual(["scope", "scope", "scope", "scope", "scope"]);
+  });
+
+  it("puts the client's definition of done first in a code brief's acceptance criteria", async () => {
+    const { brief } = await composeBrief({
+      input: "أبي صفحة حجز لعيادتي",
+      category: "code",
+      answers: [
+        { id: "business", q: "وش نشاطك، ومين عملاؤك؟", a: "عيادة أسنان" },
+        { id: "type", q: "وش تبي ينبني؟", a: "صفحة هبوط" },
+        { id: "users", q: "مين بيستخدمه؟", a: "المرضى يحجزون موعد" },
+        { id: "must", q: "وش اللي يخليك تقول: هذا مضبوط؟", a: "الحجز من الجوال في أقل من دقيقة" },
+      ],
+      style: [],
+      colors: [],
+      references: [],
+      assets: [],
+    });
+    expect(brief.acceptance?.[0]).toBe("الحجز من الجوال في أقل من دقيقة");
+    expect(brief.budgetHint).toBe("٦٠٠ إلى ٢٬٥٠٠ ر.س");
   });
 
   it("picks a default size from the kind of media work", () => {
