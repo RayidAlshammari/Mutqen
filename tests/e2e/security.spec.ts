@@ -56,11 +56,11 @@ test("freelancer cannot order their own service or save script links", async ({ 
   await login(page, DEMO.seller);
   await page.goto("/seller/services");
   const href = await page.locator('a[href^="/services/s_"]').first().getAttribute("href");
-  await buildBrief(page, "أبي منشورات انستقرام لمحل حلويات", `/brief?service=${href!.split("/")[2]}&tier=basic`);
-  // Her own services are never recommended to her, and the direct link is refused.
-  await expect(page.locator(`a[href*="service=${href!.split("/")[2]}"]`)).toHaveCount(0);
-  await page.goto(`/order/new?brief=${new URL(page.url()).pathname.split("/")[2]}&service=${href!.split("/")[2]}&tier=basic`);
-  await expect(page.getByText("ما تقدر تطلب خدمتك أنت.")).toBeVisible();
+  // A freelancer account sells; the request flow is for clients, so it is not offered and its page sends them back.
+  await expect(page.getByRole("banner").getByRole("link", { name: "اطلب خدمة" })).toHaveCount(0);
+  await expect(page.getByRole("banner").getByRole("link", { name: "خدماتي" }).first()).toBeVisible();
+  await page.goto(`/brief?service=${href!.split("/")[2]}&tier=basic`);
+  await page.waitForURL("**/dashboard");
 
   await page.goto("/seller/profile");
   await page.fill("input[name=pf_title_3]", "عمل");

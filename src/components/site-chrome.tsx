@@ -37,9 +37,16 @@ export async function SiteHeader() {
                 {CATEGORIES[c].label}
               </Link>
             ))}
-            <Link href="/brief" className="hover:text-brand-700">
-              اطلب خدمة
-            </Link>
+            {/* Freelancers sell on Mutqen; requesting a service is the client's path. */}
+            {user?.role === "seller" ? (
+              <Link href="/seller/services" className="hover:text-brand-700">
+                خدماتي
+              </Link>
+            ) : (
+              <Link href="/brief" className="hover:text-brand-700">
+                اطلب خدمة
+              </Link>
+            )}
             <Link href="/how-it-works" className="hover:text-brand-700">
               كيف يعمل
             </Link>
@@ -103,9 +110,15 @@ export async function SiteHeader() {
             {CATEGORIES[c].icon} {CATEGORIES[c].label}
           </Link>
         ))}
-        <Link href="/brief" className="shrink-0 rounded-full bg-brand-700 px-3 py-1 text-white">
-          اطلب خدمة
-        </Link>
+        {user?.role === "seller" ? (
+          <Link href="/seller/services" className="shrink-0 rounded-full bg-brand-700 px-3 py-1 text-white">
+            خدماتي
+          </Link>
+        ) : (
+          <Link href="/brief" className="shrink-0 rounded-full bg-brand-700 px-3 py-1 text-white">
+            اطلب خدمة
+          </Link>
+        )}
       </nav>
     </header>
   );

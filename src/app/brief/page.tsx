@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { Card, Container, LinkButton } from "@/components/ui";
 import { BriefStart } from "@/components/brief-start";
@@ -21,6 +22,8 @@ const STEPS = [
 export default async function BriefStartPage({ searchParams }: { searchParams: Promise<{ q?: string; service?: string; tier?: string }> }) {
   const sp = await searchParams;
   const user = await getCurrentUser();
+  // A freelancer account sells on Mutqen; the request flow is for clients.
+  if (user?.role === "seller") redirect("/dashboard");
   const picked = sp.service ? await getService(sp.service) : null;
   const key = await readBriefKey();
   const mine = user ? eq(schema.brief.ownerId, user.id) : key ? and(eq(schema.brief.ownerKey, key), isNull(schema.brief.ownerId)) : null;
