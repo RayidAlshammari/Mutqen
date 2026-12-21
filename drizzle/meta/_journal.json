@@ -50,6 +50,13 @@
       "when": 1797881156198,
       "tag": "0006_reopen_demo_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797892759000,
+      "tag": "0007_clean_demo_history",
+      "breakpoints": true
     }
   ]
 }
