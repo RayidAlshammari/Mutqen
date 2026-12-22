@@ -105,7 +105,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
         <div>
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-brand-50 px-4 py-3 ring-1 ring-brand-100">
             <p className="text-sm text-brand-900">
-              مو متأكد وش تختار؟ <strong>اكتب احتياجك بجملة</strong> ومتقن يرشّح لك ثلاثة مستقلين.
+              مو متأكد وش تختار؟ <strong>اكتب احتياجك بجملة</strong> ومتقن يرشّح لك المستقلين المناسبين.
             </p>
             <LinkButton href="/brief" size="sm">
               رشّحوا لي

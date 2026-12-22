@@ -42,7 +42,7 @@ export function BriefStart({ initial, serviceId, tier }: { initial?: string; ser
       </div>
       <FormError message={state?.error} />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs leading-5 text-stone-500">ما تحتاج تكتب تفاصيل. بنسألك 5 أسئلة قصيرة ونكتب الملخص عنك.</p>
+        <p className="text-xs leading-5 text-stone-500">ما تحتاج تكتب تفاصيل. بنسألك أسئلة قصيرة حسب طلبك، ونكتب الملخص عنك.</p>
         <Button type="submit" size="lg" disabled={pending}>
           {pending ? "نجهّز أسئلتك…" : "التالي"}
         </Button>
