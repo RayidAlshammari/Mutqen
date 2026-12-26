@@ -52,7 +52,7 @@ export function LinkButton({
 /* ───────── Surfaces ───────── */
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-3xl bg-sand-100 ring-1 ring-sand-200/70", className)} {...props} />;
+  return <div className={cn("rounded-2xl bg-sand-100 ring-1 ring-sand-200/70", className)} {...props} />;
 }
 
 export function Container({ className, ...props }: ComponentProps<"div">) {
@@ -112,7 +112,7 @@ export function Label({ className, ...props }: ComponentProps<"label">) {
 }
 
 const field =
-  "w-full rounded-2xl bg-white px-4 py-2.5 text-[15px] ring-1 ring-sand-300 transition placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-focus";
+  "w-full rounded-xl bg-white px-4 py-2.5 text-[15px] ring-1 ring-sand-300 transition placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-focus";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(field, "h-11", className)} {...props} />;
@@ -132,7 +132,7 @@ export function Hint({ children }: { children: ReactNode }) {
 
 export function FormError({ message }: { message?: string | null }) {
   if (!message) return null;
-  return <p className="rounded-2xl bg-red-50 px-4 py-2.5 text-sm text-red-700 ring-1 ring-red-200">{message}</p>;
+  return <p className="rounded-xl bg-red-50 px-4 py-2.5 text-sm text-red-700 ring-1 ring-red-200">{message}</p>;
 }
 
 /* ───────── Misc ───────── */
@@ -174,7 +174,7 @@ export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
 
 export function EmptyState({ title, text, action }: { title: string; text?: string; action?: ReactNode }) {
   return (
-    <div className="rounded-3xl border border-dashed border-sand-300 bg-sand-50 px-6 py-12 text-center">
+    <div className="rounded-2xl border border-dashed border-sand-300 bg-sand-50 px-6 py-12 text-center">
       <p className="text-lg font-semibold text-brand-950">{title}</p>
       {text && <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-stone-600">{text}</p>}
       {action && <div className="mt-5">{action}</div>}

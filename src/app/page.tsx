@@ -55,7 +55,7 @@ export default async function Home() {
               متقن يسألك أسئلة قصيرة، يكتب ملخص الطلب عنك، ويرشّح لك المستقلين اللي يطابقون طلبك في المحتوى والميديا والبرمجة، وكلهم اجتازوا اختباراً عملياً. تدفع السعر المعروض فقط، والمبلغ محجوز لين تعتمد التسليم.
             </p>
 
-            <form action={heroSearchAction} className="mt-8 rounded-[30px] bg-white p-2 shadow-xl">
+            <form action={heroSearchAction} className="mt-8 rounded-3xl bg-white p-2 shadow-xl">
               <label htmlFor="hero-q" className="sr-only">
                 وش تبي تنجز؟
               </label>
@@ -156,7 +156,7 @@ export default async function Home() {
         <p className="mt-2 text-stone-600">اختر المجال، أو اكتب احتياجك ومتقن يحدده لك.</p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {CATEGORY_KEYS.map((c) => (
-            <Link key={c} href={`/services?category=${c}`} className={`cover-${c} pattern-dots lift group relative overflow-hidden rounded-3xl p-6 text-white`}>
+            <Link key={c} href={`/services?category=${c}`} className={`cover-${c} pattern-dots lift group relative overflow-hidden rounded-2xl p-6 text-white`}>
               <span className="text-4xl">{CATEGORIES[c].icon}</span>
               <p className="mt-4 text-2xl font-bold">{CATEGORIES[c].label}</p>
               <p className="mt-1 text-sm leading-6 text-white/85">{CATEGORIES[c].description}</p>
@@ -170,7 +170,7 @@ export default async function Home() {
 
       {/* ───────── How it works ───────── */}
       <Container className="mt-20">
-        <div className="grid gap-10 rounded-[30px] bg-sand-100 p-8 md:grid-cols-[1fr_2fr] md:p-12">
+        <div className="grid gap-10 rounded-3xl bg-sand-100 p-8 md:grid-cols-[1fr_2fr] md:p-12">
           <div>
             <h2 className="text-2xl font-bold text-brand-950 sm:text-3xl">كيف يشتغل متقن؟</h2>
             <p className="mt-3 leading-7 text-stone-600">من الجملة الأولى للتسليم في 4 خطوات، والمبلغ محفوظ طول الوقت.</p>
@@ -218,7 +218,7 @@ export default async function Home() {
       {/* ───────── Why not a generic marketplace ───────── */}
       <Container className="mt-20">
         <h2 className="text-2xl font-bold text-brand-950 sm:text-3xl">وش يفرق متقن؟</h2>
-        <div className="mt-6 overflow-x-auto rounded-3xl ring-1 ring-sand-200">
+        <div className="mt-6 overflow-x-auto rounded-2xl ring-1 ring-sand-200">
           <table className="w-full min-w-[560px] bg-white text-sm">
             <thead className="bg-sand-100 text-right text-brand-950">
               <tr>
@@ -250,7 +250,7 @@ export default async function Home() {
       {/* ───────── Freelancers ───────── */}
       {!user && (
       <Container className="mt-20">
-        <div className="grid items-center gap-8 rounded-[30px] bg-sand-100 p-8 md:grid-cols-2 md:p-12">
+        <div className="grid items-center gap-8 rounded-3xl bg-sand-100 p-8 md:grid-cols-2 md:p-12">
           <div>
             <h2 className="text-2xl font-bold text-brand-950 sm:text-3xl">تتقن أدوات الذكاء الاصطناعي؟ حوّلها لدخل</h2>
             <p className="mt-3 leading-7 text-stone-700">
@@ -262,7 +262,7 @@ export default async function Home() {
           </div>
           <ul className="space-y-3 text-[15px]">
             {["سجّل وعبّي ملفك من سيرتك الذاتية", "نفّذ مهمة عملية صغيرة وارفع ناتجها", "فريق متقن يراجع شغلك ويوثّق ملفك", "أضف خدماتك واستقبل طلبات بملخص واضح"].map((s, i) => (
-              <li key={s} className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-sand-200">
+              <li key={s} className="flex items-center gap-3 rounded-xl bg-white p-3 ring-1 ring-sand-200">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">{num(i + 1)}</span>
                 {s}
               </li>

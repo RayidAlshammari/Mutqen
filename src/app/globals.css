@@ -74,6 +74,11 @@
 
   /* Focus #25BFB6 */
   --color-focus: #25bfb6;
+
+  /* Corner radii from the UI/UX handover: fields 16, cards 24, sections 30, buttons pill */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.875rem;
 }
 
 html {

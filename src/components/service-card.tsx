@@ -32,7 +32,7 @@ export function ServiceCard(s: ServiceCardProps) {
   return (
     <Link
       href={`/services/${s.id}`}
-      className="lift group flex flex-col overflow-hidden rounded-3xl bg-white ring-1 ring-sand-200 hover:shadow-lg hover:ring-brand-200"
+      className="lift group flex flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-sand-200 hover:shadow-lg hover:ring-brand-200"
     >
       <ServiceCover category={s.category} title={CATEGORIES[s.category].label} className="h-28" />
       <div className="flex flex-1 flex-col p-4">

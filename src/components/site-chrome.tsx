@@ -65,7 +65,7 @@ export async function SiteHeader() {
                 <Avatar name={user.name} size={32} />
                 <span className="hidden text-sm font-semibold sm:inline">{user.name.split(" ")[0]}</span>
               </summary>
-              <div className="absolute left-0 mt-2 w-56 overflow-hidden rounded-3xl bg-white p-1.5 shadow-lg ring-1 ring-sand-200">
+              <div className="absolute left-0 mt-2 w-56 overflow-hidden rounded-2xl bg-white p-1.5 shadow-lg ring-1 ring-sand-200">
                 {user.role === "admin" ? (
                   <>
                     <MenuLink href="/admin">لوحة الإدارة</MenuLink>
@@ -84,7 +84,7 @@ export async function SiteHeader() {
                 {user.role === "seller" && <MenuLink href="/seller/profile">ملفي كمستقل</MenuLink>}
                 <MenuLink href="/dashboard/settings">الإعدادات</MenuLink>
                 <form action={signOutAction}>
-                  <button className="w-full rounded-2xl px-3 py-2 text-right text-sm text-red-700 hover:bg-red-50">تسجيل الخروج</button>
+                  <button className="w-full rounded-xl px-3 py-2 text-right text-sm text-red-700 hover:bg-red-50">تسجيل الخروج</button>
                 </form>
               </div>
             </details>
@@ -123,7 +123,7 @@ export async function SiteHeader() {
 
 function MenuLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="block rounded-2xl px-3 py-2 text-sm hover:bg-sand-100">
+    <Link href={href} className="block rounded-xl px-3 py-2 text-sm hover:bg-sand-100">
       {children}
     </Link>
   );
