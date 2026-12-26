@@ -18,7 +18,7 @@ export default async function FreelancerPage({ params }: { params: Promise<{ id:
   return (
     <Container className="py-10">
       <Card className="overflow-hidden">
-        <div className="pattern-dots h-28 bg-brand-800" />
+        <div className="fluted-glass h-28" />
         <div className="-mt-12 flex flex-wrap items-end justify-between gap-4 px-6 pb-6">
           <div className="flex items-end gap-4">
             <span className="rounded-full ring-4 ring-white">

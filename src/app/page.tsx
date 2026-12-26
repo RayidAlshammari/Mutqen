@@ -34,24 +34,28 @@ export default async function Home() {
   return (
     <>
       {/* ───────── Hero ───────── */}
-      <section className="relative overflow-hidden bg-brand-900 text-white">
-        <div className="pattern-dots absolute inset-0" aria-hidden />
-        <div className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-saffron-500/20 blur-3xl" aria-hidden />
+      <section className="relative overflow-hidden bg-night text-white">
+        {/* Dot hands: main cover only (Brand Guideline v01, p.14). */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-[70%] bg-[url('/brand/hero-hands.webp')] bg-cover bg-bottom opacity-45 md:opacity-60"
+          aria-hidden
+        />
+        <div className="absolute inset-0 bg-linear-to-b from-night via-night/85 to-night/30" aria-hidden />
         <Container className="relative grid gap-12 py-16 md:grid-cols-[1.2fr_1fr] md:py-24">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm ring-1 ring-white/20">
-              <span className="h-2 w-2 rounded-full bg-saffron-400" /> مستقلون موثّقون يشتغلون بالذكاء الاصطناعي
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm text-night-text ring-1 ring-white/20 backdrop-blur">
+              <span className="h-2 w-2 rounded-full bg-mint" /> مستقلون موثّقون يشتغلون بالذكاء الاصطناعي
             </span>
             <h1 className="mt-6 text-4xl font-bold leading-[1.35] sm:text-5xl sm:leading-[1.3]">
-              قل وش تحتاج <span className="text-saffron-400">بجملة وحدة</span>
+              قل وش تحتاج <span className="text-brand-gradient-dark">بجملة وحدة</span>
               <br />
               والملخص والمستقل علينا
             </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-brand-100">
+            <p className="mt-5 max-w-xl text-lg leading-8 text-night-muted">
               متقن يسألك أسئلة قصيرة، يكتب ملخص الطلب عنك، ويرشّح لك المستقلين اللي يطابقون طلبك في المحتوى والميديا والبرمجة، وكلهم اجتازوا اختباراً عملياً. تدفع السعر المعروض فقط، والمبلغ محجوز لين تعتمد التسليم.
             </p>
 
-            <form action={heroSearchAction} className="mt-8 rounded-2xl bg-white p-2 shadow-xl">
+            <form action={heroSearchAction} className="mt-8 rounded-[30px] bg-white p-2 shadow-xl">
               <label htmlFor="hero-q" className="sr-only">
                 وش تبي تنجز؟
               </label>
@@ -60,9 +64,9 @@ export default async function Home() {
                   id="hero-q"
                   name="q"
                   placeholder="مثال: أبي شعار وهوية لمقهى مختص بفتحه في حائل"
-                  className="h-12 flex-1 rounded-xl px-4 text-[15px] text-ink placeholder:text-stone-400 focus:outline-none"
+                  className="h-12 flex-1 rounded-full px-4 text-[15px] text-ink placeholder:text-stone-400 focus:outline-none"
                 />
-                <button className="h-12 rounded-xl bg-saffron-500 px-6 font-semibold text-brand-950 hover:bg-saffron-400">ابدأ طلبي</button>
+                <button className="bg-brand-gradient h-12 rounded-full px-7 font-semibold text-white transition hover:brightness-110">ابدأ طلبي</button>
               </div>
             </form>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -70,7 +74,7 @@ export default async function Home() {
                 <Link
                   key={s}
                   href={`/brief?q=${encodeURIComponent(s)}`}
-                  className="rounded-full bg-white/10 px-3 py-1 text-sm text-brand-100 ring-1 ring-white/15 hover:bg-white/20"
+                  className="rounded-full bg-white/10 px-3 py-1 text-sm text-night-text ring-1 ring-white/15 backdrop-blur transition hover:bg-white/20"
                 >
                   {s}
                 </Link>
@@ -79,7 +83,7 @@ export default async function Home() {
           </div>
 
           <div className="hidden items-center md:flex">
-            <Card className="w-full rotate-[-2deg] p-5 text-ink shadow-2xl" aria-label="مثال على ملخص طلب">
+            <Card className="w-full rotate-[-2deg] bg-white p-5 text-ink shadow-2xl" aria-label="مثال على ملخص طلب">
               <div className="flex items-center justify-between">
                 <span className="text-sm font-semibold text-stone-500">مثال: ملخص طلب</span>
                 <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-800 ring-1 ring-brand-200">🎬 الميديا</span>
@@ -152,7 +156,7 @@ export default async function Home() {
         <p className="mt-2 text-stone-600">اختر المجال، أو اكتب احتياجك ومتقن يحدده لك.</p>
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {CATEGORY_KEYS.map((c) => (
-            <Link key={c} href={`/services?category=${c}`} className={`cover-${c} pattern-dots group relative overflow-hidden rounded-2xl p-6 text-white`}>
+            <Link key={c} href={`/services?category=${c}`} className={`cover-${c} pattern-dots lift group relative overflow-hidden rounded-3xl p-6 text-white`}>
               <span className="text-4xl">{CATEGORIES[c].icon}</span>
               <p className="mt-4 text-2xl font-bold">{CATEGORIES[c].label}</p>
               <p className="mt-1 text-sm leading-6 text-white/85">{CATEGORIES[c].description}</p>
@@ -166,7 +170,7 @@ export default async function Home() {
 
       {/* ───────── How it works ───────── */}
       <Container className="mt-20">
-        <div className="grid gap-10 rounded-3xl bg-white p-8 ring-1 ring-sand-200 md:grid-cols-[1fr_2fr] md:p-12">
+        <div className="grid gap-10 rounded-[30px] bg-sand-100 p-8 md:grid-cols-[1fr_2fr] md:p-12">
           <div>
             <h2 className="text-2xl font-bold text-brand-950 sm:text-3xl">كيف يشتغل متقن؟</h2>
             <p className="mt-3 leading-7 text-stone-600">من الجملة الأولى للتسليم في 4 خطوات، والمبلغ محفوظ طول الوقت.</p>
@@ -182,7 +186,7 @@ export default async function Home() {
               ["اعتمد واستلم", "التعديل ضمن الملخص مشمول. بعد اعتمادك يتحوّل المبلغ للمستقل."],
             ].map(([t, d], i) => (
               <li key={t} className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-700 font-bold text-white">{num(i + 1)}</span>
+                <span className="bg-brand-gradient flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold text-white">{num(i + 1)}</span>
                 <div>
                   <p className="font-bold text-brand-950">{t}</p>
                   <p className="mt-1 text-sm leading-6 text-stone-600">{d}</p>
@@ -214,7 +218,7 @@ export default async function Home() {
       {/* ───────── Why not a generic marketplace ───────── */}
       <Container className="mt-20">
         <h2 className="text-2xl font-bold text-brand-950 sm:text-3xl">وش يفرق متقن؟</h2>
-        <div className="mt-6 overflow-x-auto rounded-2xl ring-1 ring-sand-200">
+        <div className="mt-6 overflow-x-auto rounded-3xl ring-1 ring-sand-200">
           <table className="w-full min-w-[560px] bg-white text-sm">
             <thead className="bg-sand-100 text-right text-brand-950">
               <tr>
@@ -246,7 +250,7 @@ export default async function Home() {
       {/* ───────── Freelancers ───────── */}
       {!user && (
       <Container className="mt-20">
-        <div className="grid items-center gap-8 rounded-3xl bg-sand-100 p-8 md:grid-cols-2 md:p-12">
+        <div className="grid items-center gap-8 rounded-[30px] bg-sand-100 p-8 md:grid-cols-2 md:p-12">
           <div>
             <h2 className="text-2xl font-bold text-brand-950 sm:text-3xl">تتقن أدوات الذكاء الاصطناعي؟ حوّلها لدخل</h2>
             <p className="mt-3 leading-7 text-stone-700">
@@ -258,7 +262,7 @@ export default async function Home() {
           </div>
           <ul className="space-y-3 text-[15px]">
             {["سجّل وعبّي ملفك من سيرتك الذاتية", "نفّذ مهمة عملية صغيرة وارفع ناتجها", "فريق متقن يراجع شغلك ويوثّق ملفك", "أضف خدماتك واستقبل طلبات بملخص واضح"].map((s, i) => (
-              <li key={s} className="flex items-center gap-3 rounded-xl bg-white p-3 ring-1 ring-sand-200">
+              <li key={s} className="flex items-center gap-3 rounded-2xl bg-white p-3 ring-1 ring-sand-200">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-brand-800">{num(i + 1)}</span>
                 {s}
               </li>

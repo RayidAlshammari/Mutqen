@@ -8,9 +8,11 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "accent";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-700 text-white hover:bg-brand-800 shadow-sm",
-  accent: "bg-saffron-500 text-brand-950 hover:bg-saffron-400 shadow-sm",
-  secondary: "bg-white text-brand-800 ring-1 ring-sand-300 hover:bg-sand-100",
+  // Brand gradient is for main buttons only (Brand Guideline v01, p.8).
+  primary: "bg-brand-gradient text-white shadow-sm hover:brightness-110",
+  // Dark-surface version of the gradient, with night text.
+  accent: "bg-brand-gradient-dark text-night shadow-sm hover:brightness-105",
+  secondary: "bg-white text-brand-950 ring-1 ring-sand-300 hover:bg-sand-100",
   ghost: "text-brand-800 hover:bg-brand-50",
   danger: "bg-red-600 text-white hover:bg-red-700",
 };
@@ -22,7 +24,7 @@ const sizes: Record<Size, string> = {
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap",
+    "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-300 disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap",
     variants[variant],
     sizes[size],
     className,
@@ -50,11 +52,11 @@ export function LinkButton({
 /* ───────── Surfaces ───────── */
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-2xl bg-white ring-1 ring-sand-200", className)} {...props} />;
+  return <div className={cn("rounded-3xl bg-sand-100 ring-1 ring-sand-200/70", className)} {...props} />;
 }
 
 export function Container({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-4 sm:px-6", className)} {...props} />;
+  return <div className={cn("mx-auto w-full max-w-[1330px] px-[18px] sm:px-6 md:px-10 xl:px-[54px]", className)} {...props} />;
 }
 
 /* ───────── Badges ───────── */
@@ -80,7 +82,7 @@ export function Badge({ tone = "gray", className, children }: { tone?: Tone; cla
 
 export function ToolChip({ name }: { name: string }) {
   return (
-    <span className="ltr inline-flex items-center rounded-md bg-sand-100 px-2 py-0.5 text-xs font-medium text-brand-900 ring-1 ring-sand-200">
+    <span className="ltr inline-flex items-center rounded-full bg-white px-2 py-0.5 text-xs font-medium text-brand-950 ring-1 ring-sand-200">
       {name}
     </span>
   );
@@ -91,7 +93,7 @@ export function VerifiedBadge({ small }: { small?: boolean }) {
     <span
       title="اجتاز اختبار متقن العملي في استخدام الذكاء الاصطناعي"
       className={cn(
-        "inline-flex items-center gap-1 rounded-full bg-brand-700 font-semibold text-white",
+        "inline-flex items-center gap-1 rounded-full bg-brand-600 font-semibold text-white",
         small ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs",
       )}
     >
@@ -110,7 +112,7 @@ export function Label({ className, ...props }: ComponentProps<"label">) {
 }
 
 const field =
-  "w-full rounded-xl bg-white px-3.5 py-2.5 text-[15px] ring-1 ring-sand-300 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-brand-500";
+  "w-full rounded-2xl bg-white px-4 py-2.5 text-[15px] ring-1 ring-sand-300 transition placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-focus";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(field, "h-11", className)} {...props} />;
@@ -130,7 +132,7 @@ export function Hint({ children }: { children: ReactNode }) {
 
 export function FormError({ message }: { message?: string | null }) {
   if (!message) return null;
-  return <p className="rounded-xl bg-red-50 px-3.5 py-2.5 text-sm text-red-700 ring-1 ring-red-200">{message}</p>;
+  return <p className="rounded-2xl bg-red-50 px-4 py-2.5 text-sm text-red-700 ring-1 ring-red-200">{message}</p>;
 }
 
 /* ───────── Misc ───────── */
@@ -147,7 +149,8 @@ export function Stars({ value, count, className }: { value: number; count?: numb
   );
 }
 
-const avatarColors = ["bg-brand-600", "bg-saffron-600", "bg-sky-700", "bg-rose-700", "bg-violet-700", "bg-teal-700", "bg-amber-700"];
+// Night-to-mint family from the brand palette.
+const avatarColors = ["bg-brand-600", "bg-[#0a8fb0]", "bg-[#1c6be8]", "bg-[#13306b]", "bg-brand-800", "bg-[#0b4f5a]", "bg-night"];
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
   const initials = name
@@ -171,7 +174,7 @@ export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
 
 export function EmptyState({ title, text, action }: { title: string; text?: string; action?: ReactNode }) {
   return (
-    <div className="rounded-2xl border border-dashed border-sand-300 bg-white/60 px-6 py-12 text-center">
+    <div className="rounded-3xl border border-dashed border-sand-300 bg-sand-50 px-6 py-12 text-center">
       <p className="text-lg font-semibold text-brand-950">{title}</p>
       {text && <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-stone-600">{text}</p>}
       {action && <div className="mt-5">{action}</div>}

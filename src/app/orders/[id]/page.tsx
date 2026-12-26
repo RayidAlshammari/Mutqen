@@ -486,7 +486,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
             <form action={reorderBriefAction}>
               <input type="hidden" name="briefId" value={o.briefId} />
               <input type="hidden" name="serviceId" value={o.serviceId} />
-              <button className="block w-full rounded-2xl bg-brand-700 p-4 text-center font-bold text-white hover:bg-brand-800">
+              <button className="bg-brand-gradient block w-full rounded-full p-4 text-center font-bold text-white transition hover:brightness-110">
                 اطلبها مرة ثانية بنفس الملخص
               </button>
             </form>

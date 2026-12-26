@@ -74,7 +74,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
 
 function Pill({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
   return (
-    <Link href={href} className={`rounded-full px-4 py-1.5 text-sm font-semibold ring-1 ${active ? "bg-brand-700 text-white ring-brand-700" : "bg-white ring-sand-300 hover:bg-sand-100"}`}>
+    <Link href={href} className={`rounded-full px-4 py-1.5 text-sm font-semibold ring-1 ${active ? "bg-night text-white ring-night" : "bg-white ring-sand-300 hover:bg-sand-100"}`}>
       {children}
     </Link>
   );

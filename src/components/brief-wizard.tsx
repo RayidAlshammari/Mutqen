@@ -18,7 +18,7 @@ const PAGE_TITLES = { scope: "النطاق", look: "الشكل والنبرة", 
 type PageKey = keyof typeof PAGE_TITLES;
 
 const chip = (on: boolean) =>
-  cn("rounded-xl px-3.5 py-2 text-sm font-medium ring-1 transition", on ? "bg-brand-700 text-white ring-brand-700" : "bg-white text-stone-800 ring-sand-300 hover:bg-sand-100");
+  cn("rounded-full px-4 py-2 text-sm font-medium ring-1 transition", on ? "bg-night text-white ring-night" : "bg-white text-stone-800 ring-sand-300 hover:bg-sand-100");
 
 function splitInitial(q: Question, value: string | undefined): Answer {
   if (!value) return { picked: [], other: q.options ? "" : (q.prefill ?? "") };
@@ -195,7 +195,7 @@ export function BriefWizard({
       <ol className="flex items-center gap-2 text-sm" aria-label="خطوات الملخص">
         {steps.map((s, i) => (
           <li key={s} className="flex flex-1 items-center gap-2">
-            <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold", i < step ? "bg-brand-700 text-white" : i === step ? "bg-brand-700 text-white ring-4 ring-brand-100" : "bg-sand-200 text-stone-600")}>{i < step ? "✓" : (i + 1).toLocaleString("ar-SA")}</span>
+            <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold", i < step ? "bg-brand-600 text-white" : i === step ? "bg-brand-gradient text-white ring-4 ring-brand-100" : "bg-sand-200 text-stone-600")}>{i < step ? "✓" : (i + 1).toLocaleString("ar-SA")}</span>
             <span className={cn("font-semibold", i === step ? "text-brand-950" : "text-stone-500")}>{PAGE_TITLES[s]}</span>
             {i < steps.length - 1 && <span className="h-px flex-1 bg-sand-300" />}
           </li>

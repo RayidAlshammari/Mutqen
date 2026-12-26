@@ -51,7 +51,7 @@ export function ServiceForm({ categories, tools, allowed, commissionRate }: { ca
           <Label>الأدوات اللي تستخدمها في هذي الخدمة</Label>
           <div className="flex flex-wrap gap-2">
             {tools[cat].map((t) => (
-              <label key={t} className="ltr flex cursor-pointer items-center rounded-lg bg-white px-2.5 py-1 text-sm ring-1 ring-sand-300 has-[:checked]:bg-brand-700 has-[:checked]:text-white has-[:checked]:ring-brand-700">
+              <label key={t} className="ltr flex cursor-pointer items-center rounded-lg bg-white px-2.5 py-1 text-sm ring-1 ring-sand-300 has-[:checked]:bg-night has-[:checked]:text-white has-[:checked]:ring-brand-700">
                 <input type="checkbox" name="aiTools" value={t} className="sr-only" />
                 {t}
               </label>

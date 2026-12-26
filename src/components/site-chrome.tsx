@@ -4,18 +4,15 @@ import { db, schema } from "@/db";
 import { getCurrentUser } from "@/lib/session";
 import { signOutAction } from "@/app/actions/auth";
 import { Container, LinkButton, Avatar } from "./ui";
+import { BrandLogo } from "./brand-logo";
 import { CATEGORIES, CATEGORY_KEYS, DEMO_MODE } from "@/lib/constants";
 import { num, supportWhatsApp } from "@/lib/utils";
 
 export function Logo({ light }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2" aria-label="متقن — الرئيسية">
-      <span className={`flex h-9 w-9 items-center justify-center rounded-xl ${light ? "bg-white text-brand-800" : "bg-brand-700 text-white"}`}>
-        <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M5 12.5l4.2 4.2L19 7" />
-        </svg>
-      </span>
-      <span className={`text-2xl font-bold tracking-tight ${light ? "text-white" : "text-brand-900"}`}>متقن</span>
+    <Link href="/" className={`flex items-center ${light ? "text-white" : "text-ink"}`} aria-label="متقن — الرئيسية">
+      {/* Screen minimum is 80px wide (Brand Guideline v01, p.5). */}
+      <BrandLogo id={light ? "footer" : "header"} className={light ? "h-11 w-auto" : "h-9 w-auto"} />
     </Link>
   );
 }
@@ -26,28 +23,28 @@ export async function SiteHeader() {
     ? await db.select({ n: count() }).from(schema.notification).where(and(eq(schema.notification.userId, user.id), isNull(schema.notification.readAt)))
     : [{ n: 0 }];
   return (
-    <header className="sticky top-0 z-40 border-b border-sand-200 bg-sand-50/90 backdrop-blur">
-      {DEMO_MODE && <p className="bg-saffron-500 px-4 py-1 text-center text-xs font-semibold text-brand-950">بيئة تجربة: الحسابات والطلبات المعروضة بيانات عرض، والدفع في وضع الاختبار.</p>}
+    <header className="sticky top-0 z-40 border-b border-sand-200 bg-white/90 backdrop-blur">
+      {DEMO_MODE && <p className="bg-saffron-200 px-4 py-1 text-center text-xs font-semibold text-brand-950">بيئة تجربة: الحسابات والطلبات المعروضة بيانات عرض، والدفع في وضع الاختبار.</p>}
       <Container className="flex h-16 items-center justify-between gap-4">
         <div className="flex items-center gap-8">
           <Logo />
-          <nav className="hidden items-center gap-6 text-[15px] font-medium text-stone-700 md:flex">
+          <nav className="hidden items-center gap-1 rounded-full bg-sand-100 p-1 text-[15px] font-medium text-stone-700 md:flex">
             {CATEGORY_KEYS.map((c) => (
-              <Link key={c} href={`/services?category=${c}`} className="hover:text-brand-700">
+              <Link key={c} href={`/services?category=${c}`} className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-brand-950">
                 {CATEGORIES[c].label}
               </Link>
             ))}
             {/* Freelancers sell on Mutqen; requesting a service is the client's path. */}
             {user?.role === "seller" ? (
-              <Link href="/seller/services" className="hover:text-brand-700">
+              <Link href="/seller/services" className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-brand-950">
                 خدماتي
               </Link>
             ) : (
-              <Link href="/brief" className="hover:text-brand-700">
+              <Link href="/brief" className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-brand-950">
                 اطلب خدمة
               </Link>
             )}
-            <Link href="/how-it-works" className="hover:text-brand-700">
+            <Link href="/how-it-works" className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-brand-950">
               كيف يعمل
             </Link>
           </nav>
@@ -55,7 +52,7 @@ export async function SiteHeader() {
 
         <div className="flex items-center gap-2">
           {user && (
-            <Link href="/notifications" aria-label={unread ? `الإشعارات: ${num(Number(unread))} جديد` : "الإشعارات"} className="relative flex h-10 w-10 items-center justify-center rounded-xl hover:bg-sand-100">
+            <Link href="/notifications" aria-label={unread ? `الإشعارات: ${num(Number(unread))} جديد` : "الإشعارات"} className="relative flex h-10 w-10 items-center justify-center rounded-full hover:bg-sand-100">
               <svg viewBox="0 0 24 24" className="h-5 w-5 text-brand-900" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0" />
               </svg>
@@ -64,11 +61,11 @@ export async function SiteHeader() {
           )}
           {user ? (
             <details className="group relative">
-              <summary className="flex cursor-pointer list-none items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-sand-100">
+              <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full px-2 py-1.5 hover:bg-sand-100">
                 <Avatar name={user.name} size={32} />
                 <span className="hidden text-sm font-semibold sm:inline">{user.name.split(" ")[0]}</span>
               </summary>
-              <div className="absolute left-0 mt-2 w-56 overflow-hidden rounded-2xl bg-white p-1.5 shadow-lg ring-1 ring-sand-200">
+              <div className="absolute left-0 mt-2 w-56 overflow-hidden rounded-3xl bg-white p-1.5 shadow-lg ring-1 ring-sand-200">
                 {user.role === "admin" ? (
                   <>
                     <MenuLink href="/admin">لوحة الإدارة</MenuLink>
@@ -87,7 +84,7 @@ export async function SiteHeader() {
                 {user.role === "seller" && <MenuLink href="/seller/profile">ملفي كمستقل</MenuLink>}
                 <MenuLink href="/dashboard/settings">الإعدادات</MenuLink>
                 <form action={signOutAction}>
-                  <button className="w-full rounded-xl px-3 py-2 text-right text-sm text-red-700 hover:bg-red-50">تسجيل الخروج</button>
+                  <button className="w-full rounded-2xl px-3 py-2 text-right text-sm text-red-700 hover:bg-red-50">تسجيل الخروج</button>
                 </form>
               </div>
             </details>
@@ -111,11 +108,11 @@ export async function SiteHeader() {
           </Link>
         ))}
         {user?.role === "seller" ? (
-          <Link href="/seller/services" className="shrink-0 rounded-full bg-brand-700 px-3 py-1 text-white">
+          <Link href="/seller/services" className="bg-brand-gradient shrink-0 rounded-full px-3 py-1 text-white">
             خدماتي
           </Link>
         ) : (
-          <Link href="/brief" className="shrink-0 rounded-full bg-brand-700 px-3 py-1 text-white">
+          <Link href="/brief" className="bg-brand-gradient shrink-0 rounded-full px-3 py-1 text-white">
             اطلب خدمة
           </Link>
         )}
@@ -126,7 +123,7 @@ export async function SiteHeader() {
 
 function MenuLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="block rounded-xl px-3 py-2 text-sm hover:bg-sand-100">
+    <Link href={href} className="block rounded-2xl px-3 py-2 text-sm hover:bg-sand-100">
       {children}
     </Link>
   );
@@ -134,11 +131,11 @@ function MenuLink({ href, children }: { href: string; children: React.ReactNode 
 
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-brand-950 text-brand-100">
+    <footer className="fluted-glass mt-24 text-night-muted">
       <Container className="grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo light />
-          <p className="mt-4 max-w-sm text-sm leading-7 text-brand-200">
+          <p className="mt-4 max-w-sm text-sm leading-7 text-night-muted">
             منصة سعودية تربط الأفراد والشركات بمستقلين متحقق من تمكنهم في أدوات الذكاء الاصطناعي، لإنجاز مهام المحتوى والميديا والبرمجة بسرعة وجودة.
           </p>
         </div>
@@ -147,7 +144,7 @@ export function SiteFooter() {
           <ul className="space-y-2 text-sm">
             {CATEGORY_KEYS.map((c) => (
               <li key={c}>
-                <Link href={`/services?category=${c}`} className="hover:text-white">
+                <Link href={`/services?category=${c}`} className="hover:text-night-link">
                   {CATEGORIES[c].label}
                 </Link>
               </li>
@@ -157,14 +154,14 @@ export function SiteFooter() {
         <div>
           <p className="mb-3 font-semibold text-white">متقن</p>
           <ul className="space-y-2 text-sm">
-            <li><Link href="/how-it-works" className="hover:text-white">كيف يعمل</Link></li>
-            <li><Link href="/signup?as=seller" className="hover:text-white">انضم كمستقل</Link></li>
-            <li><Link href="/brief" className="hover:text-white">اطلب خدمة</Link></li>
-            <li><Link href="/terms" className="hover:text-white">الشروط وسياسة الاستخدام</Link></li>
-            <li><Link href="/privacy" className="hover:text-white">الخصوصية</Link></li>
+            <li><Link href="/how-it-works" className="hover:text-night-link">كيف يعمل</Link></li>
+            <li><Link href="/signup?as=seller" className="hover:text-night-link">انضم كمستقل</Link></li>
+            <li><Link href="/brief" className="hover:text-night-link">اطلب خدمة</Link></li>
+            <li><Link href="/terms" className="hover:text-night-link">الشروط وسياسة الاستخدام</Link></li>
+            <li><Link href="/privacy" className="hover:text-night-link">الخصوصية</Link></li>
             {supportWhatsApp() && (
               <li>
-                <a href={supportWhatsApp("السلام عليكم، عندي سؤال عن متقن")!} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                <a href={supportWhatsApp("السلام عليكم، عندي سؤال عن متقن")!} target="_blank" rel="noopener noreferrer" className="hover:text-night-link">
                   كلّم فريق متقن (واتساب)
                 </a>
               </li>
@@ -172,8 +169,8 @@ export function SiteFooter() {
           </ul>
         </div>
       </Container>
-      <div className="border-t border-brand-900">
-        <Container className="flex flex-wrap items-center justify-between gap-2 py-5 text-xs text-brand-300">
+      <div className="border-t border-white/10">
+        <Container className="flex flex-wrap items-center justify-between gap-2 py-5 text-xs text-night-muted">
           <span>© {new Date().getFullYear()} متقن</span>
           <span>المبلغ محجوز لدى متقن حتى تعتمد التسليم.</span>
         </Container>

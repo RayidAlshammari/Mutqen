@@ -139,7 +139,7 @@ function CatPill({ href, active, children }: { href: string; active: boolean; ch
   return (
     <Link
       href={href}
-      className={`rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${active ? "bg-brand-700 text-white ring-brand-700" : "bg-white text-brand-900 ring-sand-300 hover:bg-sand-100"}`}
+      className={`rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${active ? "bg-night text-white ring-night" : "bg-white text-brand-900 ring-sand-300 hover:bg-sand-100"}`}
     >
       {children}
     </Link>

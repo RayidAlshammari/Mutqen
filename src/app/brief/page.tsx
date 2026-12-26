@@ -79,7 +79,7 @@ export default async function BriefStartPage({ searchParams }: { searchParams: P
       <ol className="mt-8 grid gap-3 sm:grid-cols-4">
         {STEPS.map(([n, t, d]) => (
           <li key={n} className="rounded-2xl bg-white/70 p-4 ring-1 ring-sand-200">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-700 text-xs font-bold text-white">{n}</span>
+            <span className="bg-brand-gradient flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold text-white">{n}</span>
             <p className="mt-2 font-bold text-brand-950">{t}</p>
             <p className="mt-1 text-xs leading-5 text-stone-600">{d}</p>
           </li>
