@@ -28,7 +28,7 @@ export function OrdersList({ rows, as, empty }: { rows: OrderRow[]; as: "buyer" 
         return (
           <li key={r.id}>
             <Link href={`/orders/${r.id}`} className="flex flex-wrap items-center gap-4 p-4 hover:bg-sand-50">
-              <span className="text-2xl" aria-hidden>{CATEGORIES[r.category].icon}</span>
+              <span className="h-11 w-11 shrink-0 rounded-xl bg-night bg-cover bg-center" style={{ backgroundImage: `url(/brand/field-${r.category}.webp)` }} title={CATEGORIES[r.category].label} aria-hidden />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold text-brand-950">{r.serviceTitle}</p>
                 <p className="text-xs text-stone-500">

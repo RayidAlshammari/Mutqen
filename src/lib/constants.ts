@@ -47,27 +47,24 @@ export function computeFees(price: number, completedWithSameClient = 0) {
 
 export const CATEGORIES: Record<
   Category,
-  { label: string; short: string; description: string; icon: string; examples: string[] }
+  { label: string; short: string; description: string; examples: string[] }
 > = {
   content: {
     label: "المحتوى",
     short: "محتوى",
     description: "كتابة إعلانية، مقالات، محتوى سوشال ميديا، ترجمة وتعريب",
-    icon: "✍️",
     examples: ["محتوى انستقرام شهري", "مقالات SEO", "سكربت إعلان"],
   },
   media: {
     label: "الميديا",
     short: "ميديا",
     description: "تصاميم، فيديو قصير، تعليق صوتي، صور منتجات بالذكاء الاصطناعي",
-    icon: "🎬",
     examples: ["فيديو ريلز إعلاني", "هوية بصرية", "صور منتجات"],
   },
   code: {
     label: "البرمجة",
     short: "برمجة",
     description: "مواقع وتطبيقات، أتمتة، شات بوت، وكلاء ذكاء اصطناعي",
-    icon: "💻",
     examples: ["صفحة هبوط", "شات بوت واتساب", "أتمتة n8n"],
   },
 };

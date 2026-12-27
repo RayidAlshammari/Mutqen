@@ -37,7 +37,7 @@ export function OnboardingForm({
 }: {
   defaults: Defaults;
   tasks: Record<Category, string>;
-  categories: Record<Category, { label: string; icon: string }>;
+  categories: Record<Category, { label: string }>;
   tools: Record<Category, string[]>;
   cities: string[];
   passScore: number;
@@ -118,8 +118,8 @@ export function OnboardingForm({
         </div>
         <div className="flex flex-wrap gap-2">
           {cats.map((c) => (
-            <button key={c} type="button" onClick={() => setVCat(c)} aria-pressed={vCat === c} className={cn("rounded-full px-4 py-1.5 text-sm font-semibold ring-1", vCat === c ? "bg-brand-700 text-white ring-brand-700" : "bg-white ring-sand-300")}>
-              {categories[c].icon} {categories[c].label}
+            <button key={c} type="button" onClick={() => setVCat(c)} aria-pressed={vCat === c} className={cn("rounded-full px-4 py-1.5 text-sm font-semibold ring-1", vCat === c ? "bg-night text-white ring-night" : "bg-white ring-sand-300")}>
+              {categories[c].label}
             </button>
           ))}
         </div>
@@ -182,7 +182,7 @@ export function OnboardingForm({
   );
 }
 
-type Cats = Record<Category, { label: string; icon: string }>;
+type Cats = Record<Category, { label: string }>;
 
 export function ProfileFields({ defaults, categories, tools, cities, title, uploads, userId, withDoc }: { defaults: Defaults; categories: Cats; tools: Record<Category, string[]>; cities: string[]; title: string; uploads: boolean; userId: string; withDoc?: boolean }) {
   const cats = Object.keys(categories) as Category[];
@@ -234,7 +234,7 @@ export function ProfileFields({ defaults, categories, tools, cities, title, uplo
           <div className="flex flex-wrap items-center gap-2">
             {defaults.categories.map((c) => (
               <span key={c} className="rounded-xl bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-800 ring-1 ring-brand-200">
-                {categories[c].icon} {categories[c].label}
+                {categories[c].label}
               </span>
             ))}
           </div>
@@ -249,7 +249,7 @@ export function ProfileFields({ defaults, categories, tools, cities, title, uplo
               <p className="mb-1.5 text-xs font-semibold text-stone-500">{categories[c].label}</p>
               <div className="flex flex-wrap gap-2">
                 {tools[c].map((t) => (
-                  <label key={t} className="ltr flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-sm ring-1 ring-sand-300 has-[:checked]:bg-brand-700 has-[:checked]:text-white has-[:checked]:ring-brand-700">
+                  <label key={t} className="ltr flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-sm ring-1 ring-sand-300 has-[:checked]:bg-night has-[:checked]:text-white has-[:checked]:ring-brand-700">
                     <input type="checkbox" name="aiTools" value={t} defaultChecked={defaults.aiTools?.includes(t)} className="sr-only" />
                     {t}
                   </label>

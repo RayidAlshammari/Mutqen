@@ -24,7 +24,7 @@ export default async function MyServicesPage() {
         <ul className="divide-y divide-sand-100 overflow-hidden rounded-2xl bg-white ring-1 ring-sand-200">
           {services.map((s) => (
             <li key={s.id} className="flex flex-wrap items-center gap-4 p-4">
-              <span className="text-2xl">{CATEGORIES[s.category].icon}</span>
+              <span className="h-11 w-11 shrink-0 rounded-xl bg-night bg-cover bg-center" style={{ backgroundImage: `url(/brand/field-${s.category}.webp)` }} title={CATEGORIES[s.category].label} aria-hidden />
               <div className="min-w-0 flex-1">
                 <Link href={`/services/${s.id}`} className="font-semibold hover:text-brand-700">{s.title}</Link>
                 <p className="text-xs text-stone-500">من {sar(s.minPrice)} · {s.ordersCount ? arCount(s.ordersCount, COUNT.orders) : "بدون طلبات بعد"}</p>

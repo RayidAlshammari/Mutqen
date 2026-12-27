@@ -33,7 +33,7 @@ export function PackagePicker({ serviceId, packages, disabledReason }: { service
           <p className="text-xs font-semibold text-brand-700">السعر النهائي — بدون رسوم إضافية</p>
         </div>
         <div className="mt-3 flex gap-4 text-sm text-stone-700">
-          <span>⏱ التسليم خلال {days(p.deliveryDays)}</span>
+          <span>التسليم خلال {days(p.deliveryDays)}</span>
           <span>↻ {p.revisions ? arCount(p.revisions, COUNT.revisions) : "بدون تعديلات"}</span>
         </div>
         <ul className="mt-4 space-y-2 text-sm">
@@ -51,7 +51,7 @@ export function PackagePicker({ serviceId, packages, disabledReason }: { service
             اطلب الباقة {p.name}
           </Link>
         )}
-        <p className="mt-3 text-center text-xs text-stone-500">🔒 المبلغ يُحجز لدى متقن ولا يُحوَّل للمستقل إلا بعد موافقتك</p>
+        <p className="mt-3 text-center text-xs text-stone-500">المبلغ يُحجز لدى متقن ولا يُحوَّل للمستقل إلا بعد موافقتك</p>
       </div>
     </div>
   );

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container, PageHeader, Badge, EmptyState } from "@/components/ui";
 import { requireRole } from "@/lib/session";
 import { listAllOrders, orderStatusCounts } from "@/lib/queries";
-import { CATEGORIES, ORDER_STATUS } from "@/lib/constants";
+import { ORDER_STATUS } from "@/lib/constants";
 import { num, relativeTime, sar } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +49,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                   <tr key={o.id} className="hover:bg-sand-50">
                     <td className="p-3">
                       <Link href={`/orders/${o.id}`} className="font-semibold hover:text-brand-700">
-                        {CATEGORIES[o.category].icon} {o.serviceTitle}
+                        {o.serviceTitle}
                       </Link>
                     </td>
                     <td className="p-3">{o.buyerName}</td>
@@ -74,7 +74,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
 
 function Pill({ href, active, children }: { href: string; active: boolean; children: React.ReactNode }) {
   return (
-    <Link href={href} className={`rounded-full px-4 py-1.5 text-sm font-semibold ring-1 ${active ? "bg-brand-700 text-white ring-brand-700" : "bg-white ring-sand-300 hover:bg-sand-100"}`}>
+    <Link href={href} className={`rounded-full px-4 py-1.5 text-sm font-semibold ring-1 ${active ? "bg-night text-white ring-night" : "bg-white ring-sand-300 hover:bg-sand-100"}`}>
       {children}
     </Link>
   );

@@ -55,7 +55,7 @@ export default async function ServicePage({ params }: { params: Promise<{ id: st
 
           <section className="mt-8">
             <Card className="p-5">
-              <h2 className="font-bold text-brand-950">🤖 أدوات الذكاء الاصطناعي في هذي الخدمة</h2>
+              <h2 className="font-bold text-brand-950">أدوات الذكاء الاصطناعي في هذي الخدمة</h2>
               <div className="mt-3 flex flex-wrap gap-2">
                 {s.aiTools.map((t) => (
                   <ToolChip key={t} name={t} />
@@ -109,7 +109,7 @@ export default async function ServicePage({ params }: { params: Promise<{ id: st
               {seller.status === "approved" && <VerifiedBadge />}
               {seller.verificationScore != null && <Badge tone="brand">نتيجة اختبار AI: {num(seller.verificationScore)}/100</Badge>}
               {seller.identityVerified && <Badge tone="green">الهوية موثّقة</Badge>}
-              {seller.city && <Badge>📍 {seller.city}</Badge>}
+              {seller.city && <Badge>{seller.city}</Badge>}
             </div>
             {facts.length > 0 && (
               <ul className="mt-4 space-y-1.5 text-sm leading-6">

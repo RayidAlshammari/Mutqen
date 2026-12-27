@@ -238,7 +238,9 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                 return (
                   <li key={e.id} className="flex gap-3">
                     {system ? (
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm">🔒</span>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-brand-700" aria-hidden>
+                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+                      </span>
                     ) : (
                       <Avatar name={actorName ?? "?"} size={32} />
                     )}
@@ -335,7 +337,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                   : "✓ اعتُمد مبلغ المستقل، وبيتحوّل في يوم التحويل القادم."
                 : o.status === "cancelled"
                   ? "↩︎ رجع المبلغ للعميل."
-                  : "🔒 المبلغ محجوز لدى متقن."}
+                  : "المبلغ محجوز لدى متقن."}
               {!paymentsLive() && " (بوابة الدفع في وضع الاختبار)"}
             </p>
           </Card>
@@ -486,7 +488,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
             <form action={reorderBriefAction}>
               <input type="hidden" name="briefId" value={o.briefId} />
               <input type="hidden" name="serviceId" value={o.serviceId} />
-              <button className="block w-full rounded-2xl bg-brand-700 p-4 text-center font-bold text-white hover:bg-brand-800">
+              <button className="bg-brand-gradient block w-full rounded-full p-4 text-center font-bold text-white transition hover:brightness-110">
                 اطلبها مرة ثانية بنفس الملخص
               </button>
             </form>

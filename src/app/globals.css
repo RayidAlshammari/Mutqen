@@ -4,32 +4,81 @@
 @import "@fontsource/ibm-plex-sans-arabic/600.css";
 @import "@fontsource/ibm-plex-sans-arabic/700.css";
 
+/*
+ * Mutqen visual identity — Brand Guideline v01 + UI/UX Handover v01 (Dec 2026).
+ * The token names (brand / sand / saffron / stone / red) are kept so every page
+ * picks up the new identity without touching markup or logic.
+ */
 @theme {
+  /* Text: IBM Plex Sans Arabic. Headings in the guideline use Sakkal Kitab,
+     a commercial font that needs a web licence first, so headings stay on Plex for now. */
   --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
 
-  /* brand: deep palm green + warm sand + saffron accent */
-  --color-brand-50: #eef7f3;
-  --color-brand-100: #d5ece2;
-  --color-brand-200: #acd8c6;
-  --color-brand-300: #7bbda5;
-  --color-brand-400: #4c9e83;
-  --color-brand-500: #2f8269;
-  --color-brand-600: #216853;
-  --color-brand-700: #1b5444;
-  --color-brand-800: #164337;
-  --color-brand-900: #10322a;
-  --color-brand-950: #0a211b;
+  /* Core palette */
+  --color-night: #060b1a;
+  --color-blue: #5aa5ff;
+  --color-sky: #35cfe6;
+  --color-mint: #3df0ac;
 
-  --color-sand-50: #fbf9f4;
-  --color-sand-100: #f5f0e4;
-  --color-sand-200: #ebe2cc;
-  --color-sand-300: #dccdaa;
+  /* Dark UI */
+  --color-night-page: #04070c;
+  --color-night-card: #0d1624;
+  --color-night-inner: #152133;
+  --color-night-text: #eef5fb;
+  --color-night-muted: #a3b4c8;
+  --color-night-link: #4be3b4;
 
-  --color-saffron-400: #f0b44c;
-  --color-saffron-500: #e39a1f;
-  --color-saffron-600: #c47c10;
+  /* Brand green family, anchored on the UI states:
+     links #07705A, verified #0B7A57, selected #17B893, text #08150F */
+  --color-brand-50: #eaf8f2;
+  --color-brand-100: #d2f2e5;
+  --color-brand-200: #a6e5cf;
+  --color-brand-300: #4be3b4;
+  --color-brand-400: #17b893;
+  --color-brand-500: #0f9a78;
+  --color-brand-600: #0b7a57;
+  --color-brand-700: #07705a;
+  --color-brand-800: #075a49;
+  --color-brand-900: #0a3329;
+  --color-brand-950: #08150f;
 
-  --color-ink: #1b1f1d;
+  /* Neutrals (light UI): page #FFFFFF, card #F0F4F5, lines #D7E1E2 */
+  --color-sand-50: #f7fafa;
+  --color-sand-100: #f0f4f5;
+  --color-sand-200: #d7e1e2;
+  --color-sand-300: #c2d0d2;
+
+  /* "Waiting" state #FFE7B0 family (used for attention cards and stars) */
+  --color-saffron-50: #fff8e6;
+  --color-saffron-200: #ffe7b0;
+  --color-saffron-400: #f6c25a;
+  --color-saffron-500: #e8a830;
+  --color-saffron-600: #b9800f;
+
+  /* Secondary text #4A5B58 and its steps */
+  --color-stone-400: #8a9997;
+  --color-stone-500: #5d6d6a;
+  --color-stone-600: #4a5b58;
+  --color-stone-700: #33423f;
+  --color-stone-800: #1f2c29;
+
+  /* Error #C23B3B */
+  --color-red-50: #fcefef;
+  --color-red-200: #efc6c6;
+  --color-red-600: #c23b3b;
+  --color-red-700: #a93131;
+  --color-red-800: #8b2828;
+  --color-red-900: #6c1f1f;
+
+  --color-ink: #08150f;
+
+  /* Focus #25BFB6 */
+  --color-focus: #25bfb6;
+
+  /* Corner radii from the UI/UX handover: fields 16, cards 24, sections 30, buttons pill */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.875rem;
 }
 
 html {
@@ -37,34 +86,113 @@ html {
 }
 
 body {
-  background: var(--color-sand-50);
+  background: #ffffff;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Latin tokens (tool names, numbers) read better with a touch of letter spacing */
 .ltr {
   direction: ltr;
   unicode-bidi: isolate;
 }
 
+/* Brand gradient, 100deg: only for main buttons and one line in a title. */
+.bg-brand-gradient {
+  background-image: linear-gradient(100deg, #1c6be8 0%, #0a8fb0 42%, #089a5c 100%);
+}
+.bg-brand-gradient-dark {
+  background-image: linear-gradient(100deg, #5aa5ff 0%, #35cfe6 48%, #3df0ac 100%);
+}
+.text-brand-gradient,
+.text-brand-gradient-dark {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.text-brand-gradient {
+  background-image: linear-gradient(100deg, #1c6be8 0%, #0a8fb0 42%, #089a5c 100%);
+}
+.text-brand-gradient-dark {
+  background-image: linear-gradient(100deg, #5aa5ff 0%, #35cfe6 48%, #3df0ac 100%);
+}
+
+/* Dot texture kept for small covers */
 .pattern-dots {
-  background-image: radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1px);
+  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
+/* Fluted glass, for the footer and dark covers */
+.fluted-glass {
+  background-color: var(--color-night);
+  background-image: url("/brand/fluted-glass.webp");
+  background-size: cover;
+  background-position: center bottom;
+}
+
+/* Page heads (UI/UX handover): rounded panels inset from the page edge. */
+.page-panel {
+  margin-inline: 12px;
+  border-radius: 30px;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+}
+/* Colored fog, for light page heads */
+.fog {
+  background-color: #eef8f7;
+  background-image:
+    radial-gradient(42% 60% at 18% 30%, rgb(189 246 217 / 0.95), transparent 70%),
+    radial-gradient(38% 55% at 55% 70%, rgb(196 243 238 / 0.9), transparent 70%),
+    radial-gradient(40% 70% at 92% 40%, rgb(195 223 255 / 0.95), transparent 70%),
+    radial-gradient(30% 40% at 70% 10%, rgb(255 255 255 / 0.8), transparent 70%);
+}
+/* Dark ribbon head, for listing pages */
+.ribbon-head {
+  background-color: #061626;
+  background-image:
+    linear-gradient(270deg, rgb(3 12 22 / 0.92) 22%, rgb(3 12 22 / 0.35) 62%, transparent),
+    url("/brand/ribbon-wide.webp");
+  background-size: cover;
+  background-position: 50% 36%;
+}
+
+/* Category covers: night to green / sky / blue */
 .cover-content {
-  background: linear-gradient(135deg, #1b5444 0%, #2f8269 55%, #7bbda5 100%);
+  background: linear-gradient(135deg, #060b1a 0%, #0b4f5a 55%, #17b893 100%);
 }
 .cover-media {
-  background: linear-gradient(135deg, #5b2a1d 0%, #c47c10 60%, #f0b44c 100%);
+  background: linear-gradient(135deg, #060b1a 0%, #0d3f78 55%, #35cfe6 100%);
 }
 .cover-code {
-  background: linear-gradient(135deg, #10202e 0%, #1f4b66 55%, #4c9e83 100%);
+  background: linear-gradient(135deg, #060b1a 0%, #13306b 55%, #5aa5ff 100%);
+}
+
+/* Motion: cards rise 6px on hover (0.45s). */
+.lift {
+  transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease;
+}
+.lift:hover {
+  transform: translateY(-6px);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand-500);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .lift:hover {
+    transform: none;
+  }
 }

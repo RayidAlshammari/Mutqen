@@ -76,7 +76,7 @@ export default async function NewOrderPage({ searchParams }: { searchParams: Pro
         </div>
         <aside className="space-y-4">
           <Card className="p-5">
-            <p className="text-xs font-semibold text-stone-500">{CATEGORIES[s.category].icon} {CATEGORIES[s.category].label}</p>
+            <p className="text-xs font-semibold text-stone-500">{CATEGORIES[s.category].label}</p>
             <Link href={`/services/${s.id}`} className="mt-1 block font-bold leading-7 hover:text-brand-700">{s.title}</Link>
             <Link href={`/freelancers/${seller.userId}`} className="mt-3 flex items-center gap-2 text-sm hover:text-brand-700">
               <Avatar name={seller.displayName} size={28} /> {seller.displayName} <VerifiedBadge small />
@@ -92,7 +92,7 @@ export default async function NewOrderPage({ searchParams }: { searchParams: Pro
             {managedId && <div className="flex justify-between py-1"><span>رسوم إدارة الطلب</span><span>{sar(MANAGED_FEE)}</span></div>}
             <div className="flex justify-between py-1 text-stone-600"><span>رسوم على العميل</span><span>لا يوجد</span></div>
             <div className="mt-2 flex justify-between border-t border-sand-200 pt-3 text-base font-bold"><span>الإجمالي</span><span>{sar(total)}</span></div>
-            <p className="mt-3 text-xs leading-5 text-stone-500">🔒 المبلغ محجوز لدى متقن طوال التنفيذ، وما يتحوّل للمستقل إلا بعد اعتمادك.</p>
+            <p className="mt-3 text-xs leading-5 text-stone-500">المبلغ محجوز لدى متقن طوال التنفيذ، وما يتحوّل للمستقل إلا بعد اعتمادك.</p>
           </Card>
         </aside>
       </div>
