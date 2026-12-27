@@ -122,3 +122,26 @@ for (const [lang, theme] of [["ar", "light"], ["ar", "dark"], ["en", "dark"]] as
     await p.screenshot({ path: `${DIR}/notch-390-${lang}-${theme}-services-scrolled${notch ? "" : "-nonotch"}.jpg`, type: "jpeg", quality: 70 });
     await ctx.close();
   });
+
+/* Arabic text uses Sakkal Kitab, English stays IBM Plex Sans. */
+test("arabic font is Sakkal Kitab, english is IBM Plex Sans", async ({ page }) => {
+  await setPrefs(page, "ar", "light");
+  await page.goto("/");
+  await ready(page);
+  await page.evaluate(() => document.fonts.ready);
+  const ar = await page.evaluate(() => ({
+    body: getComputedStyle(document.querySelector(".mq-home, .mq main, #main .mq") ?? document.querySelector(".mq")!).fontFamily,
+    loaded: [...document.fonts].some((f) => f.family.replace(/"/g, "") === "K" && f.status === "loaded"),
+  }));
+  expect(ar.body.startsWith("K")).toBeTruthy();
+  expect(ar.loaded).toBeTruthy();
+  await page.screenshot({ path: `${DIR}/font-ar-home.jpg`, type: "jpeg", quality: 75 });
+  await page.goto("/services");
+  await ready(page);
+  await page.screenshot({ path: `${DIR}/font-ar-services.jpg`, type: "jpeg", quality: 75 });
+  await setPrefs(page, "en", "light");
+  await page.goto("/");
+  await ready(page);
+  const en = await page.evaluate(() => getComputedStyle(document.querySelector(".mq h1")!).fontFamily);
+  expect(en.startsWith("P")).toBeTruthy();
+});

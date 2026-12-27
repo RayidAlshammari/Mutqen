@@ -6,6 +6,18 @@
 /* Fonts. K = Sakkal Kitab (titles), commercial: put the licensed files in /fonts with these names.
    G = IBM Plex Sans Arabic (text), P = IBM Plex Serif (English titles): open licence, included. */
 @font-face {
+  font-family: K;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/site/fonts/SakkalKitab-Medium.woff2) format("woff2");
+}
+@font-face {
+  font-family: K;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/site/fonts/SakkalKitab-Heavy.woff2) format("woff2");
+}
+@font-face {
   font-family: G;
   font-weight: 400;
   font-display: swap;
