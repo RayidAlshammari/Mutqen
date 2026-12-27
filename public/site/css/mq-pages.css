@@ -1,0 +1,76 @@
+/* Small additions for the designer's inner pages on live data (hand-written, loaded after mq.css). */
+.mq .lg0 {
+  white-space: pre-line;
+}
+/* reviews, which the designer's sample had none of */
+.mq .rv {
+  margin-top: 12px;
+  padding: 16px 18px;
+}
+.mq .rv .who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.mq .rv .who .mu {
+  margin-inline-start: auto;
+  font-size: 0.85em;
+}
+.mq .rv p {
+  margin-top: 8px;
+  line-height: 1.8;
+}
+/* the services grid shows and hides cards while filtering */
+.mq [data-svc][hidden],
+.mq .askc[hidden] {
+  display: none;
+}
+/* request page: briefs you started, and a finished brief ready to order */
+.mq .dr0 {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 34px;
+}
+.mq .dr0 > a {
+  display: grid;
+  grid-template-columns: 1fr auto 22px;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  color: var(--fg);
+}
+.mq .dr0 b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.mq .dr0 .ar {
+  rotate: 0deg;
+}
+.mq .rdy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto 14px;
+  padding: 16px 20px;
+  text-align: start;
+}
+.mq .rdy b {
+  display: block;
+}
+/* app pages under the designer's head keep their own working layout */
+.mq .mq-app {
+  font-size: 16px;
+  line-height: normal;
+  color: inherit;
+}
+.mq .mq-app h1,
+.mq .mq-app h2,
+.mq .mq-app h3 {
+  letter-spacing: normal;
+}

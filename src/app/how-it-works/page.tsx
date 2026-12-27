@@ -1,82 +1,43 @@
-import { Container, Card, LinkButton } from "@/components/ui";
-import { ACCEPT_HOURS, AUTO_COMPLETE_DAYS, MANAGED_FEE, computeFees, FEES } from "@/lib/constants";
-import { num, sar } from "@/lib/utils";
+import { FEES } from "@/lib/constants";
+import { getPrefs } from "@/lib/prefs";
+import { MqPage } from "@/components/mq/mq-page";
+import { CONTENT, kit } from "../_mq/kit";
 
-export const metadata = { title: "كيف يعمل متقن" };
+export async function generateMetadata() {
+  const { lang } = await getPrefs();
+  return { title: lang === "en" ? "How Mutqen works" : "كيف يعمل متقن" };
+}
 
-export default function HowItWorks() {
-  const ex = computeFees(1000);
-  return (
-    <Container className="max-w-4xl py-12">
-      <h1 className="text-3xl font-bold text-brand-950">كيف يعمل متقن؟</h1>
-      <p className="mt-3 text-lg leading-8 text-stone-600">متقن يربط من يحتاج شغل محتوى أو ميديا أو برمجة بمستقلين أثبتوا عملياً إنهم يتقنون أدوات الذكاء الاصطناعي، ويشيل عن العميل أصعب جزء: إنه يعرف يوصف وش يبي.</p>
+/* How it works: the designer's pHow (js/app.js): the steps timeline, what protects you, and the fee calculator. */
+export default async function HowItWorks({ searchParams }: { searchParams: Promise<{ for?: string }> }) {
+  const { lang } = await getPrefs();
+  const { T, t } = kit(lang);
+  const who = (await searchParams).for === "freelancers" ? "f" : "c";
+  const H = CONTENT.HOW;
+  const steps = (["c", "f"] as const)
+    .flatMap((w) => H[w].map((x, i) => `<li data-w="${w}"${w === who ? "" : " hidden"}><b>${i + 1}</b><p>${t(x)}</p></li>`))
+    .join("");
 
-      <div className="mt-10 grid gap-4 md:grid-cols-2">
-        <Card className="p-6">
-          <h2 className="text-xl font-bold">للعملاء</h2>
-          <ol className="mt-4 list-inside list-decimal space-y-2 leading-7 text-stone-700">
-            <li>اكتب وش تحتاج بجملة وحدة.</li>
-            <li>جاوب على أسئلة قصيرة باختيارات، واختر الأسلوب والألوان، وارفع شعارك إن وجد.</li>
-            <li>متقن يكتب ملخص الطلب: وش تستلم، ومعايير القبول. تعدّله قبل ما يشوفه أحد.</li>
-            <li>اختر من المستقلين المرشحين بسجلهم وأعمالهم، أو خلّ متقن يدير الطلب عنك.</li>
-            <li>ادفع السعر المعروض. المبلغ ينحجز لدى متقن.</li>
-            <li>المستقل يقبل خلال {num(ACCEPT_HOURS)} ساعة ويرسل عيّنة أولى تعتمد منها الاتجاه.</li>
-            <li>استلم التسليم الكامل واعتمده، فيتحوّل المبلغ للمستقل.</li>
-          </ol>
-        </Card>
-        <Card className="p-6">
-          <h2 className="text-xl font-bold">للمستقلين</h2>
-          <ol className="mt-4 list-inside list-decimal space-y-2 leading-7 text-stone-700">
-            <li>سجّل وعبّي ملفك من سيرتك الذاتية.</li>
-            <li>نفّذ مهمة عملية صغيرة في مجالك وارفع ناتجها.</li>
-            <li>جاوب على أربعة مواقف في التعامل مع العملاء.</li>
-            <li>فريق متقن يراجع شغلك، وبعد التوثيق تظهر خدماتك بشارة «موثّق AI».</li>
-            <li>يوصلك الطلب بملخص واضح ومعايير قبول. تقبله أو تعتذر خلال {num(ACCEPT_HOURS)} ساعة.</li>
-            <li>أرسل العيّنة الأولى، ثم التسليم الكامل. الشغل خارج الملخص تسعّره كإضافة.</li>
-            <li>أرباحك تتحوّل لحسابك بعد اعتماد العميل.</li>
-          </ol>
-        </Card>
-      </div>
+  const html = `<section class="fr ph1"><canvas data-gl="5" data-s="2"></canvas><div class="pw0 ctr" data-a><h1>${T('كيف يعمل <span class="l il"><em>متقن</em>؟</span>', 'How does <span class="l il">Mutqen work?</span>')}</h1><p>${T(
+    "متقن يربط من يحتاج شغل محتوى أو ميديا أو برمجة بمستقلين أثبتوا عملياً إنهم يتقنون أدوات الذكاء الاصطناعي، ويشيل عن العميل أصعب جزء: إنه يعرف يوصف وش يبي.",
+    "Mutqen connects people who need content, media or code with freelancers who have proven in practice that they master AI tools. It takes the hardest part off the client: knowing how to describe what they want.",
+  )}</p><div class="seg wide" id="hw" role="tablist"><button type="button" role="tab" data-w="c" aria-selected="${who === "c"}">${T("للعملاء", "For clients")}</button><button type="button" role="tab" data-w="f" aria-selected="${who === "f"}">${T("للمستقلين", "For freelancers")}</button></div></div></section>
+<div class="pw"><ol class="tl" id="tl">${steps}</ol></div>
+<section class="fr dk grt"><h2 data-a>${T("وش <em>يضمن</em> حقك", "How you’re protected")}</h2><div class="g3">${H.g.map(([a, b]) => `<div class="gx" data-a><h3>${t(a)}</h3><p>${t(b)}</p></div>`).join("")}</div><p class="nt" data-a>${T(
+    "العيّنة أو التسليم اللي ما ترد عليه خلال 3 أيام يُعتمد تلقائياً، عشان ما يتعلق حق المستقل.",
+    "A sample or delivery you don’t respond to within 3 days is approved automatically, so the freelancer isn’t left waiting.",
+  )}</p></section>
+<div class="pw"><div class="two fee"><div><h2 class="h2b" data-a>${T('الرسوم <span class="l il">بوضـوح</span>', 'Fees, <span class="l il">clearly</span>')}</h2><ul class="fl0">${H.fee
+    .map(([a, b]) => `<li data-a><b>${t(a)}</b><p>${t(b)}</p></li>`)
+    .join("")}<li data-a><p>${T("التسجيل وإضافة الخدمات مجاني.", "Signing up and adding services is free.")}</p></li></ul></div>
+<div class="cd calc" data-a><div class="ct"><label for="cp">${T("مثال: باقة بسعر", "Example: a package priced at")}</label><output id="co"></output></div><input type="range" id="cp" min="200" max="5000" step="50" value="1000"><label class="tg"><input type="checkbox" id="cr"><i></i><span>${T(
+    "بعد 3 طلبات مكتملة مع نفس العميل",
+    "After 3 completed orders with the same client",
+  )}</span></label><div class="cb"><i id="cb1"></i><i id="cb2"></i></div><dl><div><dt>${T("يدفع العميل", "Client pays")}</dt><dd id="c1"></dd></div><div class="k"><dt>${T(
+    "يستلم المستقل",
+    "Freelancer receives",
+  )}</dt><dd id="c2"></dd></div><div><dt>${T("إيراد متقن", "Mutqen earns")}</dt><dd id="c3"></dd></div></dl></div></div>
+<div class="rw ctr" data-a><a class="bp" href="/brief">${T("ابدأ طلبك", "Start your request")}</a><a class="gh" href="/signup?as=seller">${T("انضم كمستقل", "Join as a freelancer")}</a></div></div>`;
 
-      <Card className="mt-6 p-6">
-        <h2 className="text-xl font-bold">وش يضمن حقك</h2>
-        <div className="mt-4 grid gap-4 text-[15px] leading-7 md:grid-cols-2">
-          <ul className="space-y-2">
-            <li>• <strong>ما قبل المستقل خلال {num(ACCEPT_HOURS)} ساعة؟</strong> يرجع لك المبلغ كامل تلقائياً.</li>
-            <li>• <strong>الاتجاه ما عجبك؟</strong> تغييره مرة بعد العيّنة الأولى مشمول في السعر.</li>
-            <li>• <strong>التسليم ما يطابق معايير القبول؟</strong> التعديل مشمول حسب باقتك.</li>
-          </ul>
-          <ul className="space-y-2">
-            <li>• <strong>تبي شي خارج الملخص؟</strong> المستقل يرسل لك عرض إضافة بسعر ومدة، وأنت تقرر.</li>
-            <li>• <strong>تأخر المستقل عن الموعد؟</strong> تقدر تلغي وتسترد المبلغ.</li>
-            <li>• <strong>صار خلاف؟</strong> زر «عندي مشكلة» يوقف المؤقتات، وفريق متقن يفصل: استكمال، استرداد جزئي، أو كامل.</li>
-          </ul>
-        </div>
-        <p className="mt-4 rounded-xl bg-sand-50 p-3 text-sm leading-6 text-stone-700 ring-1 ring-sand-200">العيّنة أو التسليم اللي ما ترد عليه خلال {num(AUTO_COMPLETE_DAYS)} أيام يُعتمد تلقائياً، عشان ما يتعلق حق المستقل.</p>
-      </Card>
-
-      <Card className="mt-6 p-6">
-        <h2 className="text-xl font-bold">الرسوم — بوضوح</h2>
-        <div className="mt-4 grid gap-6 md:grid-cols-2">
-          <div className="space-y-2 text-[15px] leading-7">
-            <p>• <strong>العميل</strong> يدفع السعر المعروض فقط. ما فيه رسوم تنضاف عند الدفع.</p>
-            <p>• <strong>المستقل</strong> تنخصم منه عمولة {num(FEES.commissionRate * 100)}٪، وتنزل إلى {num(FEES.repeatCommissionRate * 100)}٪ بعد {num(FEES.repeatAfterOrders)} طلبات مكتملة مع نفس العميل.</p>
-            <p>• <strong>خلّ متقن يدير الطلب</strong> (اختياري): {sar(MANAGED_FEE)} رسوم ثابتة يدفعها العميل إذا طلب إن فريق متقن يختار المستقل ويتابع الطلب عنه.</p>
-            <p>• التسجيل وإضافة الخدمات مجاني.</p>
-          </div>
-          <div className="rounded-xl bg-sand-50 p-4 text-sm ring-1 ring-sand-200">
-            <p className="mb-2 font-semibold">مثال: باقة بسعر {sar(ex.price)}</p>
-            <div className="flex justify-between py-1"><span>يدفع العميل</span><strong>{sar(ex.total)}</strong></div>
-            <div className="flex justify-between py-1"><span>يستلم المستقل</span><strong>{sar(ex.sellerEarning)}</strong></div>
-            <div className="flex justify-between border-t border-sand-200 pt-2 text-brand-800"><span>إيراد متقن</span><strong>{sar(ex.platformRevenue)}</strong></div>
-          </div>
-        </div>
-      </Card>
-
-      <div className="mt-10 flex flex-wrap gap-3">
-        <LinkButton href="/brief" size="lg">ابدأ طلبك</LinkButton>
-        <LinkButton href="/signup?as=seller" size="lg" variant="secondary">انضم كمستقل</LinkButton>
-      </div>
-    </Container>
-  );
+  return <MqPage html={html} data={{ rate: FEES.commissionRate, repeat: FEES.repeatCommissionRate, cur: lang === "en" ? ["SAR ", ""] : ["", " ر.س"] }} />;
 }

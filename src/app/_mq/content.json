@@ -1,0 +1,698 @@
+{
+ "CATS": {
+  "content": {
+   "img": "k1",
+   "n": [
+    "المحتوى",
+    "Content"
+   ],
+   "h": [
+    "خدمات <em>المحتوى</em>",
+    "Content services"
+   ],
+   "p": [
+    "كتابة إعلانية، مقالات، محتوى سوشال ميديا، ترجمة وتعريب",
+    "Ad copy, articles, social media content, translation and localization"
+   ],
+   "tools": [
+    "ChatGPT",
+    "Claude",
+    "Gemini",
+    "Perplexity",
+    "Jasper",
+    "DeepL"
+   ],
+   "ex": [
+    1
+   ]
+  },
+  "media": {
+   "img": "k2",
+   "n": [
+    "الميديا",
+    "Media"
+   ],
+   "h": [
+    "خدمات الميديــا",
+    "Media services"
+   ],
+   "p": [
+    "تصاميم، فيديو قصير، تعليق صوتي، صور منتجات بالذكاء الاصطناعي",
+    "Design, short video, voice-over and AI product photos"
+   ],
+   "tools": [
+    "Midjourney",
+    "Runway",
+    "Kling",
+    "ElevenLabs",
+    "Adobe Firefly",
+    "CapCut AI",
+    "Suno"
+   ],
+   "ex": [
+    0,
+    3
+   ]
+  },
+  "code": {
+   "img": "k3",
+   "n": [
+    "البرمجة",
+    "Code"
+   ],
+   "h": [
+    "خدمات البرمجــة",
+    "Coding services"
+   ],
+   "p": [
+    "مواقع وتطبيقات، أتمتة، شات بوت، وكلاء ذكاء اصطناعي",
+    "Websites and apps, automation, chatbots and AI agents"
+   ],
+   "tools": [
+    "Cursor",
+    "Claude Code",
+    "GitHub Copilot",
+    "v0",
+    "Lovable",
+    "n8n",
+    "Bolt"
+   ],
+   "ex": [
+    2,
+    4
+   ]
+  }
+ },
+ "EX": [
+  [
+   "أبي شعار وهوية لمقهى مختص بفتحه في حائل",
+   "I need a logo and identity for a specialty café opening in Hail"
+  ],
+  [
+   "أبي 12 منشور انستقرام لمحل حلويات قبل العيد",
+   "I need 12 Instagram posts for a sweets shop before Eid"
+  ],
+  [
+   "أبي صفحة هبوط لدورة تدريبية مع نموذج تسجيل",
+   "I need a landing page for a training course with a sign-up form"
+  ],
+  [
+   "أبي فيديو قصير 15 ثانية يعرّف بمنتجي الجديد",
+   "I need a 15-second video introducing my new product"
+  ],
+  [
+   "أبي شات بوت واتساب يرد على عملاء متجري",
+   "I need a WhatsApp chatbot that answers my store’s customers"
+  ]
+ ],
+ "TN": {
+  "basic": [
+   "أساسية",
+   "Basic"
+  ],
+  "standard": [
+   "متقدمة",
+   "Standard"
+  ],
+  "premium": [
+   "شاملة",
+   "Premium"
+  ]
+ },
+ "HOW": {
+  "c": [
+   [
+    "اكتب وش تحتاج بجملة وحدة.",
+    "Write what you need in one sentence."
+   ],
+   [
+    "جاوب على أسئلة قصيرة باختيارات، واختر الأسلوب والألوان، وارفع شعارك إن وجد.",
+    "Answer short multiple-choice questions, pick a style and colors, and upload your logo if you have one."
+   ],
+   [
+    "متقن يكتب ملخص الطلب: وش تستلم، ومعايير القبول. تعدّله قبل ما يشوفه أحد.",
+    "Mutqen writes the brief: what you receive and the acceptance criteria. You can edit it before anyone sees it."
+   ],
+   [
+    "اختر من المستقلين المرشحين بسجلهم وأعمالهم، أو خلّ متقن يدير الطلب عنك.",
+    "Choose from the matched freelancers by their record and work, or let Mutqen manage the request for you."
+   ],
+   [
+    "ادفع السعر المعروض. المبلغ ينحجز لدى متقن.",
+    "Pay the listed price. Mutqen holds the money."
+   ],
+   [
+    "المستقل يقبل خلال 24 ساعة ويرسل عيّنة أولى تعتمد منها الاتجاه.",
+    "The freelancer accepts within 24 hours and sends a first sample so you can approve the direction."
+   ],
+   [
+    "استلم التسليم الكامل واعتمده، فيتحوّل المبلغ للمستقل.",
+    "Receive the full delivery and approve it, then the money goes to the freelancer."
+   ]
+  ],
+  "f": [
+   [
+    "سجّل وعبّي ملفك من سيرتك الذاتية.",
+    "Sign up and fill in your profile from your CV."
+   ],
+   [
+    "نفّذ مهمة عملية صغيرة في مجالك وارفع ناتجها.",
+    "Complete a small practical task in your field and upload the result."
+   ],
+   [
+    "جاوب على أربعة مواقف في التعامل مع العملاء.",
+    "Answer four client-handling scenarios."
+   ],
+   [
+    "فريق متقن يراجع شغلك، وبعد التوثيق تظهر خدماتك بشارة «موثّق AI».",
+    "The Mutqen team reviews your work. Once verified, your services appear with an “AI verified” badge."
+   ],
+   [
+    "يوصلك الطلب بملخص واضح ومعايير قبول. تقبله أو تعتذر خلال 24 ساعة.",
+    "Requests reach you with a clear brief and acceptance criteria. Accept or decline within 24 hours."
+   ],
+   [
+    "أرسل العيّنة الأولى، ثم التسليم الكامل. الشغل خارج الملخص تسعّره كإضافة.",
+    "Send the first sample, then the full delivery. You price work outside the brief as an add-on."
+   ],
+   [
+    "أرباحك تتحوّل لحسابك بعد اعتماد العميل.",
+    "Your earnings are transferred to your account once the client approves."
+   ]
+  ],
+  "g": [
+   [
+    [
+     "ما قبل المستقل خلال 24 ساعة؟",
+     "Freelancer didn’t accept within 24 hours?"
+    ],
+    [
+     "يرجع لك المبلغ كامل تلقائياً.",
+     "You are refunded in full, automatically."
+    ]
+   ],
+   [
+    [
+     "الاتجاه ما عجبك؟",
+     "Don’t like the direction?"
+    ],
+    [
+     "تغييره مرة بعد العيّنة الأولى مشمول في السعر.",
+     "Changing it once after the first sample is included in the price."
+    ]
+   ],
+   [
+    [
+     "التسليم ما يطابق معايير القبول؟",
+     "Delivery doesn’t meet the criteria?"
+    ],
+    [
+     "التعديل مشمول حسب باقتك.",
+     "Revisions are included, depending on your package."
+    ]
+   ],
+   [
+    [
+     "تبي شي خارج الملخص؟",
+     "Want something outside the brief?"
+    ],
+    [
+     "المستقل يرسل لك عرض إضافة بسعر ومدة، وأنت تقرر.",
+     "The freelancer sends you an add-on offer with a price and duration, and you decide."
+    ]
+   ],
+   [
+    [
+     "تأخر المستقل عن الموعد؟",
+     "Freelancer missed the deadline?"
+    ],
+    [
+     "تقدر تلغي وتسترد المبلغ.",
+     "You can cancel and get your money back."
+    ]
+   ],
+   [
+    [
+     "صار خلاف؟",
+     "Is there a dispute?"
+    ],
+    [
+     "زر «عندي مشكلة» يوقف المؤقتات، وفريق متقن يفصل: استكمال، استرداد جزئي، أو كامل.",
+     "The “I have a problem” button pauses the timers and the Mutqen team decides: complete the work, partial refund or full refund."
+    ]
+   ]
+  ],
+  "fee": [
+   [
+    [
+     "العميل",
+     "Client"
+    ],
+    [
+     "يدفع السعر المعروض فقط. ما فيه رسوم تنضاف عند الدفع.",
+     "Pays the listed price only. No fees are added at checkout."
+    ]
+   ],
+   [
+    [
+     "المستقل",
+     "Freelancer"
+    ],
+    [
+     "تنخصم منه عمولة 15%، وتنزل إلى 10% بعد 3 طلبات مكتملة مع نفس العميل.",
+     "Pays a 15% commission, which drops to 10% after 3 completed orders with the same client."
+    ]
+   ],
+   [
+    [
+     "خلّ متقن يدير الطلب",
+     "Let Mutqen manage it"
+    ],
+    [
+     "(اختياري): 99 ر.س رسوم ثابتة يدفعها العميل إذا طلب إن فريق متقن يختار المستقل ويتابع الطلب عنه.",
+     "(optional): a fixed SAR 99 fee, paid by the client if they ask the Mutqen team to pick the freelancer and follow up for them."
+    ]
+   ]
+  ]
+ },
+ "TERMS": [
+  [
+   [
+    "متقن",
+    "Mutqen"
+   ],
+   [
+    [
+     "متقن منصة تربط العملاء بمستقلين موثّقين يستخدمون أدوات الذكاء الاصطناعي في المحتوى والميديا والبرمجة. العقد على تنفيذ العمل بين العميل والمستقل، ومتقن يحجز المبلغ، يدير خطوات الطلب، ويفصل عند الخلاف.",
+     "Mutqen is a platform that connects clients with verified freelancers who use AI tools in content, media and code. The contract for the work is between the client and the freelancer. Mutqen holds the money, manages the order steps and decides disputes."
+    ]
+   ]
+  ],
+  [
+   [
+    "الحساب",
+    "Your account"
+   ],
+   [
+    [
+     "حساب واحد لكل شخص، ببيانات صحيحة.",
+     "One account per person, with accurate details."
+    ],
+    [
+     "المستقل يوثّق هويته ويجتاز الاختبار العملي قبل ما تظهر خدماته.",
+     "Freelancers verify their identity and pass the practical test before their services appear."
+    ],
+    [
+     "أنت مسؤول عن سرية كلمة المرور وعن كل ما يتم من حسابك.",
+     "You are responsible for keeping your password secret and for everything done from your account."
+    ]
+   ]
+  ],
+  [
+   [
+    "ملخص الطلب هو المرجع",
+    "The brief is the reference"
+   ],
+   [
+    [
+     "كل طلب له ملخص فيه المخرجات ومعايير القبول. العميل يراجعه ويعدّله قبل الدفع.",
+     "Every order has a brief with deliverables and acceptance criteria. The client reviews and edits it before paying."
+    ],
+    [
+     "بعد الدفع، الملخص هو المرجع لأي تعديل أو خلاف: اللي داخله مشمول في السعر، واللي خارجه عمل إضافي.",
+     "After payment, the brief is the reference for any revision or dispute: what is inside it is included in the price, and what is outside it is extra work."
+    ]
+   ]
+  ],
+  [
+   [
+    "الدفع وحجز المبلغ",
+    "Payment and held funds"
+   ],
+   [
+    [
+     "العميل يدفع السعر المعروض فقط، بدون رسوم تنضاف عند الدفع.",
+     "The client pays the listed price only, with no fees added at checkout."
+    ],
+    [
+     "المبلغ ينحجز لدى متقن ولا يتحوّل للمستقل إلا بعد اعتماد العميل للتسليم، أو بعد الاعتماد التلقائي.",
+     "Mutqen holds the money and transfers it to the freelancer only after the client approves the delivery, or after automatic approval."
+    ]
+   ]
+  ],
+  [
+   [
+    "القبول والمدة والعيّنة الأولى",
+    "Acceptance, duration and first sample"
+   ],
+   [
+    [
+     "المستقل يقبل الطلب أو يعتذر خلال 24 ساعة. إذا ما قبل، يرجع المبلغ كامل للعميل تلقائياً.",
+     "The freelancer accepts or declines within 24 hours. If they don’t accept, the client is refunded in full automatically."
+    ],
+    [
+     "مدة التنفيذ تبدأ من لحظة القبول.",
+     "The delivery period starts from the moment of acceptance."
+    ],
+    [
+     "المستقل يرسل عيّنة أولى في ثلث المدة تقريباً. العميل يعتمد الاتجاه أو يطلب تغييره مرة واحدة بدون رسوم.",
+     "The freelancer sends a first sample about a third of the way through. The client approves the direction or asks to change it once, free of charge."
+    ],
+    [
+     "العيّنة أو التسليم اللي ما يرد عليه العميل خلال 3 أيام يُعتمد تلقائياً.",
+     "A sample or delivery the client does not respond to within 3 days is approved automatically."
+    ]
+   ]
+  ],
+  [
+   [
+    "التعديلات والعمل الإضافي",
+    "Revisions and extra work"
+   ],
+   [
+    [
+     "التعديل ضمن معايير القبول مشمول بعدد التعديلات في الباقة، وكل طلب تعديل يحدد موعد جديد خلال يومين.",
+     "Revisions within the acceptance criteria are included, up to the number in the package. Each revision request sets a new deadline within two days."
+    ],
+    [
+     "أي شي خارج الملخص يرسله المستقل كعرض إضافة بسعر ومدة. يصير ملزماً فقط إذا قبله العميل ودفعه.",
+     "Anything outside the brief is sent by the freelancer as an add-on offer with a price and duration. It becomes binding only if the client accepts and pays for it."
+    ]
+   ]
+  ],
+  [
+   [
+    "الإلغاء والاسترداد",
+    "Cancellation and refunds"
+   ],
+   [
+    [
+     "العميل يقدر يلغي ويسترد كامل المبلغ قبل قبول المستقل.",
+     "The client can cancel and get a full refund before the freelancer accepts."
+    ],
+    [
+     "إذا تأخر المستقل عن الموعد، يقدر العميل يلغي ويسترد كامل المبلغ.",
+     "If the freelancer misses the deadline, the client can cancel and get a full refund."
+    ],
+    [
+     "في غير ذلك يتم الاسترداد بقرار من فريق متقن بعد رفع خلاف.",
+     "Otherwise, refunds are decided by the Mutqen team after a dispute is raised."
+    ]
+   ]
+  ],
+  [
+   [
+    "الخلافات",
+    "Disputes"
+   ],
+   [
+    [
+     "زر «عندي مشكلة» يوقف مؤقتات الطلب ويحوّله لفريق متقن.",
+     "The “I have a problem” button pauses the order timers and passes it to the Mutqen team."
+    ],
+    [
+     "الفريق يراجع الملخص والمحادثة والتسليمات، ويقرر: استكمال العمل، استرداد جزئي، أو استرداد كامل. القرار نهائي داخل المنصة.",
+     "The team reviews the brief, the conversation and the deliveries, then decides: complete the work, a partial refund or a full refund. The decision is final within the platform."
+    ]
+   ]
+  ],
+  [
+   [
+    "العمولة والرسوم",
+    "Commission and fees"
+   ],
+   [
+    [
+     "عمولة متقن 15% تنخصم من المستقل عند اكتمال الطلب، وتنزل إلى 10% بعد 3 طلبات مكتملة مع نفس العميل.",
+     "Mutqen’s 15% commission is deducted from the freelancer when the order is completed, and drops to 10% after 3 completed orders with the same client."
+    ],
+    [
+     "خدمة «خلّ متقن يدير الطلب» اختيارية، برسوم ثابتة 99 ر.س يدفعها العميل مع الطلب.",
+     "The “Let Mutqen manage it” service is optional, for a fixed SAR 99 fee paid by the client with the order."
+    ]
+   ]
+  ],
+  [
+   [
+    "التعامل خارج المنصة",
+    "Dealing outside the platform"
+   ],
+   [
+    [
+     "الاتفاق والدفع والتسليم داخل متقن. طلب أو عرض الدفع خارج المنصة يوقف الحساب.",
+     "Agreement, payment and delivery happen inside Mutqen. Asking for or offering payment outside the platform leads to account suspension."
+    ],
+    [
+     "خارج المنصة ما فيه مبلغ محجوز ولا حل خلافات، ومتقن غير مسؤول عنه.",
+     "Outside the platform there are no held funds and no dispute resolution, and Mutqen is not responsible for it."
+    ]
+   ]
+  ],
+  [
+   [
+    "ملكية العمل",
+    "Ownership of the work"
+   ],
+   [
+    [
+     "حقوق استخدام العمل المسلَّم تنتقل للعميل بعد اعتماد التسليم وتحويل المبلغ.",
+     "Usage rights to the delivered work pass to the client after the delivery is approved and the money is transferred."
+    ],
+    [
+     "المستقل يفصح عن الأدوات اللي استخدمها، ومسؤول إن العمل ما ينتهك حقوق أحد.",
+     "The freelancer discloses the tools they used and is responsible for making sure the work does not infringe anyone’s rights."
+    ],
+    [
+     "المستقل يقدر يعرض العمل في معرض أعماله إلا إذا طلب العميل غير ذلك في الملخص.",
+     "The freelancer may show the work in their portfolio unless the client asks otherwise in the brief."
+    ]
+   ]
+  ],
+  [
+   [
+    "ما لا نقبله",
+    "What we don’t accept"
+   ],
+   [
+    [
+     "محتوى مخالف للأنظمة في المملكة، أو مضلل، أو ينتحل شخصية أو جهة.",
+     "Content that breaks the laws of the Kingdom, is misleading, or impersonates a person or organization."
+    ],
+    [
+     "تقييمات غير حقيقية، أو طلبات وهمية لرفع التقييم.",
+     "Fake reviews, or fake orders to raise a rating."
+    ],
+    [
+     "خدمات في مجالات تحتاج ترخيصاً مهنياً (طبية، قانونية، مالية) بدون الترخيص.",
+     "Services in fields that need a professional licence (medical, legal, financial) without that licence."
+    ]
+   ]
+  ],
+  [
+   [
+    "إيقاف الحساب",
+    "Account suspension"
+   ],
+   [
+    [
+     "متقن يقدر يسحب التوثيق أو يوقف الحساب عند مخالفة هذي الشروط، مع ذكر السبب. الطلبات الجارية تُستكمل أو تُسترد حسب حالتها.",
+     "Mutqen may withdraw verification or suspend an account that breaks these terms, and will state the reason. Ongoing orders are completed or refunded depending on their status."
+    ]
+   ]
+  ]
+ ],
+ "PRIV": [
+  [
+   [
+    "وش نجمع",
+    "What we collect"
+   ],
+   [
+    [
+     "بيانات الحساب: الاسم، البريد، ورقم الجوال إذا وثّقته.",
+     "Account details: name, email, and mobile number if you verified it."
+    ],
+    [
+     "للمستقل: رقم الهوية أو الإقامة للتحقق، رقم وثيقة العمل الحر إن وجد، والآيبان لتحويل الأرباح.",
+     "For freelancers: ID or Iqama number for verification, freelance licence number if available, and IBAN for transferring earnings."
+    ],
+    [
+     "محتوى الطلبات: الملخص، الملفات المرفوعة، الرسائل، والتسليمات.",
+     "Order content: the brief, uploaded files, messages and deliveries."
+    ],
+    [
+     "للعميل (اختياري): بيانات الفاتورة مثل اسم المنشأة والرقم الضريبي.",
+     "For clients (optional): invoice details such as business name and VAT number."
+    ]
+   ]
+  ],
+  [
+   [
+    "ليش نجمعها",
+    "Why we collect it"
+   ],
+   [
+    [
+     "تنفيذ الطلب وحجز المبلغ وتحويله.",
+     "To carry out the order, hold the money and transfer it."
+    ],
+    [
+     "التحقق من هوية المستقل وحماية الطرفين.",
+     "To verify the freelancer’s identity and protect both sides."
+    ],
+    [
+     "حل الخلافات بالرجوع للملخص والمحادثة.",
+     "To resolve disputes by referring to the brief and conversation."
+    ],
+    [
+     "إرسال إشعارات الطلب.",
+     "To send order notifications."
+    ]
+   ]
+  ],
+  [
+   [
+    "مين يشوفها",
+    "Who can see it"
+   ],
+   [
+    [
+     "ملخص الطلب وملفاته ورسائله يشوفها العميل والمستقل المعني وفريق متقن فقط.",
+     "The brief, its files and messages are seen only by the client, the freelancer concerned and the Mutqen team."
+    ],
+    [
+     "رقم الهوية والآيبان ما يظهرون لأي مستخدم، ويطّلع عليهم فريق التوثيق والمالية فقط.",
+     "ID numbers and IBANs are never shown to any user. Only the verification and finance teams can see them."
+    ],
+    [
+     "ملف المستقل العام يعرض الاسم، التخصص، الأعمال، وسجله على المنصة.",
+     "A freelancer’s public profile shows their name, specialty, work and record on the platform."
+    ],
+    [
+     "ما نبيع بياناتك ولا نشاركها لأغراض إعلانية.",
+     "We don’t sell your data or share it for advertising."
+    ]
+   ]
+  ],
+  [
+   [
+    "الذكاء الاصطناعي",
+    "Artificial intelligence"
+   ],
+   [
+    [
+     "وصف طلبك وإجاباتك تُرسل لمزوّد نموذج لغوي عشان يكتب الملخص، وشرح المستقل لاختباره يُرسل لنفس المزوّد للتقييم الأولي.",
+     "Your request and answers are sent to a language model provider to write the brief. The freelancer’s explanation of their test is sent to the same provider for an initial assessment."
+    ],
+    [
+     "ما نرسل للمزوّد بيانات الهوية أو الدفع.",
+     "We don’t send identity or payment data to the provider."
+    ]
+   ]
+  ],
+  [
+   [
+    "مزوّدو الخدمة",
+    "Service providers"
+   ],
+   [
+    [
+     "نستعين بمزوّدين للاستضافة وقاعدة البيانات وتخزين الملفات والبريد والرسائل النصية والدفع، وكل مزوّد يعالج البيانات اللازمة لخدمته فقط.",
+     "We use providers for hosting, database, file storage, email, SMS and payment. Each one processes only the data needed for its service."
+    ]
+   ]
+  ],
+  [
+   [
+    "وين تُحفظ بياناتك",
+    "Where your data is stored"
+   ],
+   [
+    [
+     "تُحفظ البيانات لدى مزوّدي استضافة وتخزين خارج المملكة، حالياً في الاتحاد الأوروبي، ويُنقل إليهم فقط ما تحتاجه الخدمة.",
+     "Data is stored with hosting and storage providers outside the Kingdom, currently in the European Union, and only what the service needs is transferred to them."
+    ],
+    [
+     "النقل يتم بقنوات مشفّرة، والوصول للبيانات محصور بالحسابات المخوّلة.",
+     "Transfers use encrypted channels, and access is limited to authorized accounts."
+    ]
+   ]
+  ],
+  [
+   [
+    "مدة الاحتفاظ",
+    "How long we keep it"
+   ],
+   [
+    [
+     "نحتفظ ببيانات حسابك طول ما الحساب نشط.",
+     "We keep your account data as long as the account is active."
+    ],
+    [
+     "إذا طلبت حذف حسابك نحذف بياناتك أو نجعلها غير معرِّفة خلال 30 يوماً.",
+     "If you ask to delete your account, we delete or anonymize your data within 30 days."
+    ],
+    [
+     "سجلات الطلبات والمدفوعات نحتفظ بها المدة اللي يطلبها النظام حتى بعد حذف الحساب.",
+     "We keep order and payment records for as long as the law requires, even after the account is deleted."
+    ]
+   ]
+  ],
+  [
+   [
+    "حقوقك",
+    "Your rights"
+   ],
+   [
+    [
+     "لك حق معرفة البيانات اللي نجمعها عنك وسبب جمعها.",
+     "You have the right to know what data we collect about you and why."
+    ],
+    [
+     "تقدر تطلب نسخة من بياناتك، أو تصحيحها، أو حذف حسابك.",
+     "You can ask for a copy of your data, a correction, or deletion of your account."
+    ],
+    [
+     "تقدر تسحب موافقتك على أي معالجة تعتمد على الموافقة متى ما بغيت.",
+     "You can withdraw your consent to any consent-based processing at any time."
+    ],
+    [
+     "نرد على طلبك خلال 30 يوماً.",
+     "We respond to your request within 30 days."
+    ],
+    [
+     "إذا ما كنت راضي عن ردّنا، لك حق تقديم شكوى للهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا).",
+     "If you are not satisfied with our response, you have the right to complain to the Saudi Data and AI Authority (SDAIA)."
+    ]
+   ]
+  ],
+  [
+   [
+    "حماية البيانات",
+    "Data protection"
+   ],
+   [
+    [
+     "نستخدم اتصالاً مشفّراً، وكلمات المرور تُحفظ مشفّرة ولا نطّلع عليها.",
+     "We use an encrypted connection. Passwords are stored encrypted and we cannot see them."
+    ],
+    [
+     "إذا صار حادث يمس بياناتك نبلغك ونبلغ الجهة المختصة حسب النظام.",
+     "If an incident affects your data, we notify you and the competent authority as the law requires."
+    ]
+   ]
+  ],
+  [
+   [
+    "تحديث هذي الصفحة",
+    "Updates to this page"
+   ],
+   [
+    [
+     "آخر تحديث: ديسمبر 2026. إذا غيّرنا شي جوهري نبلغك قبل ما يسري.",
+     "Last updated: December 2026. If we change something material, we will tell you before it takes effect."
+    ]
+   ]
+  ]
+ ]
+}

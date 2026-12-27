@@ -36,6 +36,7 @@ const serviceCardFields = {
   sellerName: sellerProfile.displayName,
   sellerHeadline: sellerProfile.headline,
   sellerStatus: sellerProfile.status,
+  createdAt: service.createdAt,
 };
 
 export type ServiceCardData = Awaited<ReturnType<typeof listServices>>[number];

@@ -145,3 +145,51 @@ test("arabic font is Sakkal Kitab, english is IBM Plex Sans", async ({ page }) =
   const en = await page.evaluate(() => getComputedStyle(document.querySelector(".mq h1")!).fontFamily);
   expect(en.startsWith("P")).toBeTruthy();
 });
+
+/* Every page built from the designer's final HTML, desktop and phone. */
+for (const [lang, theme, width] of [
+  ["ar", "light", 1440],
+  ["en", "dark", 1440],
+  ["ar", "dark", 390],
+  ["ar", "light", 390],
+] as const)
+  test(`designer pages ${lang} ${theme} ${width}`, async ({ browser }) => {
+    const phone = width < 600;
+    const ctx = await browser.newContext({
+      viewport: { width, height: phone ? 844 : 900 },
+      deviceScaleFactor: phone ? 2 : 1,
+      isMobile: phone,
+      hasTouch: phone,
+      reducedMotion: "reduce",
+      locale: "ar-SA",
+    });
+    const page = await ctx.newPage();
+    await setPrefs(page, lang, theme);
+    await page.goto("/services?category=content");
+    const svc = await page.locator('a[href^="/services/s_"]').first().getAttribute("href");
+    await page.goto(svc!);
+    const fl = await page.locator('a[href^="/freelancers/"]').first().getAttribute("href");
+    const pages: [string, string][] = [
+      ["cat-content", "/services?category=content"],
+      ["cat-media", "/services?category=media"],
+      ["cat-code", "/services?category=code"],
+      ["service", svc!],
+      ["freelancer", fl!],
+      ["how2", "/how-it-works"],
+      ["terms", "/terms"],
+      ["privacy", "/privacy"],
+      ["login", "/login"],
+      ["signup", "/signup"],
+      ["brief", "/brief"],
+      ["404", "/no-such-page"],
+    ];
+    if (phone && theme === "light") pages.splice(5);
+    for (const [name, url] of pages) {
+      await page.goto(url);
+      await ready(page);
+      await expect(page.locator(".mq-page")).toBeVisible();
+      await page.waitForTimeout(700);
+      await page.screenshot({ path: `${DIR}/pg-${name}-${lang}-${theme}-${width}.jpg`, fullPage: true, type: "jpeg", quality: phone ? 50 : 55 });
+    }
+    await ctx.close();
+  });

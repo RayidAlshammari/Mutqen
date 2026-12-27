@@ -199,13 +199,13 @@ body {
 
 /* ---------- Designer's final HTML shell (public/site/css/mq.css) ---------- */
 /* The header is fixed (designer's .top); pages other than the home page start below it. */
-#main:not(:has(.mq-home)) {
+#main:not(:has(.mq-home, .mq-page)) {
   padding-top: 104px;
 }
 /* Phones: a solid bar at the very top (public/site/css/mq-mobile.css), so pages start right under it,
    and everything on the app pages is a little smaller (rem-based sizes scale with the root size). */
 @media (max-width: 900px) {
-  #main:not(:has(.mq-home)) {
+  #main:not(:has(.mq-home, .mq-page)) {
     padding-top: calc(env(safe-area-inset-top, 0px) + 76px);
   }
 }
