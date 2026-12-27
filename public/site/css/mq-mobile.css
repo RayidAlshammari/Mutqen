@@ -7,7 +7,8 @@
     inset: 0 0 auto;
     margin: 0;
     border-radius: 0 0 20px 20px;
-    padding: calc(env(safe-area-inset-top, 0px) + 8px) 8px 8px 14px;
+    padding-block: calc(env(safe-area-inset-top, 0px) + 8px) 8px;
+    padding-inline: 16px 8px;
   }
   .mq .top.sc {
     background: rgba(255, 255, 255, 0.97);
