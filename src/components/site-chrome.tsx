@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { and, count, eq, isNull } from "drizzle-orm";
 import { db, schema } from "@/db";
@@ -40,9 +41,9 @@ export async function SiteHeader() {
     ["/how-it-works", T("كيف يعمل", "How it works")],
   ];
   const nav = links.map(([h, n]) => (
-    <a key={h} href={h} data-nav={h}>
+    <Link key={h} href={h} data-nav={h}>
       {n}
-    </a>
+    </Link>
   ));
   const initials = user
     ? user.name
@@ -81,9 +82,9 @@ export async function SiteHeader() {
         </p>
       )}
       <header className="top sc" id="top">
-        <a className="logo" href="/" aria-label={T("متقن، الرئيسية", "Mutqen, home")}>
+        <Link className="logo" href="/" aria-label={T("متقن، الرئيسية", "Mutqen, home")}>
           <MqLogo />
-        </a>
+        </Link>
         <nav id="nav" aria-label={T("الأقسام", "Sections")}>
           {nav}
         </nav>
@@ -95,12 +96,12 @@ export async function SiteHeader() {
           <span id="acct">
             {user ? (
               <>
-                <a href="/notifications" className="ib nt" aria-label={n ? T(`الإشعارات: ${n} جديد`, `Notifications: ${n} new`) : T("الإشعارات", "Notifications")}>
+                <Link href="/notifications" className="ib nt" aria-label={n ? T(`الإشعارات: ${n} جديد`, `Notifications: ${n} new`) : T("الإشعارات", "Notifications")}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0" />
                   </svg>
                   {n > 0 && <span className="nb">{Math.min(n, 99)}</span>}
-                </a>
+                </Link>
                 <button type="button" className="ava" id="ava" aria-expanded="false" aria-haspopup="true" aria-label={user.name}>
                   <span className="av">{initials}</span>
                 </button>
@@ -108,11 +109,11 @@ export async function SiteHeader() {
                   <b>{user.name}</b>
                   <span>{user.email}</span>
                   {menu.map(([h, t]) => (
-                    <a key={h} href={h}>
+                    <Link key={h} href={h}>
                       {t}
-                    </a>
+                    </Link>
                   ))}
-                  <a href="/dashboard/settings">{T("الإعدادات", "Settings")}</a>
+                  <Link href="/dashboard/settings">{T("الإعدادات", "Settings")}</Link>
                   <form action={signOutAction}>
                     <button type="submit">{T("تسجيل الخروج", "Log out")}</button>
                   </form>
@@ -120,12 +121,12 @@ export async function SiteHeader() {
               </>
             ) : (
               <>
-                <a className="lgn" href="/login">
+                <Link className="lgn" href="/login">
                   {T("دخول", "Log in")}
-                </a>
-                <a className="btn" href="/signup">
+                </Link>
+                <Link className="btn" href="/signup">
                   {T("ابدأ الآن", "Get started")}
-                </a>
+                </Link>
               </>
             )}
           </span>
@@ -139,17 +140,17 @@ export async function SiteHeader() {
         <nav>{nav}</nav>
         <div className="shb">
           {user ? (
-            <a className="btn" href={user.role === "admin" ? "/admin" : "/dashboard"}>
+            <Link className="btn" href={user.role === "admin" ? "/admin" : "/dashboard"}>
               {user.role === "admin" ? T("لوحة الإدارة", "Admin") : T("لوحة التحكم", "Dashboard")}
-            </a>
+            </Link>
           ) : (
             <>
-              <a className="btn" href="/signup">
+              <Link className="btn" href="/signup">
                 {T("ابدأ الآن", "Get started")}
-              </a>
-              <a className="gh" href="/login">
+              </Link>
+              <Link className="gh" href="/login">
                 {T("دخول", "Log in")}
-              </a>
+              </Link>
             </>
           )}
         </div>
@@ -171,9 +172,9 @@ export async function SiteFooter() {
       <div id="foot">
         <div className="ft2">
           <div className="fq">
-            <a href="/" aria-label={T("متقن", "Mutqen")}>
+            <Link href="/" aria-label={T("متقن", "Mutqen")}>
               <MqLogo />
-            </a>
+            </Link>
             <p>
               {T(
                 "منصة سعودية تربط الأفراد والشركات بمستقلين متحقق من تمكنهم في أدوات الذكاء الاصطناعي، لإنجاز مهام المحتوى والميديا والبرمجة بسرعة وجودة.",
@@ -186,7 +187,7 @@ export async function SiteFooter() {
             <ul>
               {CATEGORY_KEYS.map((k) => (
                 <li key={k}>
-                  <a href={`/services?category=${k}`}>{T(CATEGORIES[k].label, CAT_EN[k])}</a>
+                  <Link href={`/services?category=${k}`}>{T(CATEGORIES[k].label, CAT_EN[k])}</Link>
                 </li>
               ))}
             </ul>
@@ -195,13 +196,13 @@ export async function SiteFooter() {
             <h3>{lang === "en" ? "Mutqen" : <em>متقن</em>}</h3>
             <ul>
               <li>
-                <a href="/how-it-works">{T("كيف يعمل", "How it works")}</a>
+                <Link href="/how-it-works">{T("كيف يعمل", "How it works")}</Link>
               </li>
               <li>
-                <a href="/brief">{T("اطلب خدمة", "Request a service")}</a>
+                <Link href="/brief">{T("اطلب خدمة", "Request a service")}</Link>
               </li>
               <li>
-                <a href="/signup?as=seller">{T("انضم كمستقل", "Join as a freelancer")}</a>
+                <Link href="/signup?as=seller">{T("انضم كمستقل", "Join as a freelancer")}</Link>
               </li>
             </ul>
           </nav>
@@ -219,8 +220,8 @@ export async function SiteFooter() {
           <span>
             © {new Date().getFullYear()} {T("متقن", "Mutqen")}
           </span>
-          <a href="/terms">{T("الشروط وسياسة الاستخدام", "Terms of use")}</a>
-          <a href="/privacy">{T("الخصوصية", "Privacy")}</a>
+          <Link href="/terms">{T("الشروط وسياسة الاستخدام", "Terms of use")}</Link>
+          <Link href="/privacy">{T("الخصوصية", "Privacy")}</Link>
           <span className="fh">
             <span className="wi" dangerouslySetInnerHTML={html(ICON.lk)} />
             {T("المبلغ محجوز لدى متقن حتى تعتمد التسليم.", "Mutqen holds your money until you approve the delivery.")}

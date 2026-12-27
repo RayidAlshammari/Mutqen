@@ -115,6 +115,16 @@ export function ChromeClient() {
   useEffect(() => {
     const HT = document.documentElement;
     HT.classList.toggle("inner", path !== "/");
+    // A link in the menu sheet or the account menu has navigated: close them.
+    const sh = document.querySelector<HTMLElement>("#sheet");
+    if (sh && !sh.hidden) {
+      sh.hidden = true;
+      document.querySelector("#menu")?.setAttribute("aria-expanded", "false");
+      document.querySelector("#top")?.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    const dr = document.querySelector<HTMLElement>("#drop");
+    if (dr) dr.hidden = true;
     document.querySelector("#top")?.classList.toggle("sc", scrollY > 60 || path !== "/");
     const here = path + (search.toString() ? `?${search}` : "");
     document.querySelectorAll<HTMLAnchorElement>("[data-nav]").forEach((a) => {
