@@ -86,3 +86,39 @@ for (const width of [375, 390, 430])
         await ctx.close();
       });
     }
+
+/* iPhone with a notch: Chromium can emulate the safe area through CDP, so the top bar is checked below it. */
+for (const [lang, theme] of [["ar", "light"], ["ar", "dark"], ["en", "dark"]] as const)
+  test(`phone notch 390 ${lang} ${theme}`, async ({ browser }) => {
+    const ctx = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+      reducedMotion: "reduce",
+      locale: "ar-SA",
+    });
+    const p = await ctx.newPage();
+    let notch = true;
+    try {
+      const cdp = await ctx.newCDPSession(p);
+      await cdp.send("Emulation.setSafeAreaInsetsOverride" as never, { insets: { top: 59, bottom: 34 } } as never);
+    } catch {
+      notch = false;
+    }
+    await setPrefs(p, lang, theme);
+    await p.goto("/");
+    await ready(p);
+    await p.waitForTimeout(1500);
+    if (notch) {
+      const pad = await p.evaluate(() => parseFloat(getComputedStyle(document.querySelector(".mq .top")!).paddingTop));
+      expect(pad).toBeGreaterThanOrEqual(59);
+    }
+    await p.screenshot({ path: `${DIR}/notch-390-${lang}-${theme}-home${notch ? "" : "-nonotch"}.jpg`, type: "jpeg", quality: 70 });
+    await p.goto("/services");
+    await ready(p);
+    await p.evaluate(() => window.scrollTo(0, 640));
+    await p.waitForTimeout(800);
+    await p.screenshot({ path: `${DIR}/notch-390-${lang}-${theme}-services-scrolled${notch ? "" : "-nonotch"}.jpg`, type: "jpeg", quality: 70 });
+    await ctx.close();
+  });
