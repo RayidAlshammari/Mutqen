@@ -246,6 +246,6 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
 function span(values: number[], unit: string) {
   const lo = Math.min(...values);
   const hi = Math.max(...values);
-  const f = (n: number) => n.toLocaleString("ar-SA");
+  const f = (n: number) => n.toLocaleString("en-US");
   return lo === hi ? `${f(lo)} ${unit}` : `${f(lo)} إلى ${f(hi)} ${unit}`;
 }

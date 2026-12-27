@@ -155,7 +155,7 @@ export function BriefWizard({
   const renderQuestion = (q: Question, n: number) => (
     <fieldset key={q.id} className="rounded-2xl bg-white p-5 ring-1 ring-sand-200">
       <legend className="float-right mb-3 w-full font-bold text-brand-950">
-        <span className="ml-2 text-brand-600">{n.toLocaleString("ar-SA")}.</span>
+        <span className="ml-2 text-brand-600">{n.toLocaleString("en-US")}.</span>
         {q.q}
         {q.required && <span className="mr-1 text-red-600" aria-label="مطلوب">*</span>}
         {q.multi && <span className="mr-2 text-xs font-normal text-stone-500">(تقدر تختار أكثر من واحد)</span>}
@@ -195,7 +195,7 @@ export function BriefWizard({
       <ol className="flex items-center gap-2 text-sm" aria-label="خطوات الملخص">
         {steps.map((s, i) => (
           <li key={s} className="flex flex-1 items-center gap-2">
-            <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold", i < step ? "bg-brand-600 text-white" : i === step ? "bg-brand-gradient text-white ring-4 ring-brand-100" : "bg-sand-200 text-stone-600")}>{i < step ? "✓" : (i + 1).toLocaleString("ar-SA")}</span>
+            <span className={cn("flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold", i < step ? "bg-brand-600 text-white" : i === step ? "bg-brand-gradient text-white ring-4 ring-brand-100" : "bg-sand-200 text-stone-600")}>{i < step ? "✓" : (i + 1).toLocaleString("en-US")}</span>
             <span className={cn("font-semibold", i === step ? "text-brand-950" : "text-stone-500")}>{PAGE_TITLES[s]}</span>
             {i < steps.length - 1 && <span className="h-px flex-1 bg-sand-300" />}
           </li>
@@ -372,7 +372,7 @@ export function BriefWizard({
           </Button>
         ) : (
           <span className="text-xs text-stone-500">
-            جاوبت على {answered.toLocaleString("ar-SA")} من {scopeQuestions.length.toLocaleString("ar-SA")}
+            جاوبت على {answered.toLocaleString("en-US")} من {scopeQuestions.length.toLocaleString("en-US")}
           </span>
         )}
         <Button type="button" size="lg" onClick={next} disabled={pending || busy}>

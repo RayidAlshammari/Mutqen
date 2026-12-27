@@ -196,3 +196,88 @@ body {
     transform: none;
   }
 }
+
+/* ---------- Designer's final HTML shell (public/site/css/mq.css) ---------- */
+/* The header is fixed (designer's .top); pages other than the home page start below it. */
+#main:not(:has(.mq-home)) {
+  padding-top: 104px;
+}
+.mq .wi {
+  display: contents;
+}
+.mq-demo {
+  position: relative;
+  z-index: 60;
+  margin: 8px 12px 0;
+  border-radius: 99px;
+  background: #ffe7b0;
+  color: #08150f;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 4px 14px;
+}
+.mq .nt {
+  position: relative;
+}
+.mq .nt .nb {
+  position: absolute;
+  top: -3px;
+  inset-inline-start: -3px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 99px;
+  background: #c23b3b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.mq .drop form {
+  display: contents;
+}
+.mq-chrome {
+  background: none;
+}
+
+/* ---------- Dark mode for the app pages (light tokens flipped; designer's dark UI values) ---------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-ink: #eef5fb;
+  --color-brand-50: #0f2a24;
+  --color-brand-100: #123329;
+  --color-brand-200: #1b4a3c;
+  --color-brand-600: #4be3b4;
+  --color-brand-700: #4be3b4;
+  --color-brand-800: #a6e5cf;
+  --color-brand-900: #d2f2e5;
+  --color-brand-950: #eef5fb;
+  --color-sand-50: #0a111c;
+  --color-sand-100: #0d1624;
+  --color-sand-200: #22324a;
+  --color-sand-300: #2e4160;
+  --color-stone-400: #7d8ea3;
+  --color-stone-500: #93a4b9;
+  --color-stone-600: #a3b4c8;
+  --color-stone-700: #c3d0de;
+  --color-stone-800: #dde6f0;
+  --color-saffron-50: #2a2210;
+  --color-saffron-200: #4a3a14;
+  --color-red-50: #2a1414;
+  --color-red-200: #5a2a2a;
+}
+[data-theme="dark"] body {
+  background: #04070c;
+  color: #eef5fb;
+}
+[data-theme="dark"] .bg-white {
+  background-color: #0d1624;
+}
+[data-theme="dark"] .fog {
+  background-color: #0a1420;
+  background-image:
+    radial-gradient(42% 60% at 18% 30%, rgb(20 90 70 / 0.55), transparent 70%),
+    radial-gradient(40% 70% at 92% 40%, rgb(30 70 140 / 0.55), transparent 70%);
+}

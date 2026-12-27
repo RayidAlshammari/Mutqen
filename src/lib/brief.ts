@@ -36,7 +36,7 @@ export const QUESTION_BANK: Record<Category, BriefQuestion[]> = {
   code: [
     BUSINESS,
     { id: "type", q: "وش تبي ينبني؟", options: [...CODE_TYPES], required: true, page: "scope" },
-    { id: "users", q: "مين بيستخدمه، ووش أهم ٣ أشياء يسويها فيه؟", hint: "مثال: العملاء يحجزون موعد، يدفعون، ويوصلهم تأكيد على الواتساب", required: true, page: "scope" },
+    { id: "users", q: "مين بيستخدمه، ووش أهم 3 أشياء يسويها فيه؟", hint: "مثال: العملاء يحجزون موعد، يدفعون، ويوصلهم تأكيد على الواتساب", required: true, page: "scope" },
     { id: "integrations", q: "يحتاج يرتبط بشي؟", options: ["الدفع الإلكتروني", "واتساب", "سلة", "زد", "Google Sheets", "لا، ما يحتاج"], multi: true, page: "scope" },
     { id: "must", q: "وش اللي يخليك تقول: هذا مضبوط؟", hint: "مثال: العميل يحجز موعد من الجوال في أقل من دقيقة. إجاباتك هنا هي اللي تعتمد عليها التسليم.", required: true, page: "scope" },
   ],

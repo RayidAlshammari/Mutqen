@@ -1,16 +1,16 @@
 export function sar(n: number) {
-  return `${n.toLocaleString("ar-SA")} ر.س`;
+  return `${n.toLocaleString("en-US")} ر.س`;
 }
 
 export function num(n: number) {
-  return n.toLocaleString("ar-SA");
+  return n.toLocaleString("en-US");
 }
 
 export function cn(...classes: (string | false | null | undefined)[]) {
   return classes.filter(Boolean).join(" ");
 }
 
-const rtf = new Intl.RelativeTimeFormat("ar", { numeric: "auto" });
+const rtf = new Intl.RelativeTimeFormat("ar-u-nu-latn", { numeric: "auto" });
 
 export function relativeTime(date: Date) {
   const diff = (date.getTime() - Date.now()) / 1000;
@@ -22,7 +22,7 @@ export function relativeTime(date: Date) {
 }
 
 export function formatDate(date: Date) {
-  return new Intl.DateTimeFormat("ar-SA-u-ca-gregory", { dateStyle: "medium", timeStyle: "short" }).format(date);
+  return new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { dateStyle: "medium", timeStyle: "short" }).format(date);
 }
 
 export function daysLabel(d: number) {
@@ -33,7 +33,7 @@ export function daysLabel(d: number) {
 }
 
 /**
- * Arabic count agreement: 1 → "طلب واحد", 2 → "طلبين", 3-10 → "٤ طلبات", 11+ → "١٢ طلب".
+ * Arabic count agreement: 1 → "طلب واحد", 2 → "طلبين", 3-10 → "4 طلبات", 11+ → "12 طلب".
  * forms = [one, two, few (3-10), many (11+)]
  */
 export function arCount(n: number, forms: [string, string, string, string]) {

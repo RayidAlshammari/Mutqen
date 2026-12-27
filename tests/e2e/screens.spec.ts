@@ -1,0 +1,67 @@
+import { test, expect, type Page } from "@playwright/test";
+
+/* Screenshots of the designer's final HTML pages, for review (saved under test-results/screens). */
+const DIR = "test-results/screens";
+const setPrefs = (page: Page, lang: string, theme: string) =>
+  page.context().addCookies([
+    { name: "mq_lang", value: lang, url: "http://localhost:3100" },
+    { name: "mq_theme", value: theme, url: "http://localhost:3100" },
+  ]);
+const ready = (page: Page) => page.waitForFunction(() => Boolean((window as unknown as { MQ?: unknown }).MQ));
+
+for (const lang of ["ar", "en"])
+  for (const theme of ["light", "dark"])
+    test(`home page ${lang} ${theme}`, async ({ browser }) => {
+      // Still frames (reduced motion) show every section in its final state.
+      const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", locale: "ar-SA" });
+      const page = await ctx.newPage();
+      await setPrefs(page, lang, theme);
+      await page.goto("/");
+      await ready(page);
+      await expect(page.locator("#hands")).toBeVisible();
+      await page.waitForTimeout(1500);
+      await page.screenshot({ path: `${DIR}/home-${lang}-${theme}-full.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+      await ctx.close();
+    });
+
+test("home page in motion and on a phone", async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "ar-SA" });
+  const page = await ctx.newPage();
+  await setPrefs(page, "ar", "light");
+  await page.goto("/");
+  await ready(page);
+  await page.waitForTimeout(3500);
+  await page.screenshot({ path: `${DIR}/home-ar-light-hero.jpg`, type: "jpeg", quality: 70 });
+  for (const id of ["#film", ".cats", ".how", ".best", ".why", "#join"]) {
+    await page.locator(id).first().scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1600);
+    await page.screenshot({ path: `${DIR}/home-ar-light-${id.replace(/\W/g, "")}.jpg`, type: "jpeg", quality: 70 });
+  }
+  await ctx.close();
+  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: "reduce", locale: "ar-SA" });
+  const p = await phone.newPage();
+  await setPrefs(p, "ar", "light");
+  await p.goto("/");
+  await ready(p);
+  await p.waitForTimeout(1500);
+  await p.screenshot({ path: `${DIR}/home-ar-phone-full.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+  await phone.close();
+});
+
+for (const theme of ["light", "dark"])
+  test(`inner pages ${theme}`, async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce", locale: "ar-SA" });
+    const page = await ctx.newPage();
+    await setPrefs(page, "ar", theme);
+    for (const [name, url] of [
+      ["services", "/services"],
+      ["brief", "/brief"],
+      ["how", "/how-it-works"],
+    ]) {
+      await page.goto(url);
+      await ready(page);
+      await page.waitForTimeout(800);
+      await page.screenshot({ path: `${DIR}/${name}-${theme}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
+    }
+    await ctx.close();
+  });

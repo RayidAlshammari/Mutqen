@@ -68,7 +68,7 @@ export function RevisionForm({ action, criteria, left }: { action: BoundAction; 
   const { state, run, pending, ref } = useResettingAction(action);
   return (
     <form ref={ref} onSubmit={run} className="space-y-3">
-      <Label>تعديل ضمن الملخص (باقي لك {left.toLocaleString("ar-SA")})</Label>
+      <Label>تعديل ضمن الملخص (باقي لك {left.toLocaleString("en-US")})</Label>
       {criteria.length > 0 && (
         <fieldset className="space-y-2">
           <legend className="mb-1 text-xs text-stone-500">أي معيار قبول ما تحقق؟</legend>
@@ -156,7 +156,7 @@ export function ResolveDisputeForm({ action, price }: { action: BoundAction; pri
       </div>
       {decision === "partial" && (
         <div>
-          <Label>المبلغ المسترد للعميل (من {price.toLocaleString("ar-SA")} ر.س)</Label>
+          <Label>المبلغ المسترد للعميل (من {price.toLocaleString("en-US")} ر.س)</Label>
           <Input name="amount" type="number" min={1} max={price - 1} required dir="ltr" aria-label="المبلغ المسترد" />
         </div>
       )}

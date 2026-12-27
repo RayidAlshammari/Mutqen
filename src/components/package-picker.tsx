@@ -6,8 +6,8 @@ import type { ServicePackage } from "@/db/schema";
 import { buttonClass } from "./ui";
 import { arCount, cn, COUNT } from "@/lib/utils";
 
-const sarFmt = (n: number) => `${n.toLocaleString("ar-SA")} ر.س`;
-const days = (d: number) => (d === 1 ? "يوم واحد" : d === 2 ? "يومين" : `${d.toLocaleString("ar-SA")} أيام`);
+const sarFmt = (n: number) => `${n.toLocaleString("en-US")} ر.س`;
+const days = (d: number) => (d === 1 ? "يوم واحد" : d === 2 ? "يومين" : `${d.toLocaleString("en-US")} أيام`);
 
 export function PackagePicker({ serviceId, packages, disabledReason }: { serviceId: string; packages: ServicePackage[]; disabledReason?: string }) {
   const [i, setI] = useState(Math.min(1, packages.length - 1));

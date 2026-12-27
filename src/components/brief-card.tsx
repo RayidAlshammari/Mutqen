@@ -71,7 +71,7 @@ export function BriefCard({ b, compact }: { b: StructuredBrief; compact?: boolea
             {b.references?.map((r, i) => (
               <li key={r}>
                 <a href={r} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-lg bg-sand-100 px-3 py-1.5 font-medium text-brand-800 ring-1 ring-sand-200 hover:bg-sand-200">
-                  مرجع {(i + 1).toLocaleString("ar-SA")}
+                  مرجع {(i + 1).toLocaleString("en-US")}
                 </a>
               </li>
             ))}

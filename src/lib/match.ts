@@ -148,7 +148,7 @@ export async function recommendFor(b: StructuredBrief, opts: { excludeUserId?: s
     const reasons: string[] = [];
     if (hits.length >= RECOMMEND_FLOOR.minHits) reasons.push(`${g(gender, "خدمته", "خدمتها")} «${s.title}» تغطي اللي طلبته`);
     reasons.push(...recordLines(rec, categoryLabel, gender));
-    if (rec.completed === 0) reasons.push(`${g(gender, "جديد", "جديدة")} على متقن — ${g(gender, "اجتاز", "اجتازت")} الاختبار العملي${p.verificationScore ? ` بدرجة ${num(p.verificationScore)} من ١٠٠` : ""}`);
+    if (rec.completed === 0) reasons.push(`${g(gender, "جديد", "جديدة")} على متقن — ${g(gender, "اجتاز", "اجتازت")} الاختبار العملي${p.verificationScore ? ` بدرجة ${num(p.verificationScore)} من 100` : ""}`);
     return {
       sellerId: s.sellerId,
       sellerName: p.displayName,

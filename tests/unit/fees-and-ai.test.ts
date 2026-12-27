@@ -83,7 +83,7 @@ describe("guided brief (offline fallback)", () => {
     expect(brief.deliverables[0]).toContain("اقتراح متقن");
     expect(brief.acceptance?.[0]).toMatch(/12/);
     // Price and time come from the catalog (12 posts, no design picked), not from the model.
-    expect(brief.budgetHint).toBe("٣٠٠ إلى ١٬٢٠٠ ر.س");
+    expect(brief.budgetHint).toBe("300 إلى 1,200 ر.س");
   });
 
   it("knows which required questions are still unanswered", () => {
@@ -115,7 +115,7 @@ describe("guided brief (offline fallback)", () => {
       assets: [],
     });
     expect(brief.acceptance?.[0]).toBe("الحجز من الجوال في أقل من دقيقة");
-    expect(brief.budgetHint).toBe("٦٠٠ إلى ٢٬٥٠٠ ر.س");
+    expect(brief.budgetHint).toBe("600 إلى 2,500 ر.س");
   });
 
   it("picks a default size from the kind of media work", () => {
@@ -151,9 +151,9 @@ describe("Arabic counts", () => {
   it.each([
     [1, "خدمة واحدة"],
     [2, "خدمتين"],
-    [4, "٤ خدمات"],
-    [11, "١١ خدمة"],
-    [103, "١٠٣ خدمات"],
+    [4, "4 خدمات"],
+    [11, "11 خدمة"],
+    [103, "103 خدمات"],
   ])("%i → %s", (n, text) => {
     expect(arCount(n, COUNT.services)).toBe(text);
   });

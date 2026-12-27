@@ -89,11 +89,11 @@ export function OnboardingForm({
         </div>
       </Card>
 
-      <ProfileFields defaults={defaults} categories={categories} tools={tools} cities={cities} title="١. ملفك" uploads={uploads} userId={userId} />
+      <ProfileFields defaults={defaults} categories={categories} tools={tools} cities={cities} title="1. ملفك" uploads={uploads} userId={userId} />
 
       <Card className="space-y-4 p-6">
         <div>
-          <h2 className="text-lg font-bold">٢. الهوية</h2>
+          <h2 className="text-lg font-bold">2. الهوية</h2>
           <p className="mt-1 text-sm leading-6 text-stone-600">نتأكد إن ورا كل حساب شخص حقيقي واحد. الرقم ما يظهر للعملاء، ويشوفه فريق التوثيق فقط.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -111,9 +111,9 @@ export function OnboardingForm({
 
       <Card className="space-y-4 p-6">
         <div>
-          <h2 className="text-lg font-bold">٣. الاختبار العملي</h2>
+          <h2 className="text-lg font-bold">3. الاختبار العملي</h2>
           <p className="mt-1 text-sm leading-6 text-stone-600">
-            مهمة صغيرة حقيقية تنفّذها وترفع ناتجها. الشرح يتقيّم آلياً ({passScore.toLocaleString("ar-SA")} من ١٠٠ للنجاح)، وبعدها فريق متقن يراجع الشغل نفسه. المجال اللي تختاره هو المجال اللي بتبيع فيه.
+            مهمة صغيرة حقيقية تنفّذها وترفع ناتجها. الشرح يتقيّم آلياً ({passScore.toLocaleString("en-US")} من 100 للنجاح)، وبعدها فريق متقن يراجع الشغل نفسه. المجال اللي تختاره هو المجال اللي بتبيع فيه.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -138,13 +138,13 @@ export function OnboardingForm({
 
       <Card className="space-y-5 p-6">
         <div>
-          <h2 className="text-lg font-bold">٤. التعامل مع العملاء</h2>
+          <h2 className="text-lg font-bold">4. التعامل مع العملاء</h2>
           <p className="mt-1 text-sm leading-6 text-stone-600">أربعة مواقف تصير في كل مشروع. إجاباتها هي قواعد العمل في متقن.</p>
         </div>
         {quiz.map((q, i) => (
           <fieldset key={q.id}>
             <legend className="mb-2 font-semibold leading-7 text-brand-950">
-              {(i + 1).toLocaleString("ar-SA")}. {q.q}
+              {(i + 1).toLocaleString("en-US")}. {q.q}
             </legend>
             <div className="space-y-2">
               {q.options.map((o, k) => (
@@ -161,7 +161,7 @@ export function OnboardingForm({
       {state?.ok && (
         <div className={cn("rounded-2xl p-5 ring-1", state.passed ? "bg-emerald-50 text-emerald-900 ring-emerald-200" : "bg-amber-50 text-amber-900 ring-amber-200")}>
           <p className="text-lg font-bold">
-            الاختبار العملي: {state.score?.toLocaleString("ar-SA")} من ١٠٠ · التعامل مع العملاء: {state.conductScore?.toLocaleString("ar-SA")} من ١٠٠
+            الاختبار العملي: {state.score?.toLocaleString("en-US")} من 100 · التعامل مع العملاء: {state.conductScore?.toLocaleString("en-US")} من 100
           </p>
           <p className="mt-1 font-semibold">{state.passed ? "اجتزت ✓ ملفك الحين عند فريق متقن للمراجعة، وبيوصلك إشعار بالنتيجة." : "تحتاج تحسين قبل ما يروح ملفك للمراجعة. عدّل وأرسل مرة ثانية."}</p>
           {state.feedback && <p className="mt-2 text-sm leading-7">{state.feedback}</p>}
