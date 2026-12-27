@@ -206,7 +206,7 @@ body {
    and everything on the app pages is a little smaller (rem-based sizes scale with the root size). */
 @media (max-width: 900px) {
   #main:not(:has(.mq-home)) {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 74px);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 76px);
   }
 }
 @media (max-width: 600px) {

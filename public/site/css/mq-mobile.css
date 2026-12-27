@@ -7,7 +7,7 @@
     inset: 0 0 auto;
     margin: 0;
     border-radius: 0 0 20px 20px;
-    padding-block: calc(env(safe-area-inset-top, 0px) + 8px) 8px;
+    padding-block: calc(env(safe-area-inset-top, 0px) + 14px) 10px;
     padding-inline: 16px 8px;
   }
   .mq .top.sc {
@@ -18,7 +18,7 @@
     background: rgba(9, 15, 26, 0.97);
   }
   .mq .sheet {
-    padding-top: calc(env(safe-area-inset-top, 0px) + 76px);
+    padding-top: calc(env(safe-area-inset-top, 0px) + 80px);
   }
 }
 
@@ -28,24 +28,27 @@
     font-size: 14.5px;
   }
   .mq .top .logo svg {
-    height: 30px;
+    height: 26px;
   }
   .mq .top .btn {
-    padding: 9px 14px;
-    font-size: 13.5px;
+    padding: 7px 12px;
+    font-size: 12.5px;
   }
   .mq .ib {
-    width: 36px;
-    height: 36px;
-    font-size: 13px;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
   }
   .mq .ib svg {
-    width: 18px;
-    height: 18px;
+    width: 15px;
+    height: 15px;
+  }
+  .mq .mb i {
+    width: 15px;
   }
   .mq .ava .av {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
   }
   .mq .top .rt0 {
     gap: 6px;
@@ -78,7 +81,7 @@
   /* hero */
   .mq .hero {
     min-height: min(calc(100svh - 16px), 560px);
-    padding-block: 70px 22px;
+    padding-block: calc(env(safe-area-inset-top, 0px) + 72px) 22px;
   }
   .mq .tag {
     font-size: 13px;
