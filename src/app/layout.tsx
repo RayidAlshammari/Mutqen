@@ -23,6 +23,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <head>
         {/* Designer's final HTML styles (03_Website/2_Developer_Files), scoped under .mq */}
         <link rel="stylesheet" href="/site/css/mq.css" />
+        <link rel="stylesheet" href="/site/css/mq-pages.css" />
         <link rel="stylesheet" href="/site/css/mq-mobile.css" />
         {SAKKAL_READY && <link rel="stylesheet" href="/site/css/mq-ar.css" />}
       </head>

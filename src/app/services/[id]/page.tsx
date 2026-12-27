@@ -1,13 +1,11 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Container, Card, Avatar, VerifiedBadge, ToolChip, Stars, Badge } from "@/components/ui";
-import { ServiceCover } from "@/components/service-card";
-import { PackagePicker } from "@/components/package-picker";
 import { getService } from "@/lib/queries";
 import { getCurrentUser } from "@/lib/session";
-import { CATEGORIES } from "@/lib/constants";
-import { arCount, COUNT, num, relativeTime } from "@/lib/utils";
-import { recordLines, sellerRecords } from "@/lib/match";
+import { getPrefs } from "@/lib/prefs";
+import { ICON } from "@/components/mq/marks";
+import { MqPage } from "@/components/mq/mq-page";
+import { arCount, COUNT, relativeTime } from "@/lib/utils";
+import { CONTENT, esc, kit, serviceImage } from "../../_mq/kit";
 
 export const dynamic = "force-dynamic";
 
@@ -16,122 +14,60 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return { title: data?.service.title ?? "خدمة" };
 }
 
+/* A service: the designer's pService (js/app.js), with the service's own packages, seller and reviews. */
 export default async function ServicePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [data, user] = await Promise.all([getService(id), getCurrentUser()]);
+  const [data, user, { lang }] = await Promise.all([getService(id), getCurrentUser(), getPrefs()]);
   if (!data || (!data.service.active && user?.id !== data.service.sellerId)) notFound();
   const { service: s, seller, reviews } = data;
+  const { en, T, num, money, days, im, VER, rate, initials, cat } = kit(lang);
   const isOwner = user?.id === s.sellerId;
-  const record = (await sellerRecords([s.sellerId], s.category)).get(s.sellerId)!;
-  const facts = recordLines(record, CATEGORIES[s.category].label, seller.gender);
+  const blocked = isOwner
+    ? T("هذي خدمتك. العملاء يشوفون زر الطلب هنا.", "This is your service. Clients see the order button here.")
+    : seller.status !== "approved"
+      ? T("المستقل غير موثّق حالياً.", "This freelancer isn’t verified right now.")
+      : "";
+  const packs = s.packages;
+  const first = packs[Math.min(1, packs.length - 1)]?.tier;
+  const tierName = (p: (typeof packs)[number]) => (en ? CONTENT.TN[p.tier][1] : p.name);
+  const revs = (n: number) => (n ? (en ? `${num(n)} ${n === 1 ? "revision" : "revisions"}` : arCount(n, COUNT.revisions)) : T("بدون تعديلات", "No revisions"));
+  const pack = (p: (typeof packs)[number]) =>
+    `<div data-pack="${p.tier}"${p.tier === first ? "" : " hidden"}><div class="amt"><strong>${money(p.price)}</strong><span>${T("السعر النهائي، بدون رسوم إضافية", "Final price, no extra fees")}</span></div><div class="mt"><span>${ICON.cl}${T("التسليم خلال ", "Delivery in ") + days(p.deliveryDays)}</span><span>${ICON.rf}${revs(p.revisions)}</span></div><ul class="cks">${p.features
+      .map((x) => `<li>${ICON.ck}${esc(x)}</li>`)
+      .join("")}</ul>${
+      blocked
+        ? `<p class="hold">${esc(blocked)}</p>`
+        : `<a class="bp" href="/brief?service=${esc(s.id)}&tier=${p.tier}">${T("اطلب الباقة ال", "Order the ") + esc(tierName(p)) + T("", " package")}</a><p class="hold">${ICON.lk}${T(
+            "المبلغ يُحجز لدى متقن ولا يُحوَّل للمستقل إلا بعد موافقتك",
+            "Mutqen holds the money and transfers it only after you approve",
+          )}</p>`
+    }</div>`;
   const shots = seller.portfolio.filter((p) => p.image).slice(0, 3);
-  const disabledReason = isOwner ? "هذي خدمتك — العملاء يشوفون زر الطلب هنا." : seller.status !== "approved" ? "المستقل غير موثّق حالياً." : undefined;
+  const sellerCard = `<div class="cd slr" data-a><div class="who"><span class="av big">${esc(initials(seller.displayName))}</span><div><b>${esc(seller.displayName)}</b>${
+    seller.headline ? `<p>${esc(seller.headline)}</p>` : ""
+  }</div></div><div class="tgs">${seller.status === "approved" ? VER() : ""}${
+    seller.verificationScore != null ? `<span>${T("نتيجة اختبار AI", "AI test score")}: ${num(seller.verificationScore)}/100</span>` : ""
+  }${seller.identityVerified ? `<span>${T("الهوية موثّقة", "Identity verified")}</span>` : ""}${seller.city ? `<span>${esc(seller.city)}</span>` : ""}</div>${
+    shots.length ? `<div class="mini">${shots.map((w) => `<img src="${esc(w.image!)}" alt="${esc(w.title)}" loading="lazy">`).join("")}</div>` : ""
+  }<a class="gh" href="/freelancers/${esc(seller.userId)}">${T("عرض الملف الكامل", "View full profile")}</a></div>`;
+  const orders = s.ordersCount > 0 ? `<span class="mu">${en ? `${num(s.ordersCount)} ${s.ordersCount === 1 ? "order" : "orders"}` : arCount(s.ordersCount, COUNT.orders)}</span>` : "";
+  const reviewList = reviews.length
+    ? reviews
+        .map(
+          (r) =>
+            `<div class="cd rv"><div class="who"><span class="av">${esc(initials(r.buyerName))}</span><b>${esc(r.buyerName)}</b><span class="rt1">${ICON.st}<b>${r.rating}</b></span><span class="mu">${
+              en ? r.createdAt.toISOString().slice(0, 10) : relativeTime(r.createdAt)
+            }</span></div>${r.comment ? `<p>${esc(r.comment)}</p>` : ""}</div>`,
+        )
+        .join("")
+    : `<p class="mu">${T("ما فيه تقييمات بعد.", "No reviews yet.")}</p>`;
 
-  return (
-    <Container className="py-8">
-      <nav className="mb-4 text-sm text-stone-500">
-        <Link href="/services" className="hover:text-brand-700">الخدمات</Link> ‹{" "}
-        <Link href={`/services?category=${s.category}`} className="hover:text-brand-700">{CATEGORIES[s.category].label}</Link>
-      </nav>
-
-      <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-        <div>
-          <h1 className="text-2xl font-bold leading-[1.5] text-brand-950 sm:text-3xl">{s.title}</h1>
-          <div className="mt-3 flex flex-wrap items-center gap-3 text-sm">
-            <Link href={`/freelancers/${seller.userId}`} className="flex items-center gap-2 font-semibold hover:text-brand-700">
-              <Avatar name={seller.displayName} size={30} /> {seller.displayName}
-            </Link>
-            {seller.status === "approved" && <VerifiedBadge small />}
-            <Stars value={s.ratingAvg} count={s.ratingCount} />
-            {s.ordersCount > 0 && <span className="text-stone-500">· {arCount(s.ordersCount, COUNT.orders)}</span>}
-          </div>
-
-          <ServiceCover category={s.category} title={s.title} className="mt-6 h-56 rounded-2xl sm:h-72" />
-
-          <section className="mt-8">
-            <h2 className="text-lg font-bold text-brand-950">عن الخدمة</h2>
-            <p className="mt-3 whitespace-pre-line leading-8 text-stone-700">{s.description}</p>
-          </section>
-
-          <section className="mt-8">
-            <Card className="p-5">
-              <h2 className="font-bold text-brand-950">أدوات الذكاء الاصطناعي في هذي الخدمة</h2>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {s.aiTools.map((t) => (
-                  <ToolChip key={t} name={t} />
-                ))}
-              </div>
-              <p className="mt-3 text-sm leading-6 text-stone-600">
-                المستقل يستخدم هذي الأدوات لتسريع الإنجاز، ويراجع ويعدّل المخرجات بنفسه قبل التسليم. هذا اللي اختبرناه فيه قبل توثيقه.
-              </p>
-            </Card>
-          </section>
-
-          <section className="mt-10">
-            <h2 className="text-lg font-bold text-brand-950">التقييمات {reviews.length > 0 && <span className="text-stone-500">({num(reviews.length)})</span>}</h2>
-            {reviews.length === 0 ? (
-              <p className="mt-3 text-sm text-stone-500">ما فيه تقييمات بعد.</p>
-            ) : (
-              <ul className="mt-4 space-y-3">
-                {reviews.map((r) => (
-                  <li key={r.id}>
-                    <Card className="p-4">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-sm font-semibold">
-                          <Avatar name={r.buyerName} size={28} /> {r.buyerName}
-                        </div>
-                        <span className="text-xs text-stone-500">{relativeTime(r.createdAt)}</span>
-                      </div>
-                      <p className="mt-2 text-saffron-500" aria-label={`${r.rating} من 5`}>
-                        {"★".repeat(r.rating)}
-                        <span className="text-sand-300">{"★".repeat(5 - r.rating)}</span>
-                      </p>
-                      {r.comment && <p className="mt-1 text-sm leading-7 text-stone-700">{r.comment}</p>}
-                    </Card>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-        </div>
-
-        <aside className="space-y-4 lg:sticky lg:top-24 lg:h-fit">
-          <PackagePicker serviceId={s.id} packages={s.packages} disabledReason={disabledReason} />
-          <Card className="p-5">
-            <div className="flex items-center gap-3">
-              <Avatar name={seller.displayName} size={48} />
-              <div>
-                <p className="font-bold">{seller.displayName}</p>
-                <p className="text-sm text-stone-600">{seller.headline}</p>
-              </div>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {seller.status === "approved" && <VerifiedBadge />}
-              {seller.verificationScore != null && <Badge tone="brand">نتيجة اختبار AI: {num(seller.verificationScore)}/100</Badge>}
-              {seller.identityVerified && <Badge tone="green">الهوية موثّقة</Badge>}
-              {seller.city && <Badge>{seller.city}</Badge>}
-            </div>
-            {facts.length > 0 && (
-              <ul className="mt-4 space-y-1.5 text-sm leading-6">
-                {facts.map((f) => (
-                  <li key={f} className="flex gap-2"><span className="text-brand-600">✓</span>{f}</li>
-                ))}
-              </ul>
-            )}
-            {shots.length > 0 && (
-              <div className="mt-4 grid grid-cols-3 gap-2">
-                {shots.map((p) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img key={p.title} src={p.image} alt={p.title} loading="lazy" className="aspect-square w-full rounded-lg object-cover ring-1 ring-sand-200" />
-                ))}
-              </div>
-            )}
-            <Link href={`/freelancers/${seller.userId}`} className="mt-4 block text-center text-sm font-semibold text-brand-700 hover:underline">
-              عرض الملف الكامل
-            </Link>
-          </Card>
-        </aside>
-      </div>
-    </Container>
-  );
+  const html = `<div class="pw top0"><nav class="bc" data-a><a href="/services">${T("الخدمات", "Services")}</a><i></i><a href="/services?category=${s.category}">${cat(s.category)}</a></nav><div class="two svp"><div><h1 class="h1s" data-a>${esc(s.title)}</h1><div class="who" data-a><a class="wl0" href="/freelancers/${esc(seller.userId)}"><span class="av">${esc(initials(seller.displayName))}</span><b>${esc(seller.displayName)}</b></a>${seller.status === "approved" ? VER() : ""}${rate(s.ratingAvg, s.ratingCount)}${orders}</div><div class="cov" data-a>${im(serviceImage(s))}</div><section data-a><h2>${T("عن <em>الخدمة</em>", "About this service")}</h2><p class="lg0">${esc(s.description)}</p></section><section class="cd" data-a><h2>${T("أدوات الذكـاء الاصطناعي في هذي الخدمة", "AI tools in this service")}</h2><div class="tgs">${s.aiTools.map((x) => `<span>${esc(x)}</span>`).join("")}</div><p>${T(
+    "المستقل يستخدم هذي الأدوات لتسريع الإنجاز، ويراجع ويعدّل المخرجات بنفسه قبل التسليم. هذا اللي اختبرناه فيه قبل توثيقه.",
+    "The freelancer uses these tools to work faster, and reviews and edits the output personally before delivery. This is what we tested before verifying them.",
+  )}</p></section><section data-a><h2>${T("التقييمـات", "Reviews")}${reviews.length ? ` <span class="mu">(${num(reviews.length)})</span>` : ""}</h2>${reviewList}</section></div>
+<aside class="stk"><div class="cd pk" data-a><div class="seg" role="tablist">${packs
+    .map((p) => `<button type="button" role="tab" data-t="${p.tier}" aria-selected="${p.tier === first}">${esc(tierName(p))}</button>`)
+    .join("")}</div><div id="pack">${packs.map(pack).join("")}</div></div>${sellerCard}</aside></div></div>`;
+  return <MqPage html={html} />;
 }

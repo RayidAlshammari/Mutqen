@@ -1,150 +1,87 @@
 import { notFound } from "next/navigation";
-import { Container, Card, Avatar, VerifiedBadge, ToolChip, Badge, Stars } from "@/components/ui";
-import { ServiceCard } from "@/components/service-card";
 import { getSeller } from "@/lib/queries";
-import { CATEGORIES } from "@/lib/constants";
-import { num, relativeTime } from "@/lib/utils";
+import { getPrefs } from "@/lib/prefs";
+import { relativeTime } from "@/lib/utils";
 import { recordLines, sellerRecords } from "@/lib/match";
+import { ICON } from "@/components/mq/marks";
+import { MqPage } from "@/components/mq/mq-page";
+import { esc, kit } from "../../_mq/kit";
 
 export const dynamic = "force-dynamic";
 
-export default async function FreelancerPage({ params }: { params: Promise<{ id: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const data = await getSeller((await params).id);
+  return { title: data?.profile.displayName ?? "مستقل" };
+}
+
+/* A freelancer's profile: the designer's pFree (js/app.js), with the freelancer's own work, services and record. */
+export default async function FreelancerPage({ params }: { params: Promise<{ id: string }> }) {
+  const [data, { lang }] = await Promise.all([getSeller((await params).id), getPrefs()]);
   if (!data || data.profile.status !== "approved") notFound();
   const { profile: p, services, reviews, ratingAvg, completed } = data;
+  const { en, T, num, VER, initials, cat, card } = kit(lang);
   const record = (await sellerRecords([p.userId])).get(p.userId)!;
-  const facts = recordLines(record, undefined, p.gender);
+  const facts = en ? [] : recordLines(record, undefined, p.gender);
+  const f = p.gender === "f";
+  const G = (m: string, w: string) => (f ? w : m);
 
-  return (
-    <>
-    {/* Light page head with colored fog (UI/UX handover, 06_Freelancer) */}
-    <section className="page-panel fog pb-10 pt-10 md:-mt-[76px] md:pb-14 md:pt-[140px]">
-      <Container className="flex flex-wrap items-center gap-6">
-        <Avatar name={p.displayName} size={112} />
-        <div className="min-w-0 flex-1">
-          <h1 className="text-4xl font-bold leading-tight text-brand-950 sm:text-5xl">{p.displayName}</h1>
-          <p className="mt-2 text-lg text-stone-600">{p.headline}</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <VerifiedBadge />
-            {p.city && <Badge tone="white">{p.city}</Badge>}
-            {p.identityVerified && <Badge tone="white">الهوية موثّقة</Badge>}
-            {p.freelanceDocNumber && <Badge tone="white"><span title="أدخلها المستقل">وثيقة عمل حر (مُعلنة)</span></Badge>}
-            {p.categories.map((c) => (
-              <Badge key={c} tone="white">
-                {CATEGORIES[c].label}
-              </Badge>
-            ))}
-          </div>
-        </div>
-      </Container>
-    </section>
-    <Container className="py-10">
-      <div className="mt-6 grid gap-6 lg:grid-cols-[320px_1fr]">
-        <div className="space-y-4">
-          <Card className="grid grid-cols-3 divide-x divide-x-reverse divide-sand-200 p-4 text-center">
-            <div>
-              <p className="text-xl font-bold">{ratingAvg ? ratingAvg.toFixed(1) : "—"}</p>
-              <p className="text-xs text-stone-500">التقييم</p>
-            </div>
-            <div>
-              <p className="text-xl font-bold">{num(completed)}</p>
-              <p className="text-xs text-stone-500">مكتمل</p>
-            </div>
-            <div>
-              <p className="text-xl font-bold">{record.onTimeRate !== null ? `${num(Math.round(record.onTimeRate * 100))}٪` : "—"}</p>
-              <p className="text-xs text-stone-500">في الموعد</p>
-            </div>
-          </Card>
-          <Card className="p-5">
-            <h2 className="text-xl font-bold text-brand-950">{p.gender === "f" ? "سجلها على متقن" : "سجله على متقن"}</h2>
-            {facts.length ? (
-              <ul className="mt-3 space-y-1.5 text-sm leading-6">
-                {facts.map((f) => (
-                  <li key={f} className="flex gap-2"><span className="text-brand-600">✓</span>{f}</li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-2 text-sm leading-6 text-stone-600">{p.gender === "f" ? "جديدة على متقن. اجتازت الاختبار العملي وراجع الفريق شغلها، وما عندها طلبات مكتملة بعد." : "جديد على متقن. اجتاز الاختبار العملي وراجع الفريق شغله، وما عنده طلبات مكتملة بعد."}</p>
-            )}
-            <p className="mt-3 text-xs leading-5 text-stone-500">الأرقام محسوبة من الطلبات الفعلية على المنصة، وما يقدر المستقل يعدّلها.</p>
-          </Card>
-          <Card className="p-5">
-            <h2 className="text-xl font-bold text-brand-950">نبذة</h2>
-            <p className="mt-2 whitespace-pre-line text-sm leading-7 text-stone-700">{p.bio || "—"}</p>
-          </Card>
-          <Card className="p-5">
-            <h2 className="text-xl font-bold text-brand-950">أدوات الذكاء الاصطناعي</h2>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {p.aiTools.map((t) => (
-                <ToolChip key={t} name={t} />
-              ))}
-            </div>
-            {p.verificationScore != null && (
-              <div className="mt-4 rounded-xl bg-brand-50 p-3 text-sm text-brand-900">
-                اجتاز اختبار متقن العملي بنتيجة <strong>{num(p.verificationScore)}/100</strong>
-              </div>
-            )}
-          </Card>
-        </div>
-
-        <div>
-          {p.portfolio.length > 0 && (
-            <>
-              <h2 className="mb-4 text-2xl font-bold text-brand-950">{p.gender === "f" ? "أعمالها" : "أعماله"}</h2>
-              <ul className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {p.portfolio.map((it) => (
-                  <li key={it.title}>
-                    <Card className="overflow-hidden">
-                      {it.image && (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={it.image} alt={it.title} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-                      )}
-                      <div className="p-4">
-                        {it.url ? (
-                          <a href={it.url} target="_blank" rel="noopener noreferrer nofollow" className="font-semibold text-brand-700 hover:underline">{it.title} ↗</a>
-                        ) : (
-                          <p className="font-semibold">{it.title}</p>
-                        )}
-                        {it.description && <p className="mt-1 text-sm leading-6 text-stone-600">{it.description}</p>}
-                      </div>
-                    </Card>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-          <h2 className="mb-4 text-2xl font-bold text-brand-950">{p.gender === "f" ? "خدماتها" : "خدماته"} ({num(services.length)})</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {services.map((s) => (
-              <ServiceCard key={s.id} {...s} sellerName={p.displayName} sellerStatus={p.status} />
-            ))}
-          </div>
-
-          <h2 className="mb-4 mt-10 text-lg font-bold text-brand-950">آراء العملاء</h2>
-          {reviews.length === 0 ? (
-            <p className="text-sm text-stone-500">ما فيه تقييمات بعد.</p>
-          ) : (
-            <ul className="space-y-3">
-              {reviews.map((r) => (
-                <li key={r.id}>
-                  <Card className="p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex items-center gap-2 text-sm font-semibold">
-                        <Avatar name={r.buyerName} size={28} /> {r.buyerName}
-                        <Stars value={r.rating} />
-                      </div>
-                      <span className="text-xs text-stone-500">{relativeTime(r.createdAt)}</span>
-                    </div>
-                    <p className="mt-1 text-xs text-stone-500">{r.serviceTitle}</p>
-                    {r.comment && <p className="mt-2 text-sm leading-7 text-stone-700">{r.comment}</p>}
-                  </Card>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
-    </Container>
-    </>
+  const tags = `${VER()}${p.city ? `<span>${esc(p.city)}</span>` : ""}${p.identityVerified ? `<span>${T("الهوية موثّقة", "Identity verified")}</span>` : ""}${
+    p.freelanceDocNumber ? `<span title="${T("أدخلها المستقل", "Entered by the freelancer")}">${T("وثيقة عمل حر (مُعلنة)", "Freelance licence (declared)")}</span>` : ""
+  }${p.categories.map((c) => `<span>${cat(c)}</span>`).join("")}`;
+  const work = p.portfolio.length
+    ? `<section data-a><h2>${T(G("<em>أعماله</em>", "<em>أعمالها</em>"), G("His work", "Her work"))}</h2><div class="g2">${p.portfolio
+        .map(
+          (w) =>
+            `<figure class="wk">${w.image ? `<img src="${esc(w.image)}" alt="" loading="lazy">` : ""}<figcaption><b>${
+              w.url ? `<a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer nofollow">${esc(w.title)}</a>` : esc(w.title)
+            }</b>${w.description ? `<p>${esc(w.description)}</p>` : ""}</figcaption></figure>`,
+        )
+        .join("")}</div></section>`
+    : "";
+  const cards = services.map((s) =>
+    card({
+      ...s,
+      sellerName: p.displayName,
+      sellerHeadline: p.headline,
+      sellerStatus: p.status,
+    }),
   );
+  const revs = reviews.length
+    ? reviews
+        .map(
+          (r) =>
+            `<div class="cd rv"><div class="who"><span class="av">${esc(initials(r.buyerName))}</span><b>${esc(r.buyerName)}</b><span class="rt1">${ICON.st}<b>${r.rating}</b></span><span class="mu">${
+              en ? r.createdAt.toISOString().slice(0, 10) : relativeTime(r.createdAt)
+            }</span></div><p class="mu">${esc(r.serviceTitle)}</p>${r.comment ? `<p>${esc(r.comment)}</p>` : ""}</div>`,
+        )
+        .join("")
+    : `<p class="mu">${T("ما فيه تقييمات بعد.", "No reviews yet.")}</p>`;
+  const newLine = T(
+    G("جديد على متقن. اجتاز الاختبار العملي وراجع الفريق شغله، وما عنده طلبات مكتملة بعد.", "جديدة على متقن. اجتازت الاختبار العملي وراجع الفريق شغلها، وما عندها طلبات مكتملة بعد."),
+    "New to Mutqen. Passed the practical test and our team reviewed the work. No completed orders yet.",
+  );
+  const rec = facts.length ? `<ul class="cks">${facts.map((x) => `<li>${ICON.ck}${esc(x)}</li>`).join("")}</ul>` : completed ? "" : `<p>${newLine}</p>`;
+
+  const html = `<section class="fr ph1 prf"><canvas data-gl="5" data-s="4"></canvas><div class="pw0" data-a><span class="av xl">${esc(initials(p.displayName))}</span><div><h1>${esc(p.displayName)}</h1>${
+    p.headline ? `<p>${esc(p.headline)}</p>` : ""
+  }<div class="tgs">${tags}</div></div></div></section>
+<div class="pw"><div class="two"><div>${work}<section><h2 data-a>${T(G("خدماته", "خدماتها"), G("His services", "Her services"))} (${num(services.length)})</h2><div class="g2">${cards.join("")}</div></section><section data-a><h2>${T(
+    "آراء العمـلاء",
+    "Client reviews",
+  )}</h2>${revs}</section></div>
+<aside class="stk"><div class="cd" data-a><h2>${T(G("سجله على <em>متقن</em>", "سجلها على <em>متقن</em>"), G("His record on Mutqen", "Her record on Mutqen"))}</h2><div class="st3"><div><b>${
+    ratingAvg ? ratingAvg.toFixed(1) : "—"
+  }</b><span>${T("التقييم", "Rating")}</span></div><div><b>${num(completed)}</b><span>${T("مكتمل", "Completed")}</span></div><div><b>${
+    record.onTimeRate !== null ? `${num(Math.round(record.onTimeRate * 100))}%` : "—"
+  }</b><span>${T("في الموعد", "On time")}</span></div></div>${rec}<p class="mu">${T(
+    "الأرقام محسوبة من الطلبات الفعلية على المنصة، وما يقدر المستقل يعدّلها.",
+    "Numbers are calculated from real orders on the platform, and freelancers can’t edit them.",
+  )}</p></div>${p.bio ? `<div class="cd" data-a><h2>${T("نبـذة", "About")}</h2><p class="lg0">${esc(p.bio)}</p></div>` : ""}<div class="cd" data-a><h2>${T("أدوات الذكـاء الاصطناعي", "AI tools")}</h2><div class="tgs">${p.aiTools
+    .map((x) => `<span>${esc(x)}</span>`)
+    .join("")}</div>${
+    p.verificationScore != null
+      ? `<p>${T(G("اجتاز اختبار متقن العملي بنتيجة", "اجتازت اختبار متقن العملي بنتيجة"), "Passed Mutqen’s practical test with a score of")} <b>${num(p.verificationScore)}/100</b></p>`
+      : ""
+  }</div></aside></div></div>`;
+  return <MqPage html={html} />;
 }

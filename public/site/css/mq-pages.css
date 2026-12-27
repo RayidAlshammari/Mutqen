@@ -1,0 +1,28 @@
+/* Small additions for the designer's inner pages on live data (hand-written, loaded after mq.css). */
+.mq .lg0 {
+  white-space: pre-line;
+}
+/* reviews, which the designer's sample had none of */
+.mq .rv {
+  margin-top: 12px;
+  padding: 16px 18px;
+}
+.mq .rv .who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.mq .rv .who .mu {
+  margin-inline-start: auto;
+  font-size: 0.85em;
+}
+.mq .rv p {
+  margin-top: 8px;
+  line-height: 1.8;
+}
+/* the services grid shows and hides cards while filtering */
+.mq [data-svc][hidden],
+.mq .askc[hidden] {
+  display: none;
+}

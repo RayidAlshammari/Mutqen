@@ -22,7 +22,9 @@ test("visitor can browse the marketplace", async ({ page }) => {
 
 test("services can be filtered by delivery time and tool", async ({ page }) => {
   await page.goto("/services?category=code&tool=n8n");
-  const titles = await page.locator('a[href^="/services/s_"] h3').allTextContents();
+  // the filters run in the page, and the count shows once they have
+  await expect(page.locator("#cnt")).not.toBeEmpty();
+  const titles = await page.locator('a[href^="/services/s_"]:visible h3').allTextContents();
   expect(titles.length).toBeGreaterThan(0);
   for (const t of titles) expect(t).toMatch(/n8n|أتمتة|شات بوت/);
 });
