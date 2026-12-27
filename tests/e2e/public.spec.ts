@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("visitor can browse the marketplace", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("بجملة وحدة");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/بجملة وحـ*دة/);
   // A live product has no waiting list and no prototype wording.
   await expect(page.getByText("الإطلاق التجريبي")).toHaveCount(0);
   await expect(page.getByText("نموذج أولي")).toHaveCount(0);

@@ -136,7 +136,7 @@ export function estimateBrief(category: Category, answers: Record<string, string
   return null;
 }
 
-const ar = (n: number) => n.toLocaleString("ar-SA");
+const ar = (n: number) => n.toLocaleString("en-US");
 export const estimateText = (e: Estimate) => ({
   price: e.min === e.max ? `${ar(e.min)} ر.س` : `${ar(e.min)} إلى ${ar(e.max)} ر.س`,
   time: e.daysMin === e.daysMax ? `${ar(e.daysMin)} أيام` : `${ar(e.daysMin)} إلى ${ar(e.daysMax)} أيام`,

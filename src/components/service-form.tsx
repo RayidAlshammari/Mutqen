@@ -16,7 +16,7 @@ function PriceField({ tier, initial, rate }: { tier: string; initial: number; ra
     <div>
       <Label className="text-xs">السعر للعميل ر.س</Label>
       <Input name={`${tier}_price`} type="number" min={50} value={price} onChange={(e) => setPrice(Number(e.target.value) || 0)} required />
-      <p className="mt-1 text-xs font-semibold text-emerald-800">يوصلك {net(price, rate).toLocaleString("ar-SA")} ر.س</p>
+      <p className="mt-1 text-xs font-semibold text-emerald-800">يوصلك {net(price, rate).toLocaleString("en-US")} ر.س</p>
     </div>
   );
 }

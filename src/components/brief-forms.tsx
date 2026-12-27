@@ -66,7 +66,7 @@ export function ManagedForm({ briefId, fee }: { briefId: string; fee: string }) 
         </div>
         <div>
           <Label htmlFor="note">شي نحتاج نعرفه؟ (اختياري)</Label>
-          <Input id="note" name="note" maxLength={400} placeholder="مثال: أحتاجه قبل الافتتاح يوم ٢٠" />
+          <Input id="note" name="note" maxLength={400} placeholder="مثال: أحتاجه قبل الافتتاح يوم 20" />
         </div>
       </div>
       <FormError message={state?.error} />

@@ -64,10 +64,10 @@ export default async function NewOrderPage({ searchParams }: { searchParams: Pro
           <Card className="p-6 sm:p-8">
             <h2 className="mb-4 text-lg font-bold text-brand-950">وش يصير بعد الدفع</h2>
             <ol className="space-y-3 text-sm leading-6 text-stone-700">
-              <li><b className="text-brand-900">١. المستقل يقبل الطلب</b> خلال {arCount(ACCEPT_HOURS, COUNT.hours)}. إذا ما قبل، يرجع لك المبلغ كامل تلقائياً.</li>
-              <li><b className="text-brand-900">٢. عيّنة أولى</b> خلال {daysLabel(sampleDays(pkg.deliveryDays))} من القبول. تعتمد الاتجاه أو تطلب تغييره مرة بدون رسوم.</li>
-              <li><b className="text-brand-900">٣. التسليم الكامل</b> خلال {daysLabel(pkg.deliveryDays)} من القبول، و{pkg.revisions ? arCount(pkg.revisions, COUNT.revisions) : "بدون تعديلات"} ضمن معايير القبول.</li>
-              <li><b className="text-brand-900">٤. تعتمد التسليم</b> فيتحوّل المبلغ للمستقل. وإذا فيه مشكلة، تضغط «عندي مشكلة» ومتقن يفصل.</li>
+              <li><b className="text-brand-900">1. المستقل يقبل الطلب</b> خلال {arCount(ACCEPT_HOURS, COUNT.hours)}. إذا ما قبل، يرجع لك المبلغ كامل تلقائياً.</li>
+              <li><b className="text-brand-900">2. عيّنة أولى</b> خلال {daysLabel(sampleDays(pkg.deliveryDays))} من القبول. تعتمد الاتجاه أو تطلب تغييره مرة بدون رسوم.</li>
+              <li><b className="text-brand-900">3. التسليم الكامل</b> خلال {daysLabel(pkg.deliveryDays)} من القبول، و{pkg.revisions ? arCount(pkg.revisions, COUNT.revisions) : "بدون تعديلات"} ضمن معايير القبول.</li>
+              <li><b className="text-brand-900">4. تعتمد التسليم</b> فيتحوّل المبلغ للمستقل. وإذا فيه مشكلة، تضغط «عندي مشكلة» ومتقن يفصل.</li>
             </ol>
           </Card>
           <Card className="p-6 sm:p-8">

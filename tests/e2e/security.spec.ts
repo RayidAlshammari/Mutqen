@@ -102,7 +102,7 @@ test("each role lands where it works", async ({ browser }) => {
 
   const buyer = await as(browser, DEMO.buyer);
   await buyer.page.goto("/");
-  await expect(buyer.page.getByRole("heading", { level: 1 })).toContainText("بجملة وحدة");
+  await expect(buyer.page.getByRole("heading", { level: 1 })).toContainText(/بجملة وحـ*دة/);
   await buyer.close();
 });
 
