@@ -57,6 +57,13 @@
       "when": 1797892759000,
       "tag": "0007_clean_demo_history",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798390000000,
+      "tag": "0008_hide_demo_accounts",
+      "breakpoints": true
     }
   ]
 }
