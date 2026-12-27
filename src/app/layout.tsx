@@ -19,6 +19,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       <head>
         {/* Designer's final HTML styles (03_Website/2_Developer_Files), scoped under .mq */}
         <link rel="stylesheet" href="/site/css/mq.css" />
+        <link rel="stylesheet" href="/site/css/mq-mobile.css" />
       </head>
       <body className="min-h-screen">
         <div aria-hidden style={{ position: "absolute", width: 0, height: 0 }} dangerouslySetInnerHTML={{ __html: SVG_DEFS }} />

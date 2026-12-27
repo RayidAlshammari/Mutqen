@@ -1,0 +1,193 @@
+/* Phone tuning on top of the designer's CSS (mq.css). Rayid, Dec 27: the top bar must not sit over the
+   text, and the phone version should be smaller and easier to scroll. Hand-written, loaded after mq.css. */
+
+/* Top bar: a solid full-width bar on phones and tablets, instead of a floating pill over the content. */
+@media (max-width: 900px) {
+  .mq .top {
+    inset: 0 0 auto;
+    margin: 0;
+    border-radius: 0 0 20px 20px;
+    padding: calc(env(safe-area-inset-top, 0px) + 8px) 8px 8px 14px;
+  }
+  .mq .top.sc {
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 10px 26px -20px rgba(0, 20, 30, 0.55);
+  }
+  :root:where([data-theme="dark"]) .mq .top.sc {
+    background: rgba(9, 15, 26, 0.97);
+  }
+  .mq .sheet {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 76px);
+  }
+}
+
+/* Phones: smaller type, tighter spacing and cards. */
+@media (max-width: 600px) {
+  .mq {
+    font-size: 14.5px;
+  }
+  .mq .top .logo svg {
+    height: 30px;
+  }
+  .mq .top .btn {
+    padding: 9px 14px;
+    font-size: 13.5px;
+  }
+  .mq .ib {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+  .mq .ib svg {
+    width: 18px;
+    height: 18px;
+  }
+  .mq .ava .av {
+    width: 36px;
+    height: 36px;
+  }
+  .mq .top .rt0 {
+    gap: 6px;
+  }
+  .mq h1 {
+    font-size: min(7.6vw, 30px);
+  }
+  .mq h2 {
+    font-size: 26px;
+  }
+  .mq h3 {
+    font-size: 18px;
+  }
+  :root:where([lang="en"]) .mq h1 {
+    font-size: min(7.4vw, 30px);
+  }
+  :root:where([lang="en"]) .mq h2 {
+    font-size: 24px;
+  }
+  .mq .fr {
+    padding-block: 30px;
+  }
+  .mq .hx p {
+    font-size: 14.5px;
+  }
+  .mq .btn {
+    padding: 11px 18px;
+    font-size: 14px;
+  }
+  /* hero */
+  .mq .hero {
+    min-height: min(calc(100svh - 16px), 560px);
+    padding-block: 70px 22px;
+  }
+  .mq .tag {
+    font-size: 13px;
+  }
+  .mq .gap {
+    height: 40vw;
+  }
+  /* sentence block */
+  .mq .fr.state {
+    padding-block: 22px;
+  }
+  .mq .state p {
+    font-size: 16px;
+  }
+  /* brief example */
+  .mq .flow h2 {
+    font-size: 25px;
+  }
+  /* promises */
+  .mq .acts h3 {
+    font-size: 17px;
+  }
+  .mq .acts p {
+    font-size: 13.5px;
+  }
+  /* fields */
+  .mq .ac,
+  .mq .ac.on {
+    height: 62px;
+  }
+  .mq .ac.on {
+    height: 176px;
+  }
+  .mq .ac > img {
+    height: 176px;
+  }
+  .mq .ac h3 {
+    font-size: 21px;
+  }
+  .mq .ac p {
+    font-size: 13.5px;
+  }
+  /* steps */
+  .mq .steps li {
+    grid-template-columns: 36px 1fr;
+    padding: 12px 14px 13px;
+  }
+  .mq .steps b {
+    font-size: 36px;
+  }
+  .mq .steps h3 {
+    font-size: 17px;
+  }
+  .mq .steps p {
+    font-size: 13.5px;
+  }
+  /* rail */
+  .mq .best {
+    padding: 34px 0 20px;
+  }
+  .mq .svc,
+  .mq .rq {
+    height: 286px;
+  }
+  .mq .svc {
+    width: 226px;
+  }
+  .mq .rq {
+    width: 172px;
+    padding: 14px;
+  }
+  .mq .rq span:first-of-type {
+    font-size: 15px;
+  }
+  .mq .ph {
+    height: 112px;
+  }
+  .mq .svc h3 {
+    font-size: 16px;
+  }
+  .mq .pr strong {
+    font-size: 18px;
+  }
+  /* comparison */
+  .mq .why h2,
+  .mq .join h2 {
+    font-size: 25px;
+  }
+  .mq .flp b {
+    font-size: 17px;
+  }
+  .mq .vu,
+  .mq .vd {
+    font-size: 13px;
+  }
+  /* freelancer call */
+  .mq .join li {
+    font-size: 13px;
+  }
+  .mq .join li b {
+    font-size: 22px;
+  }
+  .mq .who2 {
+    height: 82vw;
+  }
+  /* footer */
+  .mq footer.fr {
+    padding-bottom: 64px !important;
+  }
+  .mq .ft2 h3 {
+    font-size: 20px;
+  }
+}
