@@ -1,0 +1,10 @@
+/* Arabic in Sakkal Kitab everywhere (Rayid, Dec 27). Loaded only when SAKKAL_READY is true (src/lib/fonts.ts).
+   English keeps IBM Plex Sans: the [lang="en"] rules in mq.css win over these. */
+@font-face{font-family:K;font-weight:400 600;font-display:swap;src:url(/site/fonts/SakkalKitab-Medium.woff2) format("woff2")}
+@font-face{font-family:K;font-weight:700 900;font-display:swap;src:url(/site/fonts/SakkalKitab-Heavy.woff2) format("woff2")}
+:root:where([lang="ar"]) body,
+[lang="ar"],
+:root:where([lang="ar"]) .mq,
+.mq:where([lang="ar"]) {
+  font-family: K, G, "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
