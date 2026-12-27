@@ -20,7 +20,7 @@ for (const lang of ["ar", "en"])
       await ready(page);
       await expect(page.locator("#hands")).toBeVisible();
       await page.waitForTimeout(1500);
-      await page.screenshot({ path: `${DIR}/home-${lang}-${theme}-full.png`, fullPage: true });
+      await page.screenshot({ path: `${DIR}/home-${lang}-${theme}-full.jpg`, fullPage: true, type: "jpeg", quality: 70 });
       await ctx.close();
     });
 
@@ -31,11 +31,11 @@ test("home page in motion and on a phone", async ({ browser }) => {
   await page.goto("/");
   await ready(page);
   await page.waitForTimeout(3500);
-  await page.screenshot({ path: `${DIR}/home-ar-light-hero.png` });
+  await page.screenshot({ path: `${DIR}/home-ar-light-hero.jpg`, type: "jpeg", quality: 70 });
   for (const id of ["#film", ".cats", ".how", ".best", ".why", "#join"]) {
     await page.locator(id).first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(1600);
-    await page.screenshot({ path: `${DIR}/home-ar-light-${id.replace(/\W/g, "")}.png` });
+    await page.screenshot({ path: `${DIR}/home-ar-light-${id.replace(/\W/g, "")}.jpg`, type: "jpeg", quality: 70 });
   }
   await ctx.close();
   const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: "reduce", locale: "ar-SA" });
@@ -44,7 +44,7 @@ test("home page in motion and on a phone", async ({ browser }) => {
   await p.goto("/");
   await ready(p);
   await p.waitForTimeout(1500);
-  await p.screenshot({ path: `${DIR}/home-ar-phone-full.png`, fullPage: true });
+  await p.screenshot({ path: `${DIR}/home-ar-phone-full.jpg`, fullPage: true, type: "jpeg", quality: 70 });
   await phone.close();
 });
 
@@ -61,7 +61,7 @@ for (const theme of ["light", "dark"])
       await page.goto(url);
       await ready(page);
       await page.waitForTimeout(800);
-      await page.screenshot({ path: `${DIR}/${name}-${theme}.png`, fullPage: true });
+      await page.screenshot({ path: `${DIR}/${name}-${theme}.jpg`, fullPage: true, type: "jpeg", quality: 70 });
     }
     await ctx.close();
   });
