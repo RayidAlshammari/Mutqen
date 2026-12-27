@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Container, PageHeader, Badge, EmptyState } from "@/components/ui";
 import { requireRole } from "@/lib/session";
 import { listAllOrders, orderStatusCounts } from "@/lib/queries";
-import { CATEGORIES, ORDER_STATUS } from "@/lib/constants";
+import { ORDER_STATUS } from "@/lib/constants";
 import { num, relativeTime, sar } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
