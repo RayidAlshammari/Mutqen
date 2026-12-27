@@ -178,6 +178,10 @@ for (const [lang, theme, width] of [
       ["how2", "/how-it-works"],
       ["terms", "/terms"],
       ["privacy", "/privacy"],
+      ["login", "/login"],
+      ["signup", "/signup"],
+      ["brief", "/brief"],
+      ["404", "/no-such-page"],
     ];
     if (phone && theme === "light") pages.splice(5);
     for (const [name, url] of pages) {

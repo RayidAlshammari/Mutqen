@@ -63,3 +63,14 @@
 .mq .rdy b {
   display: block;
 }
+/* app pages under the designer's head keep their own working layout */
+.mq .mq-app {
+  font-size: 16px;
+  line-height: normal;
+  color: inherit;
+}
+.mq .mq-app h1,
+.mq .mq-app h2,
+.mq .mq-app h3 {
+  letter-spacing: normal;
+}

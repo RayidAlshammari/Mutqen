@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { desc, eq } from "drizzle-orm";
 import { Avatar, Badge, Card, Container, LinkButton, Stars, ToolChip, VerifiedBadge, buttonClass } from "@/components/ui";
 import { BriefCard } from "@/components/brief-card";
+import { MqHead } from "@/components/mq/mq-head";
 import { BriefWizard, type WizardInitial } from "@/components/brief-wizard";
 import { ManagedForm, SummaryEditor } from "@/components/brief-forms";
 import { cancelManagedAction, reopenBriefAction } from "@/app/actions/brief";
@@ -124,10 +125,11 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
       have: sb?.answers?.find((a) => a.q === "وش عندك جاهز؟")?.a,
     };
     return (
+      <MqHead title={<>نرتّب <em>طلبك</em></>} sub={b.input} s={6}>
       <Container className="max-w-3xl py-10">
-        <h1 className="mb-6 text-2xl font-bold text-brand-950 sm:text-3xl">نرتّب طلبك</h1>
         <BriefWizard briefId={id} category={b.category} input={b.input} questions={b.questions} initial={initial} uploads={uploadsEnabled()} assetItems={ASSET_ITEMS[b.category]} />
       </Container>
+      </MqHead>
     );
   }
 
@@ -147,19 +149,20 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
     : sb;
 
   return (
-    <Container className="max-w-4xl py-10">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-sm font-semibold text-brand-700">ملخص طلبك جاهز</p>
-          <h1 className="mt-1 text-2xl font-bold text-brand-950 sm:text-3xl">هذا اللي بيشتغل منه المستقل</h1>
-        </div>
-        {b.status === "ready" && (
+    <MqHead
+      title={<>هذا اللي بيشتغل منه <em>المستقل</em></>}
+      sub="ملخص طلبك جاهز"
+      s={6}
+      side={
+        b.status === "ready" ? (
           <form action={reopenBriefAction}>
             <input type="hidden" name="briefId" value={id} />
-            <button className="text-sm font-semibold text-stone-600 hover:text-brand-700 hover:underline">↩ ارجع للأسئلة</button>
+            <button className="btn">ارجع للأسئلة</button>
           </form>
-        )}
-      </div>
+        ) : undefined
+      }
+    >
+    <Container className="max-w-4xl py-10">
 
       <Card className="p-5 sm:p-7">
         <BriefCard b={shown} />
@@ -240,6 +243,7 @@ export default async function BriefPage({ params }: { params: Promise<{ id: stri
         </>
       )}
     </Container>
+    </MqHead>
   );
 }
 
