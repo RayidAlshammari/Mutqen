@@ -42,7 +42,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
         </CatPill>
         {CATEGORY_KEYS.map((c) => (
           <CatPill key={c} href={hrefWith(sp, { category: c, tool: undefined })} active={category === c}>
-            {CATEGORIES[c].icon} {CATEGORIES[c].label}
+            {CATEGORIES[c].label}
           </CatPill>
         ))}
       </div>

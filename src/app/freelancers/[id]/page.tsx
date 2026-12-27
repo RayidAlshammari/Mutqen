@@ -73,7 +73,7 @@ export default async function FreelancerPage({ params }: { params: Promise<{ id:
             <p className="mt-2 whitespace-pre-line text-sm leading-7 text-stone-700">{p.bio || "—"}</p>
           </Card>
           <Card className="p-5">
-            <h2 className="text-xl font-bold text-brand-950">🤖 أدوات الذكاء الاصطناعي</h2>
+            <h2 className="text-xl font-bold text-brand-950">أدوات الذكاء الاصطناعي</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {p.aiTools.map((t) => (
                 <ToolChip key={t} name={t} />

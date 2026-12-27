@@ -27,7 +27,7 @@ const TIERS = [
   { tier: "premium", name: "شاملة", price: 1200, days: 5, rev: 3, features: "حزمة كاملة\n3 تعديلات\nملفات المصدر\nدعم بعد التسليم" },
 ] as const;
 
-export function ServiceForm({ categories, tools, allowed, commissionRate }: { categories: Record<Category, { label: string; icon: string }>; tools: Record<Category, string[]>; allowed: Category[]; commissionRate: number }) {
+export function ServiceForm({ categories, tools, allowed, commissionRate }: { categories: Record<Category, { label: string }>; tools: Record<Category, string[]>; allowed: Category[]; commissionRate: number }) {
   const [state, action, pending] = useFormAction(createServiceAction, undefined);
   const [cat, setCat] = useState<Category>(allowed[0] ?? "content");
   return (
@@ -42,7 +42,7 @@ export function ServiceForm({ categories, tools, allowed, commissionRate }: { ca
             <Label htmlFor="category">المجال</Label>
             <Select id="category" name="category" value={cat} onChange={(e) => setCat(e.target.value as Category)}>
               {allowed.map((c) => (
-                <option key={c} value={c}>{categories[c].icon} {categories[c].label}</option>
+                <option key={c} value={c}>{categories[c].label}</option>
               ))}
             </Select>
           </div>

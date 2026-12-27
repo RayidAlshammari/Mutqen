@@ -25,9 +25,9 @@ export function BriefCard({ b, compact }: { b: StructuredBrief; compact?: boolea
       <div>
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="brand">
-            {CATEGORIES[b.category].icon} {CATEGORIES[b.category].label}
+            {CATEGORIES[b.category].label}
           </Badge>
-          {b.timeline && <Badge>⏱ {b.timeline}</Badge>}
+          {b.timeline && <Badge>{b.timeline}</Badge>}
           {b.budgetHint && !compact && <Badge>تقدير السعر: {b.budgetHint}</Badge>}
         </div>
         <p className="mt-3 text-xl font-bold leading-8 text-brand-950">{b.title}</p>
@@ -64,14 +64,14 @@ export function BriefCard({ b, compact }: { b: StructuredBrief; compact?: boolea
             {b.assets?.map((a) => (
               <li key={a.url}>
                 <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-lg bg-sand-100 px-3 py-1.5 font-medium text-brand-800 ring-1 ring-sand-200 hover:bg-sand-200">
-                  📎 {a.label}
+                  {a.label}
                 </a>
               </li>
             ))}
             {b.references?.map((r, i) => (
               <li key={r}>
                 <a href={r} target="_blank" rel="noopener noreferrer nofollow" className="inline-flex items-center gap-1 rounded-lg bg-sand-100 px-3 py-1.5 font-medium text-brand-800 ring-1 ring-sand-200 hover:bg-sand-200">
-                  🔗 مرجع {(i + 1).toLocaleString("ar-SA")}
+                  مرجع {(i + 1).toLocaleString("ar-SA")}
                 </a>
               </li>
             ))}

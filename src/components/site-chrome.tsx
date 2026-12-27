@@ -105,7 +105,7 @@ export async function SiteHeader() {
       <nav className="mt-2 flex gap-2 overflow-x-auto rounded-full bg-white/95 p-1.5 text-sm ring-1 ring-sand-200/70 backdrop-blur md:hidden">
         {CATEGORY_KEYS.map((c) => (
           <Link key={c} href={`/services?category=${c}`} className="shrink-0 rounded-full bg-white px-3 py-1 ring-1 ring-sand-200">
-            {CATEGORIES[c].icon} {CATEGORIES[c].label}
+            {CATEGORIES[c].label}
           </Link>
         ))}
         {user?.role === "seller" ? (

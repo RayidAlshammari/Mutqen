@@ -37,7 +37,7 @@ export function OnboardingForm({
 }: {
   defaults: Defaults;
   tasks: Record<Category, string>;
-  categories: Record<Category, { label: string; icon: string }>;
+  categories: Record<Category, { label: string }>;
   tools: Record<Category, string[]>;
   cities: string[];
   passScore: number;
@@ -119,7 +119,7 @@ export function OnboardingForm({
         <div className="flex flex-wrap gap-2">
           {cats.map((c) => (
             <button key={c} type="button" onClick={() => setVCat(c)} aria-pressed={vCat === c} className={cn("rounded-full px-4 py-1.5 text-sm font-semibold ring-1", vCat === c ? "bg-night text-white ring-night" : "bg-white ring-sand-300")}>
-              {categories[c].icon} {categories[c].label}
+              {categories[c].label}
             </button>
           ))}
         </div>
@@ -182,7 +182,7 @@ export function OnboardingForm({
   );
 }
 
-type Cats = Record<Category, { label: string; icon: string }>;
+type Cats = Record<Category, { label: string }>;
 
 export function ProfileFields({ defaults, categories, tools, cities, title, uploads, userId, withDoc }: { defaults: Defaults; categories: Cats; tools: Record<Category, string[]>; cities: string[]; title: string; uploads: boolean; userId: string; withDoc?: boolean }) {
   const cats = Object.keys(categories) as Category[];
@@ -234,7 +234,7 @@ export function ProfileFields({ defaults, categories, tools, cities, title, uplo
           <div className="flex flex-wrap items-center gap-2">
             {defaults.categories.map((c) => (
               <span key={c} className="rounded-xl bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-800 ring-1 ring-brand-200">
-                {categories[c].icon} {categories[c].label}
+                {categories[c].label}
               </span>
             ))}
           </div>

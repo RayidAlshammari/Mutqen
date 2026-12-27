@@ -49,7 +49,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
                   <tr key={o.id} className="hover:bg-sand-50">
                     <td className="p-3">
                       <Link href={`/orders/${o.id}`} className="font-semibold hover:text-brand-700">
-                        {CATEGORIES[o.category].icon} {o.serviceTitle}
+                        {o.serviceTitle}
                       </Link>
                     </td>
                     <td className="p-3">{o.buyerName}</td>

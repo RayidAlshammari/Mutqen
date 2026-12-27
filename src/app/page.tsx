@@ -107,13 +107,15 @@ export default async function Home() {
       {/* ───────── Value props ───────── */}
       <Container className="relative z-10 mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          ["📝", "ما تحتاج تعرف توصف", "جاوب على أسئلة قصيرة باختيارات، ومتقن يكتب ملخص الطلب ومعايير القبول عنك"],
-          ["🧪", "مستقلون مختبَرون", "كل مستقل ينفّذ مهمة عملية بأدوات الذكاء الاصطناعي ويراجعها فريقنا قبل قبوله"],
-          ["🎯", "عيّنة أولى قبل ما يكمل", "تعتمد الاتجاه من أول يوم، وتغييره مرة مشمول في السعر"],
-          ["🔒", "المبلغ محجوز لين تعتمد", "تدفع السعر المعروض فقط، وإذا ما قبل المستقل خلال 24 ساعة يرجع لك كامل"],
+          ["brief", "ما تحتاج تعرف توصف", "جاوب على أسئلة قصيرة باختيارات، ومتقن يكتب ملخص الطلب ومعايير القبول عنك"],
+          ["vetting", "مستقلون مختبَرون", "كل مستقل ينفّذ مهمة عملية بأدوات الذكاء الاصطناعي ويراجعها فريقنا قبل قبوله"],
+          ["revisions", "عيّنة أولى قبل ما يكمل", "تعتمد الاتجاه من أول يوم، وتغييره مرة مشمول في السعر"],
+          ["payment", "المبلغ محجوز لين تعتمد", "تدفع السعر المعروض فقط، وإذا ما قبل المستقل خلال 24 ساعة يرجع لك كامل"],
         ].map(([icon, title, text]) => (
           <Card key={title} className="p-5 shadow-sm">
-            <p className="text-2xl">{icon}</p>
+            {/* Brand icon set from the designer's handover (04_Images/Icons) */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/brand/icons/${icon}.webp`} alt="" width={48} height={48} className="h-12 w-12" />
             <p className="mt-2 font-bold text-brand-950">{title}</p>
             <p className="mt-1 text-sm leading-6 text-stone-600">{text}</p>
           </Card>
@@ -133,7 +135,7 @@ export default async function Home() {
               <Card className="w-full bg-white p-5 text-ink shadow-2xl" aria-label="مثال على ملخص طلب">
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-stone-500">مثال: ملخص طلب</span>
-                  <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-800 ring-1 ring-brand-200">🎬 الميديا</span>
+                  <span className="rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-800 ring-1 ring-brand-200">الميديا</span>
                 </div>
                 <p className="mt-3 text-lg font-bold">شعار وهوية بصرية لمقهى مختص</p>
                 <p className="mt-3 text-xs font-semibold text-stone-500">وش تستلم</p>

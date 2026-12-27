@@ -21,7 +21,7 @@ export default async function DashboardPage() {
     const st = SELLER_STATUS[profile?.status ?? "draft"];
     return (
       <Container className="py-10">
-        <PageHeader title={`أهلاً ${user.name.split(" ")[0]} 👋`} subtitle="لوحة المستقل" actions={<LinkButton href="/seller/services/new">+ خدمة جديدة</LinkButton>} />
+        <PageHeader title={`أهلاً ${user.name.split(" ")[0]}`} subtitle="لوحة المستقل" actions={<LinkButton href="/seller/services/new">+ خدمة جديدة</LinkButton>} />
         {profile?.status !== "approved" && (
           <Card className="mb-6 flex flex-wrap items-center justify-between gap-4 border-r-4 border-saffron-500 p-5">
             <div>
@@ -61,7 +61,7 @@ export default async function DashboardPage() {
   const spent = orders.filter((o) => o.status !== "cancelled").reduce((s, o) => s + o.price + o.buyerFee, 0);
   return (
     <Container className="py-10">
-      <PageHeader title={`أهلاً ${user.name.split(" ")[0]} 👋`} subtitle="وش تبي تنجز اليوم؟" actions={<LinkButton href="/brief">اطلب خدمة جديدة</LinkButton>} />
+      <PageHeader title={`أهلاً ${user.name.split(" ")[0]}`} subtitle="وش تبي تنجز اليوم؟" actions={<LinkButton href="/brief">اطلب خدمة جديدة</LinkButton>} />
       <div className="grid gap-4 sm:grid-cols-3">
         <Stat label="طلبات نشطة" value={num(active.length)} />
         <Stat label="بانتظار مراجعتك" value={num(orders.filter((o) => o.status === "delivered" || o.status === "sample_review").length)} />
