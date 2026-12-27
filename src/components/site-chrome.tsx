@@ -27,7 +27,7 @@ export function MqLogo({ word = "#f3f7ff" }: { word?: string }) {
 const html = (s: string) => ({ __html: s });
 
 export async function SiteHeader() {
-  const [user, { lang }] = await Promise.all([getCurrentUser(), getPrefs()]);
+  const [user, { lang, theme }] = await Promise.all([getCurrentUser(), getPrefs()]);
   const T = pick(lang);
   const [{ n: unread }] = user
     ? await db
@@ -92,7 +92,7 @@ export async function SiteHeader() {
           <button type="button" className="ib" id="lang" aria-label={T("English", "العربية")}>
             {T("EN", "ع")}
           </button>
-          <button type="button" className="ib" id="theme" aria-label={T("الوضع الداكن", "Dark mode")} dangerouslySetInnerHTML={html(THEME_ICON)} />
+          <button type="button" className="ib" id="theme" aria-label={theme === "dark" ? T("الوضع الفاتح", "Light mode") : T("الوضع الداكن", "Dark mode")} dangerouslySetInnerHTML={html(THEME_ICON)} />
           <span id="acct">
             {user ? (
               <>

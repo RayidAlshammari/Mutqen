@@ -38,14 +38,6 @@ test("home page in motion and on a phone", async ({ browser }) => {
     await page.screenshot({ path: `${DIR}/home-ar-light-${id.replace(/\W/g, "")}.jpg`, type: "jpeg", quality: 70 });
   }
   await ctx.close();
-  const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: "reduce", locale: "ar-SA" });
-  const p = await phone.newPage();
-  await setPrefs(p, "ar", "light");
-  await p.goto("/");
-  await ready(p);
-  await p.waitForTimeout(1500);
-  await p.screenshot({ path: `${DIR}/home-ar-phone-full.jpg`, fullPage: true, type: "jpeg", quality: 70 });
-  await phone.close();
 });
 
 for (const theme of ["light", "dark"])
@@ -65,3 +57,32 @@ for (const theme of ["light", "dark"])
     }
     await ctx.close();
   });
+
+/* Phones: iPhone widths, both languages and themes, and a scrolled page under the top bar. */
+for (const width of [375, 390, 430])
+  for (const lang of ["ar", "en"])
+    for (const theme of ["light", "dark"]) {
+      if (width !== 390 && (lang !== "ar" || theme !== "light")) continue;
+      test(`phone ${width} ${lang} ${theme}`, async ({ browser }) => {
+        const ctx = await browser.newContext({
+          viewport: { width, height: 844 },
+          deviceScaleFactor: 2,
+          isMobile: true,
+          hasTouch: true,
+          reducedMotion: "reduce",
+          locale: "ar-SA",
+        });
+        const p = await ctx.newPage();
+        await setPrefs(p, lang, theme);
+        await p.goto("/");
+        await ready(p);
+        await p.waitForTimeout(1500);
+        await p.screenshot({ path: `${DIR}/phone-${width}-${lang}-${theme}-home.jpg`, fullPage: true, type: "jpeg", quality: 60 });
+        await p.goto("/services");
+        await ready(p);
+        await p.evaluate(() => window.scrollTo(0, 640));
+        await p.waitForTimeout(800);
+        await p.screenshot({ path: `${DIR}/phone-${width}-${lang}-${theme}-services-scrolled.jpg`, type: "jpeg", quality: 70 });
+        await ctx.close();
+      });
+    }

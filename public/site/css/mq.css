@@ -1,4 +1,8 @@
 /* Designer handover CSS (03_Website/2_Developer_Files/css/style.css), scoped under .mq. Generated, do not edit by hand. */
+@font-face{font-family:P;font-weight:400;font-display:swap;src:url(/site/fonts/IBMPlexSans-400.woff2) format("woff2")}
+@font-face{font-family:P;font-weight:500;font-display:swap;src:url(/site/fonts/IBMPlexSans-500.woff2) format("woff2")}
+@font-face{font-family:P;font-weight:600;font-display:swap;src:url(/site/fonts/IBMPlexSans-600.woff2) format("woff2")}
+@font-face{font-family:P;font-weight:700;font-display:swap;src:url(/site/fonts/IBMPlexSans-700.woff2) format("woff2")}
 /* Fonts. K = Sakkal Kitab (titles), commercial: put the licensed files in /fonts with these names.
    G = IBM Plex Sans Arabic (text), P = IBM Plex Serif (English titles): open licence, included. */
 @font-face {
@@ -18,18 +22,6 @@
   font-weight: 600;
   font-display: swap;
   src: url(/site/fonts/IBMPlexSansArabic-SemiBold.woff2) format("woff2");
-}
-@font-face {
-  font-family: P;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/site/fonts/IBMPlexSerif-Medium.woff2) format("woff2");
-}
-@font-face {
-  font-family: P;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/site/fonts/IBMPlexSerif-SemiBold.woff2) format("woff2");
 }
 
 @property --a {
@@ -5606,3 +5598,4 @@
 .mq .wa .i {
   padding: 7px;
 }
+:root:where([lang="en"]) .mq{font-family:P,G,"Segoe UI",sans-serif}
