@@ -12,7 +12,7 @@ export function Logo({ light }: { light?: boolean }) {
   return (
     <Link href="/" className={`flex items-center ${light ? "text-white" : "text-ink"}`} aria-label="متقن — الرئيسية">
       {/* Screen minimum is 80px wide (Brand Guideline v01, p.5). */}
-      <BrandLogo id={light ? "footer" : "header"} className={light ? "h-11 w-auto" : "h-9 w-auto"} />
+      <BrandLogo id={light ? "footer" : "header"} className={light ? "h-16 w-auto" : "h-10 w-auto"} />
     </Link>
   );
 }
@@ -23,28 +23,29 @@ export async function SiteHeader() {
     ? await db.select({ n: count() }).from(schema.notification).where(and(eq(schema.notification.userId, user.id), isNull(schema.notification.readAt)))
     : [{ n: 0 }];
   return (
-    <header className="sticky top-0 z-40 border-b border-sand-200 bg-white/90 backdrop-blur">
-      {DEMO_MODE && <p className="bg-saffron-200 px-4 py-1 text-center text-xs font-semibold text-brand-950">بيئة تجربة: الحسابات والطلبات المعروضة بيانات عرض، والدفع في وضع الاختبار.</p>}
-      <Container className="flex h-16 items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
+      {DEMO_MODE && <p className="mb-2 rounded-full bg-saffron-200 px-4 py-1 text-center text-xs font-semibold text-brand-950">بيئة تجربة: الحسابات والطلبات المعروضة بيانات عرض، والدفع في وضع الاختبار.</p>}
+      {/* Floating pill header (UI/UX handover, ".top") */}
+      <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-4 rounded-full bg-white/95 ps-5 pe-2 shadow-[0_12px_32px_-20px_rgba(0,30,40,0.45)] ring-1 ring-sand-200/70 backdrop-blur-lg">
         <div className="flex items-center gap-8">
           <Logo />
-          <nav className="hidden items-center gap-1 rounded-full bg-sand-100 p-1 text-[15px] font-medium text-stone-700 md:flex">
+          <nav className="hidden items-center gap-1 text-[15.5px] font-medium text-brand-950 md:flex">
             {CATEGORY_KEYS.map((c) => (
-              <Link key={c} href={`/services?category=${c}`} className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-brand-950">
+              <Link key={c} href={`/services?category=${c}`} className="rounded-full px-3 py-1.5 transition hover:text-[#12b56b]">
                 {CATEGORIES[c].label}
               </Link>
             ))}
             {/* Freelancers sell on Mutqen; requesting a service is the client's path. */}
             {user?.role === "seller" ? (
-              <Link href="/seller/services" className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-brand-950">
+              <Link href="/seller/services" className="rounded-full px-3 py-1.5 transition hover:text-[#12b56b]">
                 خدماتي
               </Link>
             ) : (
-              <Link href="/brief" className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-brand-950">
+              <Link href="/brief" className="rounded-full px-3 py-1.5 transition hover:text-[#12b56b]">
                 اطلب خدمة
               </Link>
             )}
-            <Link href="/how-it-works" className="rounded-full px-3 py-1.5 transition hover:bg-white hover:text-brand-950">
+            <Link href="/how-it-works" className="rounded-full px-3 py-1.5 transition hover:text-[#12b56b]">
               كيف يعمل
             </Link>
           </nav>
@@ -93,26 +94,26 @@ export async function SiteHeader() {
               <LinkButton href="/login" variant="ghost" size="sm">
                 دخول
               </LinkButton>
-              <LinkButton href="/signup" size="sm">
+              <LinkButton href="/signup" variant="accent" size="sm">
                 ابدأ الآن
               </LinkButton>
             </>
           )}
         </div>
-      </Container>
+      </div>
       {/* mobile category strip */}
-      <nav className="flex gap-2 overflow-x-auto border-t border-sand-200 px-4 py-2 text-sm md:hidden">
+      <nav className="mt-2 flex gap-2 overflow-x-auto rounded-full bg-white/95 p-1.5 text-sm ring-1 ring-sand-200/70 backdrop-blur md:hidden">
         {CATEGORY_KEYS.map((c) => (
           <Link key={c} href={`/services?category=${c}`} className="shrink-0 rounded-full bg-white px-3 py-1 ring-1 ring-sand-200">
             {CATEGORIES[c].icon} {CATEGORIES[c].label}
           </Link>
         ))}
         {user?.role === "seller" ? (
-          <Link href="/seller/services" className="bg-brand-gradient shrink-0 rounded-full px-3 py-1 text-white">
+          <Link href="/seller/services" className="shrink-0 rounded-full bg-night px-3 py-1 text-white">
             خدماتي
           </Link>
         ) : (
-          <Link href="/brief" className="bg-brand-gradient shrink-0 rounded-full px-3 py-1 text-white">
+          <Link href="/brief" className="shrink-0 rounded-full bg-night px-3 py-1 text-white">
             اطلب خدمة
           </Link>
         )}
@@ -131,16 +132,16 @@ function MenuLink({ href, children }: { href: string; children: React.ReactNode 
 
 export function SiteFooter() {
   return (
-    <footer className="fluted-glass mt-24 text-night-muted">
-      <Container className="grid gap-10 py-14 md:grid-cols-4">
+    <footer className="fluted-glass mx-3 mb-3 mt-24 overflow-hidden rounded-[30px] text-night-muted sm:mx-5 sm:mb-5">
+      <Container className="grid gap-10 py-14 md:grid-cols-4 md:py-16">
         <div className="md:col-span-2">
           <Logo light />
-          <p className="mt-4 max-w-sm text-sm leading-7 text-night-muted">
+          <p className="mt-5 max-w-md text-base leading-8 text-[#dbe6f4]">
             منصة سعودية تربط الأفراد والشركات بمستقلين متحقق من تمكنهم في أدوات الذكاء الاصطناعي، لإنجاز مهام المحتوى والميديا والبرمجة بسرعة وجودة.
           </p>
         </div>
         <div>
-          <p className="mb-3 font-semibold text-white">التصنيفات</p>
+          <p className="mb-3 text-2xl font-bold text-white">التصنيفات</p>
           <ul className="space-y-2 text-sm">
             {CATEGORY_KEYS.map((c) => (
               <li key={c}>
@@ -152,7 +153,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <p className="mb-3 font-semibold text-white">متقن</p>
+          <p className="mb-3 text-2xl font-bold text-white">متقن</p>
           <ul className="space-y-2 text-sm">
             <li><Link href="/how-it-works" className="hover:text-night-link">كيف يعمل</Link></li>
             <li><Link href="/signup?as=seller" className="hover:text-night-link">انضم كمستقل</Link></li>
@@ -161,8 +162,14 @@ export function SiteFooter() {
             <li><Link href="/privacy" className="hover:text-night-link">الخصوصية</Link></li>
             {supportWhatsApp() && (
               <li>
-                <a href={supportWhatsApp("السلام عليكم، عندي سؤال عن متقن")!} target="_blank" rel="noopener noreferrer" className="hover:text-night-link">
-                  كلّم فريق متقن (واتساب)
+                <a href={supportWhatsApp("السلام عليكم، عندي سؤال عن متقن")!} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-3 rounded-2xl px-4 py-3 text-white ring-1 ring-white/15 transition hover:ring-night-link">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25d366]" aria-hidden>
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block font-semibold">كلّم فريق متقن</span>
+                    <span className="text-xs text-night-muted">واتساب</span>
+                  </span>
                 </a>
               </li>
             )}

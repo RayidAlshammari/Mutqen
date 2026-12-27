@@ -16,35 +16,29 @@ export default async function FreelancerPage({ params }: { params: Promise<{ id:
   const facts = recordLines(record, undefined, p.gender);
 
   return (
-    <Container className="py-10">
-      <Card className="overflow-hidden">
-        <div className="fluted-glass h-28" />
-        <div className="-mt-12 flex flex-wrap items-end justify-between gap-4 px-6 pb-6">
-          <div className="flex items-end gap-4">
-            <span className="rounded-full ring-4 ring-white">
-              <Avatar name={p.displayName} size={96} />
-            </span>
-            <div className="pb-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="text-2xl font-bold text-brand-950">{p.displayName}</h1>
-                <VerifiedBadge />
-              </div>
-              <p className="text-stone-600">{p.headline}</p>
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2 pb-1">
-            {p.city && <Badge>📍 {p.city}</Badge>}
-            {p.identityVerified && <Badge tone="green">الهوية موثّقة</Badge>}
-            {p.freelanceDocNumber && <Badge tone="gray"><span title="أدخلها المستقل">وثيقة عمل حر (مُعلنة)</span></Badge>}
+    <>
+    {/* Light page head with colored fog (UI/UX handover, 06_Freelancer) */}
+    <section className="page-panel fog pb-10 pt-10 md:-mt-[76px] md:pb-14 md:pt-[140px]">
+      <Container className="flex flex-wrap items-center gap-6">
+        <Avatar name={p.displayName} size={112} />
+        <div className="min-w-0 flex-1">
+          <h1 className="text-4xl font-bold leading-tight text-brand-950 sm:text-5xl">{p.displayName}</h1>
+          <p className="mt-2 text-lg text-stone-600">{p.headline}</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <VerifiedBadge />
+            {p.city && <Badge tone="white">{p.city}</Badge>}
+            {p.identityVerified && <Badge tone="white">الهوية موثّقة</Badge>}
+            {p.freelanceDocNumber && <Badge tone="white"><span title="أدخلها المستقل">وثيقة عمل حر (مُعلنة)</span></Badge>}
             {p.categories.map((c) => (
-              <Badge key={c} tone="brand">
-                {CATEGORIES[c].icon} {CATEGORIES[c].label}
+              <Badge key={c} tone="white">
+                {CATEGORIES[c].label}
               </Badge>
             ))}
           </div>
         </div>
-      </Card>
-
+      </Container>
+    </section>
+    <Container className="py-10">
       <div className="mt-6 grid gap-6 lg:grid-cols-[320px_1fr]">
         <div className="space-y-4">
           <Card className="grid grid-cols-3 divide-x divide-x-reverse divide-sand-200 p-4 text-center">
@@ -62,7 +56,7 @@ export default async function FreelancerPage({ params }: { params: Promise<{ id:
             </div>
           </Card>
           <Card className="p-5">
-            <h2 className="font-bold">{p.gender === "f" ? "سجلها على متقن" : "سجله على متقن"}</h2>
+            <h2 className="text-xl font-bold text-brand-950">{p.gender === "f" ? "سجلها على متقن" : "سجله على متقن"}</h2>
             {facts.length ? (
               <ul className="mt-3 space-y-1.5 text-sm leading-6">
                 {facts.map((f) => (
@@ -75,11 +69,11 @@ export default async function FreelancerPage({ params }: { params: Promise<{ id:
             <p className="mt-3 text-xs leading-5 text-stone-500">الأرقام محسوبة من الطلبات الفعلية على المنصة، وما يقدر المستقل يعدّلها.</p>
           </Card>
           <Card className="p-5">
-            <h2 className="font-bold">نبذة</h2>
+            <h2 className="text-xl font-bold text-brand-950">نبذة</h2>
             <p className="mt-2 whitespace-pre-line text-sm leading-7 text-stone-700">{p.bio || "—"}</p>
           </Card>
           <Card className="p-5">
-            <h2 className="font-bold">🤖 أدوات الذكاء الاصطناعي</h2>
+            <h2 className="text-xl font-bold text-brand-950">🤖 أدوات الذكاء الاصطناعي</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {p.aiTools.map((t) => (
                 <ToolChip key={t} name={t} />
@@ -96,7 +90,7 @@ export default async function FreelancerPage({ params }: { params: Promise<{ id:
         <div>
           {p.portfolio.length > 0 && (
             <>
-              <h2 className="mb-4 text-lg font-bold text-brand-950">{p.gender === "f" ? "أعمالها" : "أعماله"}</h2>
+              <h2 className="mb-4 text-2xl font-bold text-brand-950">{p.gender === "f" ? "أعمالها" : "أعماله"}</h2>
               <ul className="mb-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 {p.portfolio.map((it) => (
                   <li key={it.title}>
@@ -119,7 +113,7 @@ export default async function FreelancerPage({ params }: { params: Promise<{ id:
               </ul>
             </>
           )}
-          <h2 className="mb-4 text-lg font-bold text-brand-950">{p.gender === "f" ? "خدماتها" : "خدماته"} ({num(services.length)})</h2>
+          <h2 className="mb-4 text-2xl font-bold text-brand-950">{p.gender === "f" ? "خدماتها" : "خدماته"} ({num(services.length)})</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {services.map((s) => (
               <ServiceCard key={s.id} {...s} sellerName={p.displayName} sellerStatus={p.status} />
@@ -151,5 +145,6 @@ export default async function FreelancerPage({ params }: { params: Promise<{ id:
         </div>
       </div>
     </Container>
+    </>
   );
 }

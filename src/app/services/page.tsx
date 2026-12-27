@@ -26,13 +26,17 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
   const tools = category ? AI_TOOLS[category] : ALL_AI_TOOLS;
 
   return (
+    <>
+    {/* Dark page head with the ribbon image (UI/UX handover, 02_Services) */}
+    <section className="page-panel ribbon-head flex min-h-[270px] items-end pb-8 pt-10 text-white md:-mt-[76px] md:min-h-[370px] md:pb-12 md:pt-[120px]">
+      <Container>
+        <h1 className="text-4xl font-bold leading-tight sm:text-6xl">{category ? `خدمات ${CATEGORIES[category].label}` : "كل الخدمات"}</h1>
+        <p className="mt-3 max-w-[44ch] text-lg leading-8 text-[#d3e3ef]">{category ? CATEGORIES[category].description : "محتوى، ميديا، وبرمجة من مستقلين موثقين في استخدام الذكاء الاصطناعي."}</p>
+      </Container>
+    </section>
     <Container className="py-10">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-brand-950 sm:text-3xl">{category ? `خدمات ${CATEGORIES[category].label}` : "كل الخدمات"}</h1>
-        <p className="mt-2 text-stone-600">{category ? CATEGORIES[category].description : "محتوى، ميديا، وبرمجة من مستقلين موثقين في استخدام الذكاء الاصطناعي."}</p>
-      </div>
 
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="mb-6 inline-flex flex-wrap gap-1 rounded-full bg-sand-100 p-1.5">
         <CatPill href={hrefWith(sp, { category: undefined })} active={!category}>
           الكل
         </CatPill>
@@ -124,6 +128,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Pro
         </div>
       </div>
     </Container>
+    </>
   );
 }
 
@@ -139,7 +144,7 @@ function CatPill({ href, active, children }: { href: string; active: boolean; ch
   return (
     <Link
       href={href}
-      className={`rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${active ? "bg-night text-white ring-night" : "bg-white text-brand-900 ring-sand-300 hover:bg-sand-100"}`}
+      className={`rounded-full px-5 py-2 text-[15px] font-semibold transition ${active ? "bg-night text-white" : "text-brand-950 hover:bg-white"}`}
     >
       {children}
     </Link>

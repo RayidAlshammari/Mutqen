@@ -34,7 +34,7 @@ export function BriefStart({ initial, serviceId, tier }: { initial?: string; ser
                 ref.current.focus();
               }
             }}
-            className="rounded-full bg-sand-100 px-3 py-1.5 text-xs text-stone-700 ring-1 ring-sand-200 hover:bg-sand-200"
+            className="rounded-full bg-white px-4 py-1.5 text-sm text-brand-950 ring-[1.5px] ring-sand-200 transition hover:-translate-y-0.5 hover:ring-focus"
           >
             {e}
           </button>

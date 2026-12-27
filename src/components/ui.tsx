@@ -4,22 +4,25 @@ import type { ComponentProps, ReactNode } from "react";
 
 /* ───────── Button ───────── */
 
-type Variant = "primary" | "secondary" | "ghost" | "danger" | "accent";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "accent" | "light";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  // Brand gradient is for main buttons only (Brand Guideline v01, p.8).
-  primary: "bg-brand-gradient text-white shadow-sm hover:brightness-110",
-  // Dark-surface version of the gradient, with night text.
-  accent: "bg-brand-gradient-dark text-night shadow-sm hover:brightness-105",
-  secondary: "bg-white text-brand-950 ring-1 ring-sand-300 hover:bg-sand-100",
+  // Main buttons: the brand gradient with night text (UI/UX handover, ".bp").
+  primary: "bg-brand-gradient-dark text-[#04101f] hover:-translate-y-0.5 hover:brightness-105",
+  // Night pill, as in the header's "ابدأ الآن".
+  accent: "bg-night text-white hover:-translate-y-0.5 hover:bg-[#0d1624]",
+  // Outline button (".gh").
+  secondary: "bg-transparent text-brand-950 ring-[1.5px] ring-sand-200 hover:ring-focus",
+  // White pill for dark surfaces.
+  light: "bg-white text-ink hover:-translate-y-0.5",
   ghost: "text-brand-800 hover:bg-brand-50",
   danger: "bg-red-600 text-white hover:bg-red-700",
 };
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-3 text-sm",
-  md: "h-11 px-5 text-[15px]",
-  lg: "h-13 px-7 text-base",
+  sm: "h-10 px-5 text-sm",
+  md: "min-h-12 px-7 text-[15.5px]",
+  lg: "min-h-14 px-8 text-base",
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", className?: string) {
@@ -52,7 +55,7 @@ export function LinkButton({
 /* ───────── Surfaces ───────── */
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-2xl bg-sand-100 ring-1 ring-sand-200/70", className)} {...props} />;
+  return <div className={cn("rounded-2xl bg-sand-100", className)} {...props} />;
 }
 
 export function Container({ className, ...props }: ComponentProps<"div">) {
@@ -61,7 +64,7 @@ export function Container({ className, ...props }: ComponentProps<"div">) {
 
 /* ───────── Badges ───────── */
 
-type Tone = "green" | "amber" | "blue" | "violet" | "gray" | "red" | "brand";
+type Tone = "green" | "amber" | "blue" | "violet" | "gray" | "red" | "brand" | "white";
 const tones: Record<Tone, string> = {
   green: "bg-emerald-50 text-emerald-800 ring-emerald-200",
   amber: "bg-amber-50 text-amber-800 ring-amber-200",
@@ -70,11 +73,13 @@ const tones: Record<Tone, string> = {
   gray: "bg-stone-100 text-stone-700 ring-stone-200",
   red: "bg-red-50 text-red-700 ring-red-200",
   brand: "bg-brand-50 text-brand-800 ring-brand-200",
+  // Pill on a fog page head (UI/UX handover, 06_Freelancer)
+  white: "bg-white text-brand-950 ring-white",
 };
 
 export function Badge({ tone = "gray", className, children }: { tone?: Tone; className?: string; children: ReactNode }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1", tones[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1 rounded-full font-medium ring-1", tone === "white" ? "px-3.5 py-1 text-sm" : "px-2.5 py-0.5 text-xs", tones[tone], className)}>
       {children}
     </span>
   );
@@ -140,7 +145,7 @@ export function FormError({ message }: { message?: string | null }) {
 export function Stars({ value, count, className }: { value: number; count?: number; className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1 text-sm", className)}>
-      <svg viewBox="0 0 20 20" className="h-4 w-4 text-saffron-500" fill="currentColor" aria-hidden>
+      <svg viewBox="0 0 20 20" className="h-4 w-4 text-[#0b8fa8]" fill="currentColor" aria-hidden>
         <path d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8L10 1.8z" />
       </svg>
       <span className="font-semibold">{value ? value.toFixed(1) : "جديد"}</span>
@@ -149,8 +154,6 @@ export function Stars({ value, count, className }: { value: number; count?: numb
   );
 }
 
-// Night-to-mint family from the brand palette.
-const avatarColors = ["bg-brand-600", "bg-[#0a8fb0]", "bg-[#1c6be8]", "bg-[#13306b]", "bg-brand-800", "bg-[#0b4f5a]", "bg-night"];
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
   const initials = name
@@ -160,10 +163,10 @@ export function Avatar({ name, size = 40 }: { name: string; size?: number }) {
     // "الديرة" → "د": the definite article is not an initial.
     .map((p) => (p.length > 3 && p.startsWith("ال") ? p[2] : p[0]))
     .join(" ");
-  const color = avatarColors[[...name].reduce((s, c) => s + c.charCodeAt(0), 0) % avatarColors.length];
+  // Brand gradient avatar with night initials (UI/UX handover).
   return (
     <span
-      className={cn("inline-flex shrink-0 items-center justify-center rounded-full font-bold text-white", color)}
+      className="bg-brand-gradient-dark inline-flex shrink-0 items-center justify-center rounded-full font-bold text-[#04101f]"
       style={{ width: size, height: size, fontSize: size * 0.36 }}
       aria-hidden
     >
@@ -186,7 +189,7 @@ export function PageHeader({ title, subtitle, actions }: { title: string; subtit
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="text-2xl font-bold text-brand-950 sm:text-3xl">{title}</h1>
+        <h1 className="text-3xl font-bold leading-tight text-brand-950 sm:text-4xl">{title}</h1>
         {subtitle && <p className="mt-2 text-stone-600">{subtitle}</p>}
       </div>
       {actions}
