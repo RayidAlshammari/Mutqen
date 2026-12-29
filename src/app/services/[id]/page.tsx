@@ -11,7 +11,8 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const data = await getService((await params).id);
-  return { title: data?.service.title ?? "خدمة" };
+  // A hidden service keeps its name out of the tab title too.
+  return { title: data?.service.active ? data.service.title : "خدمة" };
 }
 
 /* A service: the designer's pService (js/app.js), with the service's own packages, seller and reviews. */

@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const data = await getSeller((await params).id);
-  return { title: data?.profile.displayName ?? "مستقل" };
+  return { title: data?.profile.status === "approved" ? data.profile.displayName : "مستقل" };
 }
 
 /* A freelancer's profile: the designer's pFree (js/app.js), with the freelancer's own work, services and record. */
